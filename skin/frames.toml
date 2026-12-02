@@ -18,14 +18,13 @@ layers = ["border.outer"]
 radius = 0
 
 [templates]
+# The WDT_*Transparent* templates are left alone on purpose: the player, target
+# and buff windows use them to look frameless.
 WDT_Rounded = "window"         # 160 windows
 WDT_RoundedNoTitle = "window"  # 146
 WDT_Def = "window"             # 194
 WDT_Def2 = "window"
 WDT_RoundedTooltip = "window"  # no title bar, so only the border changes
-WDT_RoundedTransparentNoArrow = "window"
-WDT_RoundedTransparentNoArrowTitlebar = "window"
-WDT_RoundedNoTitleTransparentNoArrow = "window"
 WDT_defaultChat_Def = "chat"
 WDT_DefaultInnerBottom = "inner"
 WDT_Inner = "inner"            # 1,332 inner panels
