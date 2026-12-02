@@ -182,7 +182,7 @@
 {{ m.gauge("Player_Fatigue", "PlayerFatigue", 3, c.endurance, 1, en_t, 1, en_b) }}
 {{ m.gauge("Mainhand_Timer", "Mainhand_Timer", 184, c.timer, 1, en_b - 2, 1, en_b - 1, background=false) }}
 {{ m.gauge("Offhand_Timer", "Offhand_Timer", 185, c.timer, 1, en_b - 1, 1, en_b, background=false) }}
-{{ m.label("PW_VEndTag", "PW_VEndTag", None, d.tag_font, c.tag, "End", 5, en_t + d.tag_dy, tag_r, en_b, rl=true) }}
+{{ m.label("PW_VEndTag", "PW_VEndTag", None, d.tag_font, c.tag, "Endurance", 5, en_t + d.tag_dy, tag_r, en_b, rl=true) }}
 {{ m.label("PW_ENNumbers", "PW_ENNumbers", 129, d.bar_font, c.value, "0", tag_r, en_t + d.bar_dy, pct + 6, en_b, align="right") }}
 {{ m.label("Player_FatigueLabel", "FatigueLabel", 21, d.bar_font, c.value, "100", pct, en_t + d.bar_dy, 4, en_b, lt=false, align="right") }}
 {{ m.empty("Label", "Player_FatiguePercLabel", "FatiguePercLabel") }}
