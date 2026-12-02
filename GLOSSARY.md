@@ -66,6 +66,14 @@ _Avoid_: custom window, modded window
 A Window that keeps the Baseline layout but takes on the Veeshan look through shared templates, textures and Design Tokens.
 _Avoid_: themed window, default window
 
+**Restyle Rule**:
+A mapping from one exact Baseline value (a text color, a gauge fill, a profile setting) to a Design Token, applied to every file when the skin is built.
+_Avoid_: patch, theme override, find-and-replace
+
+**Generated Texture**:
+A Baseline texture that the build redraws from Design Tokens, keeping its name, size and alpha so the XML still finds it.
+_Avoid_: custom art, replacement image
+
 **Design Token**:
 A named visual value (color, border width, font choice) that both the generated textures and the XML read from, so the look is defined in one place.
 _Avoid_: theme variable, style constant

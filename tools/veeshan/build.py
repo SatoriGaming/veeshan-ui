@@ -7,6 +7,9 @@ import shutil
 from pathlib import Path
 
 from .config import BASELINE_SKIN_NAME, SKIN_NAME, Repo
+from .restyle import Rules, restyle_dir
+from .textures import generate
+from .tokens import Tokens
 
 _UISKIN = re.compile(rb"^(UISkin=)" + re.escape(BASELINE_SKIN_NAME.encode()) + rb"(\r?)$", re.M)
 
@@ -29,6 +32,15 @@ def build(repo: Repo, out: Path | None = None) -> Path:
         shutil.rmtree(out)
     shutil.copytree(repo.baseline, out)
 
+    tokens_path = repo.skin / "tokens.toml"
+    if tokens_path.exists():
+        tokens = Tokens.load(tokens_path)
+        if (repo.skin / "restyle.toml").exists():
+            restyle_dir(out, Rules.load(repo.skin / "restyle.toml", tokens))
+        if (repo.skin / "textures.toml").exists():
+            generate(repo.skin / "textures.toml", tokens, repo.baseline, out)
+
+    # Owned Files last: a hand-made file always wins over a generated or restyled one.
     for rel in owned_files(repo):
         target = out / rel
         target.parent.mkdir(parents=True, exist_ok=True)

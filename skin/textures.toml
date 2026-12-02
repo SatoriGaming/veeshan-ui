@@ -1,0 +1,12 @@
+# Generated textures: Baseline files the build redraws from Design Tokens.
+# Each keeps its Baseline name, size and alpha, so no XML has to change.
+# A hand-made file in skin/files/ with the same name wins over the generated one.
+
+noise = 2   # faint grain, +/- per channel, in place of Spin's rock texture
+
+[surface]
+"wnd_bg_light_rock.tga" = "surface.base"         # main window body (WDT_Rounded, WDT_Def)
+"wnd_bg_dark_rock.tga" = "surface.base"
+"wnd_dark_rock.tga" = "surface.base"
+"wnd_fg_dark_rock.tga" = "surface.sunken"
+"wnd_bg_light_rock_inner.tga" = "surface.sunken" # inner panels (WDT_Inner), half opacity

@@ -55,6 +55,14 @@ To redesign a Window, copy its file from `baseline/` into `skin/files/` and edit
   ```
 - Windows with many near-identical Variants are generated from one source per **Shape** (see [ADR-0001](adr/0001-generate-variants-from-shapes.md)). The generator arrives with the first Redesigned Window that needs it.
 
+## Changing the look
+
+- **A color, border or opacity everywhere:** edit `skin/tokens.toml`.
+- **Which Baseline values become which token:** `skin/restyle.toml` (Restyle Rules). Only exact matches change.
+- **Which textures are generated:** `skin/textures.toml`. To replace one with hand-made art, drop a file with the same name into `skin/files/`; it wins.
+
+After a Baseline import, skim the diff for new colors Daybreak introduced. They stay Daybreak's until a Restyle Rule maps them.
+
 ## Making a release
 
 1. Update `version` in `pyproject.toml` (semantic versioning: `0.x` until v1.0).

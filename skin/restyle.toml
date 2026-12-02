@@ -1,0 +1,84 @@
+# Restyle Rules: Baseline values the build swaps for Design Tokens in every file.
+# Only exact matches change. Anything not listed keeps Daybreak's value.
+# See docs/adr/0004-restyle-rules-apply-to-every-file.md.
+
+# --- Text -------------------------------------------------------------------
+
+[[text]]
+from = [240, 240, 240]      # 1,350 labels, gauge captions, buttons
+to = "text.body"
+tags = ["TextColor"]
+
+[[text]]
+from = [214, 178, 40]       # gold stat labels (inventory and similar)
+to = "text.heading"
+tags = ["TextColor"]
+
+[[text]]
+from = [255, 233, 129]      # pale gold button text
+to = "text.heading"
+tags = ["TextColor"]
+
+[[text]]
+from = [255, 255, 0]        # active tab text (labels in this color are left alone)
+to = "text.heading"
+tags = ["TabTextActiveColor"]
+
+# --- Gauges -----------------------------------------------------------------
+# Matched by gauge type first (EQUI.xml lists the GAUGETYPE numbers), then by
+# Daybreak's fill color. Type matters because Daybreak uses the same green for
+# AA experience and pet health.
+
+[[gauge.by_type]]
+types = ["16-21", "1301-1311"]   # pet HP: your pet, group members' pets
+to = "gauge.pet_hp"
+
+[[gauge.by_type]]
+types = [27]                     # target of target
+to = "gauge.hp"
+
+[[gauge.by_type]]
+types = ["183-185"]              # aggro meter
+to = "gauge.aggro"
+
+[[gauge.by_color]]
+from = [150, 0, 0]
+to = "gauge.hp"
+
+[[gauge.by_color]]
+from = [220, 0, 0]
+to = "gauge.hp"
+
+[[gauge.by_color]]
+from = [0, 100, 200]
+to = "gauge.mana"
+
+[[gauge.by_color]]
+from = [100, 100, 0]
+to = "gauge.endurance"
+
+[[gauge.by_color]]
+from = [220, 150, 0]
+to = "gauge.xp"
+
+[[gauge.by_color]]
+from = [51, 150, 51]
+to = "gauge.aa"
+
+[[gauge.by_color]]
+from = [130, 0, 130]
+to = "gauge.casting"
+
+[[gauge.by_color]]
+from = [170, 0, 170]
+to = "gauge.casting"
+
+[[gauge.by_color]]
+from = [0, 240, 240]
+to = "gauge.breath"
+
+# --- Resolution Profiles ----------------------------------------------------
+
+[ini]
+Alpha = "frame.alpha"
+FadeToAlpha = "frame.fade_to_alpha"

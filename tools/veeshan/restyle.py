@@ -1,0 +1,119 @@
+"""Restyle Rules: build-time mappings from Baseline visual values to Design Tokens.
+
+They apply to every skin file, owned or not, so Windows we never redesign still
+take on the Veeshan look, and keep it on every new Baseline. Edits are textual
+(regex over the exact XML), never a parse-and-reserialize, so the files the client
+reads keep Daybreak's formatting byte for byte apart from the changed numbers.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .tokens import RGB, Tokens
+
+# <TextColor> <Alpha>?</Alpha> <R>..</R> <G>..</G> <B>..</B>
+_COLOR = re.compile(
+    r"(?P<open><(?P<tag>\w+)>\s*(?:<Alpha>\d+</Alpha>\s*)?<R>)(?P<r>\d+)"
+    r"(?P<g1></R>\s*<G>)(?P<g>\d+)(?P<b1></G>\s*<B>)(?P<b>\d+)(?P<close></B>)"
+)
+_GAUGE = re.compile(r"<Gauge\b[^>]*>.*?</Gauge>", re.S)
+_EQTYPE = re.compile(r"<EQType>\s*(\d+)\s*</EQType>")
+
+
+@dataclass(frozen=True)
+class ColorRule:
+    source: RGB
+    target: RGB
+    tags: frozenset[str]
+
+
+@dataclass
+class Rules:
+    text: list[ColorRule] = field(default_factory=list)
+    gauge_by_color: dict[RGB, RGB] = field(default_factory=dict)
+    gauge_by_type: dict[int, RGB] = field(default_factory=dict)
+    ini: dict[str, str] = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, path: Path, tokens: Tokens) -> Rules:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        rules = cls()
+        for r in data.get("text", []):
+            rules.text.append(
+                ColorRule(tuple(r["from"]), tokens.color(r["to"]), frozenset(r.get("tags", ["TextColor"])))
+            )
+        for r in data.get("gauge", {}).get("by_color", []):
+            rules.gauge_by_color[tuple(r["from"])] = tokens.color(r["to"])
+        for r in data.get("gauge", {}).get("by_type", []):
+            target = tokens.color(r["to"])
+            for t in _expand_types(r["types"]):
+                rules.gauge_by_type[t] = target
+        for key, token in data.get("ini", {}).items():
+            rules.ini[key] = str(tokens.get(token))
+        return rules
+
+
+def _expand_types(spec: list) -> list[int]:
+    out: list[int] = []
+    for item in spec:
+        if isinstance(item, str) and "-" in item:
+            lo, hi = (int(x) for x in item.split("-"))
+            out.extend(range(lo, hi + 1))
+        else:
+            out.append(int(item))
+    return out
+
+
+def _sub_color(m: re.Match, target: RGB) -> str:
+    r, g, b = target
+    return f"{m['open']}{r}{m['g1']}{g}{m['b1']}{b}{m['close']}"
+
+
+def restyle_xml(text: str, rules: Rules) -> str:
+    def gauge(block: re.Match) -> str:
+        body = block.group(0)
+        t = _EQTYPE.search(body)
+        by_type = rules.gauge_by_type.get(int(t.group(1))) if t else None
+
+        def fill(m: re.Match) -> str:
+            if m["tag"] != "FillTint":
+                return m.group(0)
+            source = (int(m["r"]), int(m["g"]), int(m["b"]))
+            target = by_type or rules.gauge_by_color.get(source)
+            return _sub_color(m, target) if target else m.group(0)
+
+        return _COLOR.sub(fill, body)
+
+    text = _GAUGE.sub(gauge, text)
+
+    def color(m: re.Match) -> str:
+        source = (int(m["r"]), int(m["g"]), int(m["b"]))
+        for rule in rules.text:
+            if m["tag"] in rule.tags and rule.source == source:
+                return _sub_color(m, rule.target)
+        return m.group(0)
+
+    return _COLOR.sub(color, text)
+
+
+def restyle_ini(text: str, rules: Rules) -> str:
+    for key, value in rules.ini.items():
+        text = re.sub(rf"(?m)^({re.escape(key)}=)\d+(\r?)$", rf"\g<1>{value}\g<2>", text)
+    return text
+
+
+def restyle_dir(skin_dir: Path, rules: Rules) -> int:
+    """Apply the rules in place to every XML and Resolution Profile in ``skin_dir``."""
+    changed = 0
+    for path in sorted(skin_dir.glob("*.xml")) + sorted(skin_dir.glob("*.ini")):
+        raw = path.read_bytes()
+        text = raw.decode("latin-1")  # byte-preserving round trip
+        new = restyle_xml(text, rules) if path.suffix == ".xml" else restyle_ini(text, rules)
+        if new != text:
+            path.write_bytes(new.encode("latin-1"))
+            changed += 1
+    return changed
