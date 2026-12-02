@@ -1,0 +1,350 @@
+"""Veeshan control art: buttons, title-bar buttons, scrollbars, checkboxes, tabs.
+
+Unlike frames (see ``frames.py``), control art keeps Daybreak's geometry. Every
+Baseline animation matched in ``skin/controls.toml`` is redrawn at its own size,
+packed into ``veeshan_controls.tga``, and the animation is pointed at the new
+piece in place. Size and hotspot stay the same, so every template and window that
+uses the animation picks up the new look with no other change.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from .atlas import pack
+from .tokens import RGB, Tokens
+
+ATLAS = "veeshan_controls.tga"
+ATLAS_WIDTH = 256
+SS = 4  # supersampling for drawn shapes
+
+STATES = ("pressed_flyby", "pressed_disabled", "pressed", "flyby", "disabled", "normal")
+_STATE_WORDS = (
+    ("PressedFlyby", "pressed_flyby"),
+    ("PressedDisabled", "pressed_disabled"),
+    ("Pressed", "pressed"),
+    ("Flyby", "flyby"),
+    ("Disabled", "disabled"),
+)
+
+_ANIM = re.compile(r'<Ui2DAnimation item="(?P<name>[^"]+)">(?P<body>.*?)</Ui2DAnimation>', re.S)
+_FRAME = re.compile(
+    r"<Texture>(?P<tex>[^<]+)</Texture>\s*<Location>\s*<X>(?P<x>-?\d+)</X>\s*<Y>(?P<y>-?\d+)</Y>\s*</Location>"
+    r"\s*<Size>\s*<CX>(?P<w>\d+)</CX>\s*<CY>(?P<h>\d+)</CY>"
+)
+
+
+def state_of(name: str) -> str:
+    for word, state in _STATE_WORDS:
+        if word in name:
+            return state
+    return "normal"
+
+
+@dataclass(frozen=True)
+class Source:
+    """One Baseline animation frame: where its art is and what it looks like."""
+
+    name: str
+    texture: str
+    x: int
+    y: int
+    w: int
+    h: int
+    image: Image.Image  # the original pixels, RGBA
+
+    @property
+    def content(self) -> tuple[int, int, int, int]:
+        """Bounding box of the visible pixels, or the whole piece if it is empty."""
+        return self.image.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox() or (0, 0, self.w, self.h)
+
+
+def baseline_sources(skin_dir: Path, pattern: re.Pattern[str]) -> dict[str, Source]:
+    """Single-frame animations in EQUI_Animations.xml whose names match ``pattern``."""
+    text = (skin_dir / "EQUI_Animations.xml").read_bytes().decode("latin-1")
+    textures: dict[str, Image.Image] = {}
+    found = {}
+    for m in _ANIM.finditer(text):
+        name = m.group("name")
+        frames = list(_FRAME.finditer(m.group("body")))
+        if not pattern.search(name) or len(frames) != 1:
+            continue
+        f = frames[0]
+        tex = f.group("tex")
+        if tex not in textures:
+            path = skin_dir / tex
+            textures[tex] = Image.open(path).convert("RGBA") if path.exists() else None
+        x, y, w, h = (int(f.group(k)) for k in "xywh")
+        src = textures[tex]
+        image = src.crop((x, y, x + w, y + h)) if src else Image.new("RGBA", (w, h))
+        found[name] = Source(name, tex, x, y, w, h, image)
+    return found
+
+
+# --- drawing ---------------------------------------------------------------
+
+
+def _rgba(c: RGB | None, a: int = 255):
+    return None if c is None else c + (a,)
+
+
+def _canvas(w: int, h: int) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    im = Image.new("RGBA", (w * SS, h * SS))
+    return im, ImageDraw.Draw(im)
+
+
+def _down(im: Image.Image, w: int, h: int) -> Image.Image:
+    return im.resize((w, h), Image.Resampling.BOX)
+
+
+def draw_button(w: int, h: int, look: dict) -> Image.Image:
+    """A flat face with a 1px line, an optional inner line and a top sheen."""
+    im = Image.new("RGBA", (w, h), _rgba(look["fill"]))
+    d = ImageDraw.Draw(im)
+    if look.get("sheen") and h > 4:
+        d.line((1, 1, w - 2, 1), fill=_rgba(look["sheen"]))
+    d.rectangle((0, 0, w - 1, h - 1), outline=_rgba(look["line"]))
+    if look.get("inner") and w > 4 and h > 4:
+        d.rectangle((1, 1, w - 2, h - 2), outline=_rgba(look["inner"]))
+    return im
+
+
+def draw_glyph(w: int, h: int, box: tuple[int, int, int, int], shape: str, color: RGB) -> Image.Image:
+    """A title-bar or scrollbar symbol drawn inside ``box`` (the original's visible area)."""
+    im, d = _canvas(w, h)
+    x0, y0, x1, y1 = (v * SS for v in box)
+    bw, bh = x1 - x0, y1 - y0
+    c = _rgba(color)
+    # Pillow fills shapes up to and including their far edge, hence the -1s.
+    cx, cy = (x0 + x1 - 1) / 2, (y0 + y1 - 1) / 2
+    if shape == "x":
+        # Small X's only read when pixel-exact: two 2px diagonals, no smoothing.
+        im = Image.new("RGBA", (w, h))
+        bx0, by0, bx1, by1 = box
+        s = min(bx1 - bx0 - 1, by1 - by0)
+        ox, oy = bx0 + (bx1 - bx0 - s - 1) // 2, by0 + (by1 - by0 - s) // 2
+        for i in range(s):
+            for col in (i, i + 1, s - i, s - 1 - i):
+                im.putpixel((ox + col, oy + i), c)
+        return im
+    elif shape == "bar":
+        d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=c)
+    elif shape in ("up", "down", "left", "right"):
+        vertical = shape in ("up", "down")
+        across = (bw if vertical else bh) - 1            # the arrow's base
+        along = min(bh if vertical else bw, across * 0.7)  # its height
+        half = across / 2
+        if vertical:
+            tip, base = (cy - along / 2, cy + along / 2) if shape == "up" else (cy + along / 2, cy - along / 2)
+            pts = [(cx, tip), (cx - half, base), (cx + half, base)]
+        else:
+            tip, base = (cx - along / 2, cx + along / 2) if shape == "left" else (cx + along / 2, cx - along / 2)
+            pts = [(tip, cy), (base, cy - half), (base, cy + half)]
+        d.polygon(pts, fill=c)
+    else:
+        raise SystemExit(f"controls.toml: unknown glyph shape {shape!r}")
+    return _down(im, w, h)
+
+
+def tint(original: Image.Image, color: RGB) -> Image.Image:
+    """The original's shape in one color: keeps its alpha and shading, swaps its hue."""
+    gray = original.convert("L")
+    lo, hi = gray.getextrema()
+    span = max(hi - lo, 1)
+    out = Image.new("RGBA", original.size)
+    src, alpha = gray.load(), original.getchannel("A").load()
+    px = out.load()
+    for y in range(original.height):
+        for x in range(original.width):
+            k = 0.6 + 0.4 * (src[x, y] - lo) / span  # keep a little of the original shading
+            px[x, y] = tuple(round(v * k) for v in color) + (alpha[x, y],)
+    return out
+
+
+def draw_thumb(w: int, h: int, part: str, look: dict) -> Image.Image:
+    """One slice of a scrollbar thumb: a bar 2px in from each long side, rounded at its ends."""
+    horizontal = part in ("left", "right") or (part == "middle" and w < h)
+    # Work vertically; rotate the result for horizontal thumbs.
+    W, H = (h, w) if horizontal else (w, h)
+    im = Image.new("RGBA", (W, H))
+    d = ImageDraw.Draw(im)
+    inset = 2 if W >= 8 else 0
+    left, right = inset, W - 1 - inset
+    end = part in ("top", "bottom", "left", "right")
+    for y in range(H):
+        from_end = (y if part in ("top", "left") else H - 1 - y) if end else H
+        if from_end == 0:
+            d.line((left + 1, y, right - 1, y), fill=_rgba(look["line"]))
+            continue
+        d.line((left, y, right, y), fill=_rgba(look["fill"]))
+        d.point((left, y), fill=_rgba(look["line"]))
+        d.point((right, y), fill=_rgba(look["line"]))
+        if look.get("sheen") and right - left > 2:
+            d.point((left + 1, y), fill=_rgba(look["sheen"]))
+    if horizontal:
+        # Our "top" end becomes the left end.
+        im = im.transpose(Image.Transpose.ROTATE_90).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    return im
+
+
+def draw_check(w: int, h: int, box: tuple[int, int, int, int], look: dict, checked: bool) -> Image.Image:
+    """A square box in the original's visible area, with a check mark when checked."""
+    x0, y0, x1, y1 = box
+    s = min(x1 - x0, y1 - y0)
+    x0, y0 = x0 + (x1 - x0 - s) // 2, y0 + (y1 - y0 - s) // 2
+    im = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(im)
+    d.rectangle((x0, y0, x0 + s - 1, y0 + s - 1), fill=_rgba(look["well"]), outline=_rgba(look["line"]))
+    if checked:
+        big, bd = _canvas(w, h)
+        k = SS
+        pts = [
+            ((x0 + s * 0.24) * k, (y0 + s * 0.52) * k),
+            ((x0 + s * 0.43) * k, (y0 + s * 0.72) * k),
+            ((x0 + s * 0.78) * k, (y0 + s * 0.30) * k),
+        ]
+        bd.line(pts, fill=_rgba(look["mark"]), width=round(s * 0.16 * k), joint="curve")
+        im.alpha_composite(_down(big, w, h))
+    return im
+
+
+def draw_radio(w: int, h: int, box: tuple[int, int, int, int], look: dict, checked: bool) -> Image.Image:
+    x0, y0, x1, y1 = box
+    s = min(x1 - x0, y1 - y0)
+    x0, y0 = x0 + (x1 - x0 - s) / 2, y0 + (y1 - y0 - s) / 2
+    im, d = _canvas(w, h)
+    k = SS
+    d.ellipse((x0 * k, y0 * k, (x0 + s) * k - 1, (y0 + s) * k - 1), fill=_rgba(look["line"]))
+    d.ellipse(((x0 + 1.5) * k, (y0 + 1.5) * k, (x0 + s - 1.5) * k - 1, (y0 + s - 1.5) * k - 1), fill=_rgba(look["well"]))
+    if checked:
+        m = s * 0.3
+        d.ellipse(((x0 + m) * k, (y0 + m) * k, (x0 + s - m) * k - 1, (y0 + s - m) * k - 1), fill=_rgba(look["mark"]))
+    return _down(im, w, h)
+
+
+# --- the spec --------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Rule:
+    match: re.Pattern[str]
+    draw: str
+    look: str
+    shape: str | None = None
+
+
+def _look_table(spec: dict, tokens: Tokens) -> dict[str, dict[str, dict]]:
+    looks = {}
+    for look, states in spec.get("look", {}).items():
+        looks[look] = {
+            state: {k: tokens.color(v) for k, v in colors.items()} for state, colors in states.items()
+        }
+        if "normal" not in looks[look]:
+            raise SystemExit(f"controls.toml: look {look!r} needs a normal state")
+    return looks
+
+
+def _state_look(looks: dict, look: str, state: str) -> dict:
+    table = looks[look]
+    for s in (state, state.replace("pressed_", ""), "pressed" if state.startswith("pressed") else None, "normal"):
+        if s and s in table:
+            return table[s]
+    return table["normal"]
+
+
+def render(src: Source, rule: Rule, looks: dict) -> Image.Image:
+    state = state_of(src.name)
+    look = _state_look(looks, rule.look, state)
+    checked = state.startswith("pressed")
+    if rule.draw == "button":
+        return draw_button(src.w, src.h, look)
+    if rule.draw == "glyph":
+        return draw_glyph(src.w, src.h, src.content, rule.shape or "", look["color"])
+    if rule.draw == "tint":
+        return tint(src.image, look["color"])
+    if rule.draw == "thumb":
+        part = (rule.shape or "").lower()
+        return draw_thumb(src.w, src.h, part, look)
+    if rule.draw == "check":
+        return draw_check(src.w, src.h, src.content, look, checked)
+    if rule.draw == "radio":
+        return draw_radio(src.w, src.h, src.content, look, checked)
+    raise SystemExit(f"controls.toml: unknown draw {rule.draw!r} for {src.name}")
+
+
+def load_rules(spec: dict, looks: dict) -> list[Rule]:
+    rules = []
+    for p in spec.get("piece", []):
+        rule = Rule(re.compile(p["match"]), p["draw"], p["look"], p.get("shape"))
+        if rule.look not in looks:
+            raise SystemExit(f"controls.toml: {p['match']} uses unknown look {rule.look!r}")
+        rules.append(rule)
+    return rules
+
+
+def _shape_for(rule: Rule, name: str) -> Rule:
+    """``shape = "$1"`` takes the shape from the match's first group (for thumbs)."""
+    if rule.shape and rule.shape.startswith("$"):
+        group = rule.match.search(name).group(int(rule.shape[1:]))
+        return Rule(rule.match, rule.draw, rule.look, group)
+    return rule
+
+
+def plan(skin_dir: Path, rules: list[Rule], looks: dict) -> dict[str, Image.Image]:
+    """Every matched animation's new image, by animation name."""
+    if not rules:
+        return {}
+    union = re.compile("|".join(f"(?:{r.match.pattern})" for r in rules))
+    images = {}
+    for name, src in baseline_sources(skin_dir, union).items():
+        rule = next(r for r in rules if r.match.search(name))
+        images[name] = render(src, _shape_for(rule, name), looks)
+    return images
+
+
+def repoint(animations_xml: str, pieces: dict[str, tuple[int, int]], atlas_size: tuple[int, int]) -> str:
+    """Point each named animation at its spot in our atlas and declare the atlas."""
+
+    def one(m: re.Match[str]) -> str:
+        spot = pieces.get(m.group("name"))
+        if spot is None:
+            return m.group(0)
+        x, y = spot
+        body = re.sub(r"<Texture>[^<]+</Texture>", f"<Texture>{ATLAS}</Texture>", m.group("body"), count=1)
+        body = re.sub(r"(<Location>\s*<X>)-?\d+(</X>\s*<Y>)-?\d+(</Y>)", rf"\g<1>{x}\g<2>{y}\g<3>", body, count=1)
+        return m.group(0).replace(m.group("body"), body)
+
+    out = _ANIM.sub(one, animations_xml)
+    if f'<TextureInfo item="{ATLAS}">' not in out:
+        nl = "\r\n" if "\r\n" in out else "\n"
+        w, h = atlas_size
+        info = (
+            f'\t<TextureInfo item="{ATLAS}">{nl}\t\t<Size>{nl}\t\t\t<CX>{w}</CX>{nl}\t\t\t<CY>{h}</CY>{nl}'
+            f"\t\t</Size>{nl}\t</TextureInfo>{nl}"
+        )
+        i = out.find("\t<TextureInfo")
+        if i < 0:
+            i = out.find("<TextureInfo")
+        if i < 0:
+            raise SystemExit("EQUI_Animations.xml has no TextureInfo to put ours beside")
+        out = out[:i] + info + out[i:]
+    return out
+
+
+def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
+    spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
+    looks = _look_table(spec, tokens)
+    images = plan(out_dir, load_rules(spec, looks), looks)
+    if not images:
+        return []
+    atlas, pieces = pack(images, ATLAS_WIDTH, ATLAS)
+    atlas.save(out_dir / ATLAS, format="TGA")
+    path = out_dir / "EQUI_Animations.xml"
+    text = path.read_bytes().decode("latin-1")
+    path.write_bytes(repoint(text, {p.name: (p.x, p.y) for p in pieces}, atlas.size).encode("latin-1"))
+    return sorted(images)

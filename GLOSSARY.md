@@ -78,6 +78,10 @@ _Avoid_: custom art, replacement image
 A named look for window borders and title bars (e.g. `window`, `inner`) that Veeshan draws itself and assigns to Baseline window templates.
 _Avoid_: border skin, frame theme
 
+**Control Look**:
+The colors one kind of control (button, symbol, checkbox, scrollbar thumb) takes in each of its states: normal, mouse-over, pressed or checked, and disabled.
+_Avoid_: button theme, control skin
+
 **Design Token**:
 A named visual value (color, border width, font choice) that both the generated textures and the XML read from, so the look is defined in one place.
 _Avoid_: theme variable, style constant

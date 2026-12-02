@@ -1,0 +1,116 @@
+# Veeshan control art (M2c).
+# Each Baseline animation matched below is redrawn at its own size from Design
+# Tokens into veeshan_controls.tga, and the animation is pointed at the new
+# piece. Sizes never change, so windows and templates need no edits.
+#
+# The state comes from the animation's name: Normal, Flyby (mouse over),
+# Pressed (also "checked"), PressedFlyby, Disabled, PressedDisabled. A look
+# without a given state falls back to its pressed or normal entry.
+#
+# draw:   button  flat face: fill, line, optional inner line and top sheen
+#         glyph   symbol drawn where Daybreak's was: shape x, bar, up, down, left, right
+#         tint    Daybreak's shape kept, recolored (for detailed symbols like "?")
+#         thumb   scrollbar thumb slice; shape names the slice ("$1" = from the match)
+#         check   checkbox; radio  radio button: well, line, mark
+
+[look.button]
+normal        = { fill = "surface.raised", line = "border.muted",     sheen = "surface.hover" }
+flyby         = { fill = "surface.hover",  line = "border.edge",      sheen = "border.mid" }
+pressed       = { fill = "surface.sunken", line = "border.edge",      inner = "border.mid" }
+pressed_flyby = { fill = "surface.sunken", line = "border.highlight", inner = "border.muted" }
+disabled      = { fill = "surface.base",   line = "border.mid" }
+
+[look.glyph]
+normal        = { color = "text.muted" }
+flyby         = { color = "text.heading" }
+pressed       = { color = "border.highlight" }
+pressed_flyby = { color = "text.heading" }
+disabled      = { color = "text.disabled" }
+
+[look.thumb]
+normal = { fill = "border.muted", line = "border.outer", sheen = "border.edge" }
+
+[look.check]
+normal   = { well = "surface.sunken", line = "border.muted", mark = "text.heading" }
+flyby    = { well = "surface.sunken", line = "border.edge",  mark = "text.heading" }
+disabled = { well = "surface.base",   line = "border.mid",   mark = "text.disabled" }
+
+[look.line]
+normal = { color = "border.muted" }
+
+# Push buttons: regular, small, big, square, small square.
+[[piece]]
+match = '^A_(Big|Small)?Btn(Normal|Flyby|Pressed|PressedFlyby|Disabled)$'
+draw = "button"
+look = "button"
+
+[[piece]]
+match = '^A_SquareBtn(Normal|Flyby|Pressed|PressedFlyby|Disabled)(Small)?$'
+draw = "button"
+look = "button"
+
+# Title-bar buttons.
+[[piece]]
+match = '^A_CloseBtn'
+draw = "glyph"
+shape = "x"
+look = "glyph"
+
+[[piece]]
+match = '^A_(Minimize|Maximize)Btn'
+draw = "glyph"
+shape = "bar"
+look = "glyph"
+
+[[piece]]
+match = '^A_(QMark|Tile)Btn'
+draw = "tint"
+look = "glyph"
+
+# Scrollbars.
+[[piece]]
+match = '^A_VSBUp[A-Z]'
+draw = "glyph"
+shape = "up"
+look = "glyph"
+
+[[piece]]
+match = '^A_VSBDown[A-Z]'
+draw = "glyph"
+shape = "down"
+look = "glyph"
+
+[[piece]]
+match = '^A_HSBLeft[A-Z]'
+draw = "glyph"
+shape = "left"
+look = "glyph"
+
+[[piece]]
+match = '^A_HSBRight[A-Z]'
+draw = "glyph"
+shape = "right"
+look = "glyph"
+
+[[piece]]
+match = '^A_(?:VSB|HSB)Thumb(Top|Middle|Bottom|Left|Right)$'
+draw = "thumb"
+shape = "$1"
+look = "thumb"
+
+# Checkboxes (single and the taller _Double) and radio buttons.
+[[piece]]
+match = '^A_CheckBox'
+draw = "check"
+look = "check"
+
+[[piece]]
+match = '^A_RadioBtn'
+draw = "radio"
+look = "check"
+
+# Tab and tab-page frame lines.
+[[piece]]
+match = '^A_Tab'
+draw = "tint"
+look = "line"

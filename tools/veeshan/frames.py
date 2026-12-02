@@ -18,6 +18,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from .atlas import Piece, pack as pack_images
 from .tokens import RGB, Tokens
 
 ATLAS = "veeshan_frames.tga"
@@ -125,38 +126,13 @@ def cut_title(style: FrameStyle) -> dict[str, Image.Image]:
     return {slot: img for slot in TITLE_SLOTS}
 
 
-@dataclass(frozen=True)
-class Piece:
-    name: str
-    x: int
-    y: int
-    w: int
-    h: int
-
-
 def pack(styles: dict[str, FrameStyle]) -> tuple[Image.Image, list[Piece]]:
-    """Shelf-pack every style's pieces into one atlas, 1px apart, identical images shared."""
-    atlas = Image.new("RGBA", (ATLAS_SIZE, ATLAS_SIZE))
-    placed: dict[bytes, tuple[int, int]] = {}
-    pieces: list[Piece] = []
-    x = y = shelf = 0
+    """Every style's border and title pieces in one atlas."""
+    named: dict[str, Image.Image] = {}
     for style in styles.values():
-        named = {f"VA_{style.name}_{s}": im for s, im in cut_border(style).items()}
+        named |= {f"VA_{style.name}_{s}": im for s, im in cut_border(style).items()}
         named |= {f"VA_{style.name}_Title{s}": im for s, im in cut_title(style).items()}
-        for name, im in named.items():
-            key = im.size[0].to_bytes(2, "big") + im.size[1].to_bytes(2, "big") + im.tobytes()
-            if key not in placed:
-                w, h = im.size
-                if x + w > ATLAS_SIZE:
-                    x, y, shelf = 0, y + shelf + 1, 0
-                if y + h > ATLAS_SIZE:
-                    raise SystemExit(f"{ATLAS}: frame pieces don't fit in {ATLAS_SIZE}px")
-                atlas.paste(im, (x, y))
-                placed[key] = (x, y)
-                x, shelf = x + w + 1, max(shelf, h)
-            px, py = placed[key]
-            pieces.append(Piece(name, px, py, *im.size))
-    return atlas, pieces
+    return pack_images(named, ATLAS_SIZE, ATLAS, height=ATLAS_SIZE)
 
 
 def animations_xml(pieces: list[Piece]) -> str:
