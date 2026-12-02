@@ -78,6 +78,10 @@ _Avoid_: custom art, replacement image
 A named look for window borders and title bars (e.g. `window`, `inner`) that Veeshan draws itself and assigns to Baseline window templates.
 _Avoid_: border skin, frame theme
 
+**Layout Adjustment**:
+A single spacing or size change to a Window Veeshan does not own, stated as "from this Baseline value to this one" so it stops applying if Daybreak changes that layout.
+_Avoid_: tweak, patch, nudge
+
 **Control Look**:
 The colors one kind of control (button, symbol, checkbox, scrollbar thumb) takes in each of its states: normal, mouse-over, pressed or checked, and disabled.
 _Avoid_: button theme, control skin

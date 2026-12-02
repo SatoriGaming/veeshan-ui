@@ -64,6 +64,8 @@ To redesign a Window, copy its file from `baseline/` into `skin/files/` and edit
 - **Buttons, title-bar buttons, scrollbars, checkboxes, radio buttons, tab lines:** `skin/controls.toml` (Control Looks and which Daybreak animations are redrawn with them). After a Baseline import, skim the `EQUI_Animations.xml` diff for control animations Daybreak added or renamed; they keep Daybreak's art until a pattern matches them.
 - **Which textures are generated:** `skin/textures.toml`. To replace one with hand-made art, drop a file with the same name into `skin/files/`; it wins.
 
+- **Spacing in a Window we don't own:** `skin/layout.toml` (Layout Adjustments). Each names the old value; if a Game Release changes it, the build stops with a message so you can re-check that window.
+
 After a Baseline import, skim the diff for new colors Daybreak introduced. They stay Daybreak's until a Restyle Rule maps them.
 
 ## Making a release

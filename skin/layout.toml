@@ -1,0 +1,30 @@
+# Layout Adjustments: spacing fixes to Windows we don't own (yet).
+# Each changes one value of one element from `from` to `to` in every file where
+# it has that value. If Daybreak changes the old value, the build stops so the
+# fix can be reviewed. Windows we redesign in M3 replace these.
+
+# Inventory: the tab area ran 4px from the right-hand column (name, XP, weight),
+# so the page's scrollbar sat against the text. Narrow the tab area by 5px and
+# widen the window by the same, so the equipment page keeps its width.
+[[adjust]]
+files = "EQUI_InventoryWindow*.xml"
+element = "IW_Subwindows"
+tag = "RightAnchorOffset"
+from = 115
+to = 120
+
+[[adjust]]
+files = "EQUI_InventoryWindow*.xml"
+element = "InventoryWindow"
+tag = "CX"
+from = 504
+to = 509
+
+# Alternate Advancement: the right-hand panel (XP gauge, points) began a pixel
+# inside the tab area. Narrow the tab area by 8px; the ability list scrolls.
+[[adjust]]
+files = "EQUI_AAWindow.xml"
+element = "AAW_Subwindows"
+tag = "RightAnchorOffset"
+from = 146
+to = 154
