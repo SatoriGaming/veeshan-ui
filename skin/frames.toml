@@ -1,0 +1,22 @@
+# Veeshan window frames (M2b).
+# Each style is drawn from Design Tokens into veeshan_frames.tga. The build then
+# points the listed Baseline WindowDrawTemplates at those pieces. Templates not
+# listed keep Daybreak's frames.
+
+[style.window]                 # every main window: dark outer edge, 2px bronze line
+layers = ["border.outer", "border.edge", "border.edge"]
+radius = "frame.corner_px"
+title = { fill = "surface.raised", rule = "border.outer", height = 16 }
+
+[style.inner]                  # panels and lists inside a window: one dark line
+layers = ["border.outer"]
+radius = 0
+
+[templates]
+WDT_Rounded = "window"         # 160 windows
+WDT_RoundedNoTitle = "window"  # 146
+WDT_Def = "window"             # 194
+WDT_Def2 = "window"
+WDT_Inner = "inner"            # 1,332 inner panels
+WDT_InnerSolid = "inner"       # 145
+WDT_InnerBlack = "inner"

@@ -74,6 +74,10 @@ _Avoid_: patch, theme override, find-and-replace
 A Baseline texture that the build redraws from Design Tokens, keeping its name, size and alpha so the XML still finds it.
 _Avoid_: custom art, replacement image
 
+**Frame Style**:
+A named look for window borders and title bars (e.g. `window`, `inner`) that Veeshan draws itself and assigns to Baseline window templates.
+_Avoid_: border skin, frame theme
+
 **Design Token**:
 A named visual value (color, border width, font choice) that both the generated textures and the XML read from, so the look is defined in one place.
 _Avoid_: theme variable, style constant

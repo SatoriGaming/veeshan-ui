@@ -6,6 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
+from .frames import apply_frames
 from .config import BASELINE_SKIN_NAME, SKIN_NAME, Repo
 from .restyle import Rules, restyle_dir
 from .textures import generate
@@ -39,6 +40,8 @@ def build(repo: Repo, out: Path | None = None) -> Path:
             restyle_dir(out, Rules.load(repo.skin / "restyle.toml", tokens))
         if (repo.skin / "textures.toml").exists():
             generate(repo.skin / "textures.toml", tokens, repo.baseline, out)
+        if (repo.skin / "frames.toml").exists():
+            apply_frames(repo.skin / "frames.toml", tokens, out)
 
     # Owned Files last: a hand-made file always wins over a generated or restyled one.
     for rel in owned_files(repo):
