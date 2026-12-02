@@ -1,0 +1,42 @@
+# Required Controls: Controls the client is known to look up by name.
+# A Redesigned Window that leaves one out fails `veeshan check`.
+# Grown automatically by `veeshan import-baseline` (Controls Daybreak adds) and
+# `veeshan check-log --learn` (Controls named in a real UIErrors.txt).
+
+[AdvancedLootWnd]
+controls = [
+    "ADLW_AutoCollectionsCheckbox",
+]
+
+[FindItemWnd]
+controls = [
+    "FIW_EquippableCheckbox",
+]
+
+[MerchantWnd]
+controls = [
+    "MW_AuctionBuySlotsButton",
+    "MW_AuctionCancelButton",
+    "MW_AuctionDurationCombo",
+    "MW_AuctionDurationLabel",
+    "MW_AuctionList",
+    "MW_AuctionListButton",
+    "MW_AuctionPage",
+    "MW_AuctionPreviewLabel",
+    "MW_AuctionPriceEdit",
+    "MW_AuctionSlotsLabel",
+    "MW_AuctionUpdateButton",
+]
+
+[PetInfoWindow]
+controls = [
+    "PetPanel",
+    "PetPanels",
+]
+
+[SpellDisplayWindow]
+controls = [
+    "SDW_Socket_Slot_1_Description",
+    "SDW_Socket_Slot_1_Glyph",
+    "SDW_Socket_Slot_1_Screen",
+]

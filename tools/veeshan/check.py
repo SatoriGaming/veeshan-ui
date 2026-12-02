@@ -79,6 +79,10 @@ def check(
 
     built_includes = includes(build_dir)
     for inc in includes(baseline_dir):
+        # Some includes (SIDL.xml) aren't shipped in the skin; the client finds them in
+        # uifiles/default. Only Baseline-shipped files must be present.
+        if not (baseline_dir / inc).exists():
+            continue
         if inc not in built_includes or not (build_dir / inc).exists():
             problems.append(Problem(ERROR, "EQUI.xml", "", "missing-include", inc))
 

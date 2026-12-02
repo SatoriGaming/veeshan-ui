@@ -33,6 +33,16 @@ def test_missing_window_file_and_include(tmp_path):
     assert all(p.severity == ERROR for p in check(base, built))
 
 
+def test_includes_the_baseline_does_not_ship_are_ignored(tmp_path):
+    # Daybreak's EQUI.xml includes SIDL.xml, which lives in uifiles/default instead.
+    files = {"EQUI_W.xml": window_xml("W", []), "SIDL.xml": ""}
+    base = write_skin(tmp_path / "base", files)
+    built = write_skin(tmp_path / "built", files)
+    (base / "SIDL.xml").unlink()
+    (built / "SIDL.xml").unlink()
+    assert check(base, built) == []
+
+
 def test_only_files_limits_control_comparison(tmp_path):
     base = write_skin(tmp_path / "base", {"EQUI_W.xml": window_xml("W", ["A", "B"])})
     built = write_skin(tmp_path / "built", {"EQUI_W.xml": window_xml("W", ["A"])})
