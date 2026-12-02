@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Test
+        run: uv run pytest
+
+      - name: Build and check the skin
+        run: uv run veeshan build
+
+      - name: Publish release zip
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          uv run veeshan package --version "$TAG"
+          baseline=$(sed -n 's/^release = "\(.*\)"/\1/p' baseline.toml)
+          gh release create "$TAG" "dist/veeshan_ui-$TAG.zip" \
+            --title "Veeshan UI $TAG" \
+            --notes "Built on Baseline $baseline (EverQuest Legends Game Release $baseline)."

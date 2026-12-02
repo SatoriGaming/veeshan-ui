@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# The Baseline is kept byte-for-byte as Daybreak ships it (CRLF and all).
+baseline/** -text
+
+*.tga binary
+*.dds binary
+*.cur binary
+*.png binary
+*.jpg binary
+*.zip binary

@@ -1,0 +1,3 @@
+# Required Controls are learned, not inferred from the XML
+
+The client looks up only some of a Window's Controls by name, and nothing in the skin XML says which. SpinUI Reloaded leaves out over a thousand Baseline Controls, but the client logged only 24 errors. If every missing Control were an error, the check would be useless. If none were, it would miss the errors that matter. So `skin/required-controls.toml` is grown from evidence: Controls Daybreak adds in a Game Release (which is what all 24 of Spin's errors were) and Controls named in a real `UIErrors.txt`. A missing Required Control fails the build. Any other missing Control is a warning until it's acknowledged in `skin/dropped-controls.toml`.

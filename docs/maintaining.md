@@ -1,0 +1,62 @@
+# Maintaining Veeshan UI
+
+Terms in **bold** are defined in [GLOSSARY.md](../GLOSSARY.md).
+
+## Day to day
+
+| Task | Command |
+|---|---|
+| Build and check | `uv run veeshan build` (add `-v` to list warnings) |
+| Put the build in the game | `uv run veeshan deploy`, then `/loadskin veeshan_ui` in game |
+| Read the client's error log | `uv run veeshan check-log "<EQL folder>\UIErrors.txt"` |
+| Run the tooling's tests | `uv run pytest` |
+
+`deploy` copies `dist/veeshan_ui` to `C:\Users\Public\Daybreak Game Company\Installed Games\EverQuest Legends\uifiles\veeshan_ui`, replacing whatever was there, so no stale files from older builds linger. It's only a copy: copying the folder by hand does the same thing. If the game is installed somewhere else, create `veeshan.local.toml` in the repo root:
+
+```toml
+eql_path = 'D:\Games\EverQuest Legends'
+```
+
+## When Daybreak ships a Game Release
+
+1. Get the new `default_modern` folder from the updated client (`<EQL folder>\uifiles\default_modern`).
+2. Import it, using the date of the patch notes:
+   ```sh
+   uv run veeshan import-baseline "<path to default_modern>" --release 2026-12-15
+   ```
+   This replaces `baseline/`, writes `docs/upgrades/2026-12-15.md`, adds any new Controls to `skin/required-controls.toml`, and commits and tags `baseline-2026-12-15`.
+3. Work through the upgrade report:
+   - **Owned Files Daybreak changed**: see what changed with
+     `git diff baseline-<previous> baseline-<new> -- baseline/<file>`
+     and carry the relevant parts into `skin/files/<file>`.
+   - **New Controls (now Required)**: any Owned File missing one fails `veeshan build` until you add it.
+4. `uv run veeshan build`, then deploy, and load the skin in game.
+5. Check `UIErrors.txt`. A clean load means the file is missing or empty.
+
+## When the client reports UI Errors
+
+```sh
+uv run veeshan check-log UIErrors.txt           # grouped by Window, marked Owned or Baseline
+uv run veeshan check-log UIErrors.txt --learn   # also record them as Required Controls
+```
+
+Errors in a **Baseline** Window mean the Baseline import is out of date or incomplete. Errors in an **Owned** Window mean our file is missing something the client needs. `--learn` makes sure `veeshan build` catches that Control from then on.
+
+## Owning a file
+
+To redesign a Window, copy its file from `baseline/` into `skin/files/` and edit it there. From then on, Veeshan owns the whole file (see [ADR-0002](adr/0002-full-skin-assembled-from-baseline.md)).
+
+- Keep every Required Control.
+- If you deliberately drop other Baseline Controls (`veeshan build -v` lists them), record them in `skin/dropped-controls.toml`:
+  ```toml
+  [TargetWindow]
+  controls = ["TWDragBox1"]
+  reason = "Dragging is handled by the title bar"
+  ```
+- Windows with many near-identical Variants are generated from one source per **Shape** (see [ADR-0001](adr/0001-generate-variants-from-shapes.md)). The generator arrives with the first Redesigned Window that needs it.
+
+## Making a release
+
+1. Update `version` in `pyproject.toml` (semantic versioning: `0.x` until v1.0).
+2. Commit, then `git tag v0.2.0 && git push --follow-tags`.
+3. CI tests, builds and checks the skin, then publishes `veeshan_ui-v0.2.0.zip` to GitHub Releases, noting the Baseline it was built on.

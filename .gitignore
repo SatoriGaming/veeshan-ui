@@ -1,0 +1,19 @@
+# Local-only reference material (SpinUI Reloaded, client logs): not ours to publish
+/example/
+/source/
+
+# Build output
+/dist/
+
+# Per-machine settings
+veeshan.local.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
