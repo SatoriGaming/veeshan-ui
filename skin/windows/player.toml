@@ -1,0 +1,62 @@
+# Player window (M3): every PlayerWindow Variant from one template,
+# skin/windows/player.xml.j2 (ADR-0001). Sizes are client pixels.
+#
+#   ┌ Name ............. 50 SHM/MNK/NEC   ✉ 00:30 ● ┐  header
+#   │ HP ███████████████████████ 4069 / 4069   100 │  pet HP along the bottom edge
+#   │ Mana ███████████████████ 6385 / 6385     100 │  casting bar over it, mana tick under
+#   │ End  ███████████████████ 3088 / 3088     100 │  swing timers under
+#   │ ▬▬▬▬▬▬▬ XP ▬▬▬▬▬▬▬▬   ▬▬▬▬▬▬ AA ▬▬▬▬▬▬▬▬▬ │
+#   │ XP            99      AA              96     │
+#   └ Evasive Stance                  Over Channel ┘
+
+[shape]
+template = "player.xml.j2"
+file = "EQUI_PlayerWindow{n}.xml"    # {n} is empty for Variant 0
+
+[design]
+width = 320          # Daybreak: 326-336
+min_width = 240      # resizable Variants
+max_width = 420
+frame = 4            # Veeshan frame thickness around the stats panel
+header = 16
+gauge_gap = 2
+hp_height = 16
+bar_height = 14      # mana and endurance
+thin_height = 5      # XP and AA
+split = 150          # where the XP bar ends and AA begins
+name_right = 150     # where the name ends and level/class begin
+tag_width = 28       # "HP", "Mana", "End"
+percent_width = 32
+name_font = 3
+meta_font = 3
+tag_font = 2
+hp_font = 3
+bar_font = 2
+buff_icon = 21       # buffs strip: Daybreak's size, 3 rows
+buff_height = 70
+
+[colors]
+name = "text.heading"
+meta = "text.muted"
+tag = "text.cool"
+value = "text.cool"
+good = "state.good"
+hp = "gauge.hp"
+mana = "gauge.mana"
+endurance = "gauge.endurance"
+casting = "gauge.casting"
+pet_hp = "gauge.pet_hp"
+xp = "gauge.xp"
+aa = "gauge.aa"
+timer = "gauge.aggro"
+rune = "#6c286c"     # Daybreak's rune shield purple
+lines = "#0050dc"    # Daybreak's XP/AA tick marks
+
+[variants]
+0 = { menu = "Fixed Size - Buffs on Top",                       buffs = "top",    resizable = false, large_indicator = false }
+1 = { menu = "Resizable - Buffs on Bottom",                     buffs = "bottom", resizable = true,  large_indicator = false }
+2 = { menu = "Resizable - Buffs on Bottom, Large Attack Indicator", buffs = "bottom", resizable = true, large_indicator = true }
+3 = { menu = "Resizable - Buffs on Top",                        buffs = "top",    resizable = true,  large_indicator = false }
+4 = { menu = "Resizable - Buffs on Top, Large Attack Indicator", buffs = "top",   resizable = true,  large_indicator = true }
+5 = { menu = "Resizable - No Buffs",                            buffs = "none",   resizable = true,  large_indicator = false }
+6 = { menu = "Resizable - No Buffs, Large Attack Indicator",    buffs = "none",   resizable = true,  large_indicator = true }

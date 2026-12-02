@@ -6,7 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
-from . import buffs
+from . import buffs, shapes
 from .controls import apply_controls
 from .frames import apply_frames
 from .layout import apply_layout
@@ -30,7 +30,7 @@ def owned_files(repo: Repo) -> list[Path]:
 
 def redesigned_files(repo: Repo) -> list[str]:
     """Files written whole by Veeshan: Owned Files plus generated Variants."""
-    return sorted({p.name for p in owned_files(repo)} | set(buffs.files(repo.skin)))
+    return sorted({p.name for p in owned_files(repo)} | set(buffs.files(repo.skin)) | set(shapes.files(repo.skin)))
 
 
 def build(repo: Repo, out: Path | None = None) -> Path:
@@ -54,6 +54,7 @@ def build(repo: Repo, out: Path | None = None) -> Path:
             apply_controls(repo.skin / "controls.toml", tokens, out)
         # Redesigned Windows generated from Shapes (ADR-0001).
         buffs.generate(repo.skin, tokens, out)
+        shapes.generate(repo.skin, tokens, out)
 
     if (repo.skin / "layout.toml").exists():
         apply_layout(repo.skin / "layout.toml", out)
