@@ -1,0 +1,43 @@
+# Group window (M3): skin/windows/group.xml.j2. Daybreak ships one Variant.
+#
+#   ┌──────────────── Group ─────────────────┐
+#   │ 12  Brannoc                   ◆ ▲ ●    │  aggro %, name, role icons
+#   │ ██████████████████████████████████ 71  │  HP, percent in the bar
+#   │ ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬  │  mana
+#   │ ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬  │  endurance, then pet HP
+#   │ ...                                    │  up to 11 members
+#   │ [Invite]        [LFG]        [Disband] │
+#   └─────────────────────────────────────────┘
+
+[shape]
+template = "group.xml.j2"
+file = "EQUI_GroupWindow{n}.xml"
+
+[design]
+width = 220          # Daybreak: 167
+frame = 4
+title = 16
+top = 2              # space above the first member
+stride = 50          # one member, top to top (Daybreak: 42)
+name_height = 16
+name_font = 3
+name_x = 26          # name starts after the aggro percent
+hp_height = 18
+hp_font = 4
+hp_dy = 1
+mana_height = 4
+thin_height = 3      # endurance and pet HP
+buttons = 22         # button row height
+button_w = 62
+
+[colors]
+name = "text.body"
+value = "text.cool"
+aggro = "gauge.aggro"
+hp = "gauge.hp"
+mana = "gauge.mana"
+endurance = "gauge.endurance"
+pet_hp = "gauge.pet_hp"
+
+[variants]
+0 = { menu = "Expand Vertically" }
