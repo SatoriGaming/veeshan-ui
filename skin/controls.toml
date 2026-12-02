@@ -12,6 +12,9 @@
 #         tint    Daybreak's shape kept, recolored (for detailed symbols like "?")
 #         thumb   scrollbar thumb slice; shape names the slice ("$1" = from the match)
 #         check   checkbox; radio  radio button: well, line, mark
+#         slider_thumb  knob (button colors) plus the groove after it
+#         slider_fill   filled part of a slider: gradient from..to in the groove
+#         slider_track  empty groove (slider end caps)
 
 [look.button]
 normal        = { fill = "surface.raised", line = "border.muted",     sheen = "surface.hover" }
@@ -34,6 +37,15 @@ normal = { fill = "border.muted", line = "border.outer", sheen = "border.edge" }
 normal   = { well = "surface.sunken", line = "border.muted", mark = "text.heading" }
 flyby    = { well = "surface.sunken", line = "border.edge",  mark = "text.heading" }
 disabled = { well = "surface.base",   line = "border.mid",   mark = "text.disabled" }
+
+[look.slider]
+normal        = { fill = "surface.raised", line = "border.muted",     sheen = "surface.hover", track = "surface.sunken", track_line = "border.mid" }
+flyby         = { fill = "surface.hover",  line = "border.edge",      sheen = "border.mid",    track = "surface.sunken", track_line = "border.mid" }
+pressed       = { fill = "surface.hover",  line = "border.highlight",                          track = "surface.sunken", track_line = "border.mid" }
+disabled      = { fill = "surface.base",   line = "border.mid",                                track = "surface.base",   track_line = "border.mid" }
+
+[look.slider_fill]
+normal = { from = "border.mid", to = "border.highlight", track = "surface.sunken", track_line = "border.mid" }
 
 [look.line]
 normal = { color = "border.muted" }
@@ -114,3 +126,19 @@ look = "check"
 match = '^A_Tab'
 draw = "tint"
 look = "line"
+
+# Sliders (volume, opacity and the like).
+[[piece]]
+match = '^A_SliderThumb'
+draw = "slider_thumb"
+look = "slider"
+
+[[piece]]
+match = '^A_SliderBackground$'
+draw = "slider_fill"
+look = "slider_fill"
+
+[[piece]]
+match = '^A_SliderEndCap'
+draw = "slider_track"
+look = "slider"

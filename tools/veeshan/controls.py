@@ -227,6 +227,55 @@ def draw_radio(w: int, h: int, box: tuple[int, int, int, int], look: dict, check
     return _down(im, w, h)
 
 
+def _opaque_rows(im: Image.Image, x: int) -> list[int]:
+    a = im.getchannel("A")
+    return [y for y in range(im.height) if a.getpixel((x, y)) > 24]
+
+
+def draw_track(w: int, h: int, rows: list[int], look: dict) -> Image.Image:
+    """A slider's groove: fill with a line above and below, on the original's rows."""
+    im = Image.new("RGBA", (w, h))
+    if not rows:
+        return im
+    top, bottom = min(rows), max(rows)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, top, w - 1, bottom), fill=_rgba(look["track"]))
+    d.line((0, top, w - 1, top), fill=_rgba(look["track_line"]))
+    d.line((0, bottom, w - 1, bottom), fill=_rgba(look["track_line"]))
+    return im
+
+
+def draw_slider_thumb(src: Source, look: dict) -> Image.Image:
+    """Daybreak's thumb image is the knob followed by the groove to its right.
+
+    The knob is the run of opaque pixels on the top row; the groove keeps the
+    rows the original used at its far right.
+    """
+    w, h = src.w, src.h
+    alpha = src.image.getchannel("A")
+    knob = next((x for x in range(w) if alpha.getpixel((x, 0)) <= 24), w)
+    im = draw_track(w, h, _opaque_rows(src.image, w - 1), look)
+    if knob:
+        im.paste(draw_button(knob, h, look), (0, 0))
+    return im
+
+
+def draw_slider_fill(src: Source, look: dict) -> Image.Image:
+    """The filled part of a slider: a left-to-right gradient on the original's rows."""
+    w, h = src.w, src.h
+    im = draw_track(w, h, _opaque_rows(src.image, w // 2), look)
+    rows = _opaque_rows(src.image, w // 2)
+    if not rows:
+        return im
+    a, b = look["from"], look["to"]
+    d = ImageDraw.Draw(im)
+    for x in range(w):
+        k = x / max(w - 1, 1)
+        c = tuple(round(a[i] + (b[i] - a[i]) * k) for i in range(3))
+        d.line((x, min(rows) + 1, x, max(rows) - 1), fill=_rgba(c))
+    return im
+
+
 # --- the spec --------------------------------------------------------------
 
 
@@ -274,6 +323,12 @@ def render(src: Source, rule: Rule, looks: dict) -> Image.Image:
         return draw_check(src.w, src.h, src.content, look, checked)
     if rule.draw == "radio":
         return draw_radio(src.w, src.h, src.content, look, checked)
+    if rule.draw == "slider_thumb":
+        return draw_slider_thumb(src, look)
+    if rule.draw == "slider_fill":
+        return draw_slider_fill(src, look)
+    if rule.draw == "slider_track":
+        return draw_track(src.w, src.h, _opaque_rows(src.image, src.w // 2), look)
     raise SystemExit(f"controls.toml: unknown draw {rule.draw!r} for {src.name}")
 
 
@@ -302,6 +357,8 @@ def plan(skin_dir: Path, rules: list[Rule], looks: dict) -> dict[str, Image.Imag
     union = re.compile("|".join(f"(?:{r.match.pattern})" for r in rules))
     images = {}
     for name, src in baseline_sources(skin_dir, union).items():
+        if not src.w or not src.h:
+            continue  # Daybreak uses 0x0 pieces as "nothing here"
         rule = next(r for r in rules if r.match.search(name))
         images[name] = render(src, _shape_for(rule, name), looks)
     return images

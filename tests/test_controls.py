@@ -92,3 +92,17 @@ def test_plan_draws_each_matched_animation_from_its_rule(tmp_path):
     looks = {"button": {"normal": {"fill": FILL, "line": LINE}}}
     images = plan(tmp_path, [Rule(re.compile(r"^A_Btn"), "button", "button")], looks)
     assert list(images) == ["A_BtnNormal"] and images["A_BtnNormal"].size == (20, 8)
+
+
+def test_slider_thumb_keeps_knob_and_groove_where_daybreak_had_them():
+    from veeshan.controls import Source, draw_slider_thumb
+
+    original = Image.new("RGBA", (40, 14))
+    original.paste((0, 0, 0, 255), (0, 0, 12, 14))       # knob, full height
+    original.paste((64, 64, 64, 255), (12, 3, 40, 11))    # groove, rows 3-10
+    src = Source("A_SliderThumbNormal", "t.tga", 0, 0, 40, 14, original)
+    look = {"fill": FILL, "line": LINE, "track": (8, 5, 3), "track_line": (74, 49, 26)}
+    im = draw_slider_thumb(src, look)
+    assert im.getpixel((0, 0))[:3] == LINE                 # knob edge
+    assert im.getpixel((30, 0))[3] == 0                    # nothing above the groove
+    assert im.getpixel((30, 3))[:3] == (74, 49, 26) and im.getpixel((30, 6))[:3] == (8, 5, 3)
