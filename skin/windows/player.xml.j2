@@ -26,8 +26,10 @@
 {%- set buffs_h = 0 if v.buffs == "none" else d.buff_height -%}
 {%- if v.buffs == "top" -%}
 {%- set buff_t = 1 -%}{%- set sub_t = buff_t + buffs_h + 1 -%}
-{%- else -%}
+{%- elif v.buffs == "bottom" -%}
 {%- set sub_t = 1 -%}{%- set buff_t = sub_t + sub_h + 1 -%}
+{%- else -%}
+{%- set sub_t = 1 -%}{%- set buff_t = sub_t + d.frame -%}{#- empty strip hidden under the panel -#}
 {%- endif -%}
 {%- set sub_e = sub_t + sub_h -%}
 {%- set inner_h = (sub_e if v.buffs != "bottom" else buff_t + buffs_h) + 1 -%}
@@ -203,8 +205,8 @@
 		<ScreenID>PW_Player_Buff_Template</ScreenID>
 		<RelativePosition>true</RelativePosition>
 		<Size>
-			<CX>{{ d.buff_icon + 2 }}</CX>
-			<CY>{{ d.buff_icon + 2 }}</CY>
+			<CX>{{ 0 if v.buffs == "none" else d.buff_icon + 2 }}</CX>
+			<CY>{{ 0 if v.buffs == "none" else d.buff_icon + 2 }}</CY>
 		</Size>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
@@ -212,6 +214,16 @@
 		<Style_Checkbox>false</Style_Checkbox>
 		<Font>1</Font>
 		<FontShadow>true</FontShadow>
+{%- if v.buffs == "none" %}
+		{#- No buffs: the client still makes a button per buff and draws its timer
+		    unclipped, so the text is fully transparent and off to the side. -#}
+		<TextColor>
+			<Alpha>0</Alpha>
+			<R>0</R>
+			<G>0</G>
+			<B>0</B>
+		</TextColor>
+{%- endif %}
 		<TextAlignCenter>true</TextAlignCenter>
 {%- if v.buffs == "none" %}
 		<TextOffsetX>-1000</TextOffsetX>
@@ -363,7 +375,7 @@
 			<Text>Show Pet HP</Text>
 			<Default>true</Default>
 		</Menus>
-{%- for p in ["Screen:PlayerSubWindow", "PW_BuffWindow", "A_AttackIndicatorAnimTop", "A_AttackIndicatorAnimBottom",
+{%- for p in (["PW_BuffWindow", "Screen:PlayerSubWindow"] if v.buffs == "none" else ["Screen:PlayerSubWindow", "PW_BuffWindow"]) + ["A_AttackIndicatorAnimTop", "A_AttackIndicatorAnimBottom",
               "A_AttackIndicatorAnimLeft", "A_AttackIndicatorAnimRight", "A_AttackIndicatorAnimFill",
               "DragBox:PWDragBox1", "DragBox:PWDragBox2", "DragBox:PWDragBox3"] %}
 {#- Daybreak also lists the tick, swing, pet HP and combat timer here, but the client then

@@ -22,13 +22,13 @@ body     = "#f1e7d4"  # parchment: default text
 heading  = "#f8d68c"  # gold: window titles, section labels, active tabs
 muted    = "#a8977a"  # secondary info: timers, units, hints
 disabled = "#6e6354"
-cool     = "#e8eaf0"  # numbers on gauges, where warm text reads poorly on red/blue
+cool     = "#ffffff"  # numbers on gauges: pure white for the most contrast on red, blue and amber
 
 [gauge]
 trough    = "#080503"
 hp        = "#de3e48"
 mana      = "#427ef4"
-endurance = "#9a6a1c"  # deep amber: light text reads on it (3.9:1)
+endurance = "#8a5c16"  # deep amber: white numbers read on it (5.8:1)
 xp        = "#e8c55c"
 aa        = "#7eaaf4"
 casting   = "#b48ef0"  # new: Spin reused the AA blue for casting

@@ -19,8 +19,10 @@
 {%- set buffs_h = 0 if v.buffs == "none" else d.buff_height -%}
 {%- if v.buffs == "top" -%}
 {%- set buff_t = 1 -%}{%- set sub_t = buff_t + buffs_h + 1 -%}
-{%- else -%}
+{%- elif v.buffs == "bottom" -%}
 {%- set sub_t = 1 -%}{%- set buff_t = sub_t + sub_h + 1 -%}
+{%- else -%}
+{%- set sub_t = 1 -%}{%- set buff_t = sub_t + d.frame -%}{#- empty strip hidden under the panel -#}
 {%- endif -%}
 {%- set sub_e = sub_t + sub_h -%}
 {%- set inner_h = (sub_e if v.buffs != "bottom" else buff_t + buffs_h) + 1 -%}
@@ -142,8 +144,8 @@
 		<Animation>TT_Indicator</Animation>
 	</StaticAnimation>
 {{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, d.tot_height + 3, tt_t, 1, tt_b, text_x=3, text_y=d.tot_dy, font=d.tot_font, text_col=c.value) }}
-{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.value, "", 132, tt_t + 2, 110, tt_b, lt=false, align="right") }}
-{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.value, "", 106, tt_t + 2, pct + 4, tt_b, lt=false) }}
+{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.value, "", 156, tt_t + 2, 132, tt_b, lt=false, align="right") }}
+{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.value, "", 128, tt_t + 2, pct + 4, tt_b, lt=false) }}
 {{ m.label("TTargetOfTarget_HPLabel", "TTargetOfTarget_HPLabel", 120, d.tot_font, c.value, "", pct, tt_t + d.tot_dy, 4, tt_b, lt=false, align="right") }}
 
 	<!-- Aggro: your share on the left, the next highest on the right. -->
@@ -156,8 +158,8 @@
 		<ScreenID>TargetBuffSlot</ScreenID>
 		<RelativePosition>true</RelativePosition>
 		<Size>
-			<CX>{{ d.buff_icon + 2 }}</CX>
-			<CY>{{ d.buff_icon + 2 }}</CY>
+			<CX>{{ 0 if v.buffs == "none" else d.buff_icon + 2 }}</CX>
+			<CY>{{ 0 if v.buffs == "none" else d.buff_icon + 2 }}</CY>
 		</Size>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
@@ -165,6 +167,16 @@
 		<Style_Checkbox>false</Style_Checkbox>
 		<Font>1</Font>
 		<FontShadow>true</FontShadow>
+{%- if v.buffs == "none" %}
+		{#- No buffs: the client still makes a button per buff and draws its timer
+		    unclipped, so the text is fully transparent and off to the side. -#}
+		<TextColor>
+			<Alpha>0</Alpha>
+			<R>0</R>
+			<G>0</G>
+			<B>0</B>
+		</TextColor>
+{%- endif %}
 		<TextAlignCenter>true</TextAlignCenter>
 {%- if v.buffs == "none" %}
 		<TextOffsetX>-1000</TextOffsetX>
@@ -282,9 +294,9 @@
 			<X>-6</X>
 			<Y>-5</Y>
 		</KeepOnScreenOffset>
-{%- for p in ["A_TargetBoxStaticAnimTop", "A_TargetBoxStaticAnimBottom", "A_TargetBoxStaticAnimLeft",
+{%- for p in (["Target_BuffWindow"] if v.buffs == "none" else []) + ["A_TargetBoxStaticAnimTop", "A_TargetBoxStaticAnimBottom", "A_TargetBoxStaticAnimLeft",
               "A_TargetBoxStaticAnimRight", "A_TargetBoxStaticAnimFill", "Screen:TargetSubWindow",
-              "DragBox:TWDragBox1", "DragBox:TWDragBox2", "Target_BuffWindow"] %}
+              "DragBox:TWDragBox1", "DragBox:TWDragBox2"] + ([] if v.buffs == "none" else ["Target_BuffWindow"]) %}
 		<Pieces>{{ p }}</Pieces>
 {%- endfor %}
 	</Screen>
