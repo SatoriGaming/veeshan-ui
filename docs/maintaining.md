@@ -30,8 +30,9 @@ eql_path = 'D:\Games\EverQuest Legends'
      `git diff baseline-<previous> baseline-<new> -- baseline/<file>`
      and carry the relevant parts into `skin/files/<file>`.
    - **New Controls (now Required)**: any Owned File missing one fails `veeshan build` until you add it.
-4. `uv run veeshan build`, then deploy, and load the skin in game.
-5. Check `UIErrors.txt`. A clean load means the file is missing or empty.
+4. Copy `<EQL folder>\uifiles\default\SIDL.xml` over `reference/SIDL.xml` too, and check `git diff` for new tags.
+5. `uv run veeshan build`, then deploy, and load the skin in game.
+6. Check `UIErrors.txt`. A clean load means the file is missing or empty.
 
 ## When the client reports UI Errors
 
