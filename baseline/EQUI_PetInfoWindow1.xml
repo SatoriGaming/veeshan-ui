@@ -1,0 +1,1074 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<XML ID="EQInterfaceDefinitionLanguage">
+	<Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes" />
+	<Ui2DAnimation item="PetBlueIconBackground">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_pieces06.tga</Texture>
+			<Location>
+				<X>208</X>
+				<Y>200</Y>
+			</Location>
+				<Size>
+				<CX>8</CX>
+				<CY>8</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="PetRedIconBackground">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_pieces06.tga</Texture>
+			<Location>
+				<X>200</X>
+				<Y>200</Y>
+			</Location>
+				<Size>
+				<CX>8</CX>
+				<CY>8</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+	<Button item="PIW_PetBuff_Template">
+		<ScreenID>Pet_Buff_Template</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>23</CX>
+			<CY>23</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_Checkbox>false</Style_Checkbox>
+		<Template>BDT_PetRedBuff</Template>
+		<DecalOffset>
+			<X>1</X>
+			<Y>1</Y>
+		</DecalOffset>
+		<DecalSize>
+			<CX>21</CX>
+			<CY>21</CY>
+		</DecalSize>
+		<Font>1</Font>
+		<FontShadow>true</FontShadow>
+	</Button>
+
+	<Button item="PIW_Pet0_Button">
+		<ScreenID>Pet0_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet1_Button">
+		<ScreenID>Pet1_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet2_Button">
+		<ScreenID>Pet2_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet3_Button">
+		<ScreenID>Pet3_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet4_Button">
+		<ScreenID>Pet4_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet5_Button">
+		<ScreenID>Pet5_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet6_Button">
+		<ScreenID>Pet6_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet7_Button">
+		<ScreenID>Pet7_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet8_Button">
+		<ScreenID>Pet8_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet9_Button">
+		<ScreenID>Pet9_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet10_Button">
+		<ScreenID>Pet10_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet11_Button">
+		<ScreenID>Pet11_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet12_Button">
+		<ScreenID>Pet12_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet13_Button">
+		<ScreenID>Pet13_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet14_Button">
+		<ScreenID>Pet13_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>	
+	<Button item="PIW_Pet15_Button">
+		<ScreenID>Pet13_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>		
+	<Button item="PIW_Pet16_Button">
+		<ScreenID>Pet13_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<Button item="PIW_Pet17_Button">
+		<ScreenID>Pet13_Button</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>50</CX>
+			<CY>18</CY>
+		</Size>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Text>none</Text>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_SmallNormal</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>50</RightAnchorOffset>
+		<BottomAnchorOffset>18</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+	<!-- ============================================================================================================================
+	     One pet panel (PIW_PetPanel) is made for each pet: the code clones the whole panel from this template, with everything in it.
+	     Every piece below is placed by its anchors, inside the panel's status box (PetStatus) or buff area (PetBuffWindow), so the
+	     look and layout of a pet are set here, not in code. The code finds the pieces by their ScreenIDs.
+	     ============================================================================================================================ -->
+
+	<ButtonDrawTemplate item="BDT_PetClose">
+		<Normal>A_CloseBtnNormal</Normal>
+		<Pressed>A_CloseBtnPressed</Pressed>
+		<Flyby>A_CloseBtnFlyby</Flyby>
+		<Disabled>A_CloseBtnDisabled</Disabled>
+		<PressedFlyby>A_CloseBtnPressedFlyby</PressedFlyby>
+	</ButtonDrawTemplate>
+
+	<!-- The pet control checkbox (the pet's number): the command buttons command the checked pets. -->
+	<Button item="PIW_PetControlCheck">
+		<ScreenID>PetControlCheck</ScreenID>
+		<Font>3</Font>
+		<RelativePosition>true</RelativePosition>
+		<Text>1</Text>
+		<Style_Checkbox>true</Style_Checkbox>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Template>BDT_Checkbox</Template>
+		<TooltipReference>Pet buttons send their command to every pet that is checked</TooltipReference>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>16</RightAnchorOffset>
+		<BottomAnchorOffset>16</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+
+	<!-- The pet's health bar, between the checkbox and the health percentage. A click selects the pet. -->
+	<Gauge item="PIW_PetRowGauge">
+		<ScreenID>PetRowGauge</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<GaugeOffsetY>0</GaugeOffsetY>
+		<Text></Text>
+		<TextOffsetY>-1000</TextOffsetY>
+		<TextOffsetX>-1000</TextOffsetX>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<FillTint>
+			<R>200</R>
+			<G>40</G>
+			<B>40</B>
+		</FillTint>
+		<EQType>16</EQType>
+		<GaugeDrawTemplate>
+			<Background>A_GaugeBackground</Background>
+			<Fill>A_GaugeFill</Fill>
+		</GaugeDrawTemplate>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>18</LeftAnchorOffset>
+		<TopAnchorOffset>1</TopAnchorOffset>
+		<RightAnchorOffset>1</RightAnchorOffset>
+		<BottomAnchorOffset>15</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Gauge>
+
+	<!-- The pet's name, on its health bar. Clicks go through to the bar. -->
+	<Label item="PIW_PetCellName">
+		<ScreenID>PetCellName</ScreenID>
+		<Font>3</Font>
+		<RelativePosition>true</RelativePosition>
+		<Text></Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<FontShadow>true</FontShadow>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<TextColor>
+			<R>240</R>
+			<G>240</G>
+			<B>240</B>
+		</TextColor>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>19</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>26</RightAnchorOffset>
+		<BottomAnchorOffset>14</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Label>
+
+	<!-- The pet's health percentage, just right of its bar. Clicks go through to what is under it. -->
+	<Label item="PIW_PetCellPct">
+		<ScreenID>PetCellPct</ScreenID>
+		<Font>3</Font>
+		<RelativePosition>true</RelativePosition>
+		<Text></Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<AlignRight>true</AlignRight>
+		<FontShadow>true</FontShadow>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<TextColor>
+			<R>240</R>
+			<G>240</G>
+			<B>240</B>
+		</TextColor>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>38</LeftAnchorOffset>
+		<TopAnchorOffset>1</TopAnchorOffset>
+		<RightAnchorOffset>2</RightAnchorOffset>
+		<BottomAnchorOffset>14</BottomAnchorOffset>
+		<LeftAnchorToLeft>false</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Label>
+
+	<!-- Dismisses the pet. -->
+	<Button item="PIW_PetClose">
+		<ScreenID>PetCloseButton</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Style_Transparent>true</Style_Transparent>
+		<Template>BDT_PetClose</Template>
+		<TooltipReference>Dismiss this pet</TooltipReference>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>14</LeftAnchorOffset>
+		<TopAnchorOffset>2</TopAnchorOffset>
+		<RightAnchorOffset>2</RightAnchorOffset>
+		<BottomAnchorOffset>14</BottomAnchorOffset>
+		<LeftAnchorToLeft>false</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+
+	<!-- The arrow in front of the pet's target bar. Only a picture: clicks go through to what is under it. -->
+	<Ui2DAnimation item="A_PetCellTargetIndicator">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_fg_pieces.tga</Texture>
+			<Location>
+				<X>5</X>
+				<Y>4</Y>
+			</Location>
+			<Size>
+				<CX>14</CX>
+				<CY>14</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+
+	<ButtonDrawTemplate item="BDT_PetCellTargetIndicator">
+		<Normal>A_PetCellTargetIndicator</Normal>
+		<Pressed>A_PetCellTargetIndicator</Pressed>
+		<Flyby>A_PetCellTargetIndicator</Flyby>
+		<Disabled>A_PetCellTargetIndicator</Disabled>
+	</ButtonDrawTemplate>
+
+	<Button item="PIW_PetCellTargetIndicator">
+		<ScreenID>PetCellTargetIndicator</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<Template>BDT_PetCellTargetIndicator</Template>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>3</LeftAnchorOffset>
+		<TopAnchorOffset>17</TopAnchorOffset>
+		<RightAnchorOffset>17</RightAnchorOffset>
+		<BottomAnchorOffset>31</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>true</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Button>
+
+	<!-- The pet's target: its name and health, under the pet's own bar. -->
+	<Gauge item="PIW_PetCellTarget">
+		<ScreenID>PetCellTarget</ScreenID>
+		<Font>3</Font>
+		<RelativePosition>true</RelativePosition>
+		<GaugeOffsetY>0</GaugeOffsetY>
+		<Text></Text>
+		<TextOffsetY>-1</TextOffsetY>
+		<TextOffsetX>2</TextOffsetX>
+		<FontShadow>true</FontShadow>
+		<TextColor>
+			<R>240</R>
+			<G>240</G>
+			<B>240</B>
+		</TextColor>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<FillTint>
+			<R>0</R>
+			<G>100</G>
+			<B>60</B>
+		</FillTint>
+		<EQType>41</EQType>
+		<GaugeDrawTemplate>
+			<Background>A_GaugeBackground</Background>
+			<Fill>A_GaugeFill</Fill>
+		</GaugeDrawTemplate>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>18</LeftAnchorOffset>
+		<TopAnchorOffset>18</TopAnchorOffset>
+		<RightAnchorOffset>1</RightAnchorOffset>
+		<BottomAnchorOffset>31</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+	</Gauge>
+
+	<!-- The pet's buff icons. The code makes one button per buff slot from this first piece; empty slots pass clicks through to
+	     the world or the windows behind (ClickThroughEmptyBuffs). -->
+	<TileLayoutBox item="PIW_BuffButtons">
+		<ScreenID>PetBuffButtons</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<BottomAnchorOffset>0</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<Style_Transparent>true</Style_Transparent>
+		<Spacing>0</Spacing>
+		<SecondarySpacing>0</SecondarySpacing>
+		<HorizontalFirst>true</HorizontalFirst>
+		<AnchorToTop>true</AnchorToTop>
+		<AnchorToLeft>true</AnchorToLeft>
+		<FirstPieceTemplate>true</FirstPieceTemplate>
+		<Pieces>PIW_PetBuff_Template</Pieces>
+	</TileLayoutBox>
+
+	<!-- The pet's buffs: a fixed height (three rows of icons, as the Player window's buff area), no art of its own, so the empty
+	     part is see-through; empty slots pass clicks through (the window's ClickThroughEmptyBuffs: only the window may have it, as in the Player window; on a piece inside it, that piece declines the click before it reaches the empty slot). The panel's Size is this height plus the gap and the status row. -->
+	<Screen item="PIW_PetBuffArea">
+		<ScreenID>PetBuffWindow</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>4</LeftAnchorOffset>
+		<TopAnchorOffset>34</TopAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<BottomAnchorOffset>103</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Closebox>false</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>false</Style_Border>
+		<Style_Sizable>false</Style_Sizable>
+		<Pieces>TileLayoutBox:PIW_BuffButtons</Pieces>
+	</Screen>
+
+	<!-- The pet's status: checkbox, health bar with name and percentage, close button, and its target under them. -->
+	<Screen item="PIW_PetStatus">
+		<ScreenID>PetStatus</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<BottomAnchorOffset>32</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Closebox>false</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>false</Style_Border>
+		<Style_Sizable>false</Style_Sizable>
+		<Pieces>PIW_PetControlCheck</Pieces>
+		<Pieces>PIW_PetRowGauge</Pieces>
+		<Pieces>PIW_PetCellName</Pieces>
+		<Pieces>PIW_PetCellPct</Pieces>
+<!-- 		<Pieces>PIW_PetClose</Pieces> -->
+		<Pieces>PIW_PetCellTargetIndicator</Pieces>
+		<Pieces>PIW_PetCellTarget</Pieces>
+	</Screen>
+
+	<!-- One pet: its status above its buffs. The code clones this panel for every pet and gives each the same share of the
+	     panels box; its Size is the size of one panel before that. -->
+	<Screen item="PIW_PetPanel">
+		<ScreenID>PetPanel</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>130</CX>
+			<CY>107</CY>
+		</Size>
+		<MinHSize>100</MinHSize>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Closebox>false</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>false</Style_Border>
+		<Style_Sizable>false</Style_Sizable>
+		<Pieces>Screen:PIW_PetBuffArea</Pieces>
+		<Pieces>Screen:PIW_PetStatus</Pieces>
+	</Screen>
+
+	<!-- Who a command button commands, shown at the top left of the button, in a strip (the code clones the one for the button's
+	     target and moves the button text below it). Each one's Size is its size (0 hides it) and its Location its offset into the button (clear of the button's edge art). C (the checked pets, every
+	     button's default) is 0 so it is never shown; A = all pets, 1-3 = that pet. -->
+	<Label item="PIW_PetCmdTargetC">
+		<ScreenID>PetCmdTargetC</ScreenID>
+		<Font>0</Font>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>2</Y>
+		</Location>
+		<Size>
+			<CX>0</CX>
+			<CY>0</CY>
+		</Size>
+		<Text>C</Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<TextColor>
+			<R>255</R>
+			<G>220</G>
+			<B>110</B>
+		</TextColor>
+	</Label>
+	<Label item="PIW_PetCmdTargetA">
+		<ScreenID>PetCmdTargetA</ScreenID>
+		<Font>0</Font>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>2</Y>
+		</Location>
+		<Size>
+			<CX>10</CX>
+			<CY>9</CY>
+		</Size>
+		<Text>A</Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<TextColor>
+			<R>255</R>
+			<G>220</G>
+			<B>110</B>
+		</TextColor>
+	</Label>
+	<Label item="PIW_PetCmdTarget1">
+		<ScreenID>PetCmdTarget1</ScreenID>
+		<Font>0</Font>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>2</Y>
+		</Location>
+		<Size>
+			<CX>10</CX>
+			<CY>9</CY>
+		</Size>
+		<Text>1</Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<TextColor>
+			<R>255</R>
+			<G>220</G>
+			<B>110</B>
+		</TextColor>
+	</Label>
+	<Label item="PIW_PetCmdTarget2">
+		<ScreenID>PetCmdTarget2</ScreenID>
+		<Font>0</Font>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>2</Y>
+		</Location>
+		<Size>
+			<CX>10</CX>
+			<CY>9</CY>
+		</Size>
+		<Text>2</Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<TextColor>
+			<R>255</R>
+			<G>220</G>
+			<B>110</B>
+		</TextColor>
+	</Label>
+	<Label item="PIW_PetCmdTarget3">
+		<ScreenID>PetCmdTarget3</ScreenID>
+		<Font>0</Font>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>2</Y>
+		</Location>
+		<Size>
+			<CX>10</CX>
+			<CY>9</CY>
+		</Size>
+		<Text>3</Text>
+		<NoWrap>true</NoWrap>
+		<AlignVCenter>true</AlignVCenter>
+		<TextColor>
+			<R>255</R>
+			<G>220</G>
+			<B>110</B>
+		</TextColor>
+	</Label>
+
+	<!-- The pets' panels, one per pet, side by side with no gap (the backing behind them is one seamless piece). The code adds a
+	     panel for each pet and gives the panels equal shares of the box; Spacing is the gap between them, and PaddingLeft/Right keep
+	     them inside the backing's frame. A VerticalLayoutBox would stack them instead. -->
+	<HorizontalLayoutBox item="PIW_PetPanels">
+		<ScreenID>PetPanels</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<TopAnchorOffset>40</TopAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<BottomAnchorOffset>0</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<Style_Dividers>false</Style_Dividers>
+		<ResizeLast>false</ResizeLast>
+		<Spacing>2</Spacing>
+		<PaddingLeft>5</PaddingLeft>
+		<PaddingRight>5</PaddingRight>
+		<Pieces>Screen:PIW_PetPanel</Pieces>
+	</HorizontalLayoutBox>
+
+	<!-- The background of everything but the buffs: the pets' status rows, the "Pet Info" strip and the command buttons, as one
+	     seamless panel (the pieces on it draw no art of their own). The code stretches it over them as the button lines come and
+	     go; its frame is the padding around them (the panels box's PaddingLeft/Right and the parts' side anchors match it). -->
+	<Screen item="PetInfoBacking">
+		<ScreenID>PetInfoBacking</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>-1</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>-2</RightAnchorOffset>
+		<BottomAnchorOffset>-2</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>false</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<DrawTemplate>WDT_RoundedNoTitle</DrawTemplate>
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Closebox>false</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>true</Style_Border>
+		<Escapable>false</Escapable>
+	</Screen>
+
+	<!-- The command buttons. The code lays them out in lines across the box; when the window is made shorter, the last lines are
+	     hidden first (the buffs keep their room), down to no buttons at all. -->
+	<Screen item="PetInfoControlsPart">
+		<ScreenID>PetInfoControlsPart</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>2</LeftAnchorOffset>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<RightAnchorOffset>1</RightAnchorOffset>
+		<BottomAnchorOffset>40</BottomAnchorOffset>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<BottomAnchorToTop>true</BottomAnchorToTop>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_Border>false</Style_Border>
+		<Style_TransparentControl>true</Style_TransparentControl>
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Closebox>false</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Escapable>false</Escapable>
+		<Pieces>PIW_Pet0_Button</Pieces>
+		<Pieces>PIW_Pet1_Button</Pieces>
+		<Pieces>PIW_Pet2_Button</Pieces>
+		<Pieces>PIW_Pet3_Button</Pieces>
+		<Pieces>PIW_Pet4_Button</Pieces>
+		<Pieces>PIW_Pet5_Button</Pieces>
+		<Pieces>PIW_Pet6_Button</Pieces>
+		<Pieces>PIW_Pet7_Button</Pieces>
+		<Pieces>PIW_Pet8_Button</Pieces>
+		<Pieces>PIW_Pet9_Button</Pieces>
+		<Pieces>PIW_Pet10_Button</Pieces>
+		<Pieces>PIW_Pet11_Button</Pieces>
+		<Pieces>PIW_Pet12_Button</Pieces>
+		<Pieces>PIW_Pet13_Button</Pieces>
+<!-- 		<Pieces>PIW_Pet14_Button</Pieces>
+		<Pieces>PIW_Pet15_Button</Pieces>
+		<Pieces>PIW_Pet16_Button</Pieces>
+		<Pieces>PIW_Pet17_Button</Pieces>	 -->	
+		<Pieces>PIW_PetCmdTargetC</Pieces>
+		<Pieces>PIW_PetCmdTargetA</Pieces>
+		<Pieces>PIW_PetCmdTarget1</Pieces>
+		<Pieces>PIW_PetCmdTarget2</Pieces>
+		<Pieces>PIW_PetCmdTarget3</Pieces>
+	</Screen>
+
+	<!-- Drag handle for the whole window: the first piece, so it is under everything. Panels and labels pass their clicks through to
+	     it; buff slots, buttons, bars and checkboxes keep theirs, and empty buff slots pass clicks on to the world or the UI behind. -->
+	<DragBox item="PIWDragBox1">
+		<ScreenID>PIWDragBox1</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<BottomAnchorOffset>0</BottomAnchorOffset>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<Style_Transparent>true</Style_Transparent>
+	</DragBox>
+
+	<!-- The window itself draws nothing (like the Player window): the backing behind the pets' status rows, the strip and the
+	     buttons is the only art, so the buff areas are see-through. -->
+	<Screen item="PetInfoWindow">
+		<MenuName>Buffs on Bottom</MenuName>
+		<RelativePosition>false</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>0</Y>
+		</Location>
+		<Size>
+			<CX>140</CX>
+			<CY>185</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>true</Style_Transparent>
+		<DrawTemplate>WDT_RoundedTransparentBottomArrow</DrawTemplate>
+		<LockedDrawTemplate>WDT_RoundedTransparentNoArrow</LockedDrawTemplate>				
+		<Style_Titlebar>false</Style_Titlebar>
+		<Style_Qmarkbox>true</Style_Qmarkbox>
+		<Style_Closebox>true</Style_Closebox>
+		<Style_Minimizebox>true</Style_Minimizebox>
+		<Style_Border>true</Style_Border>
+		<Style_Sizable>true</Style_Sizable>
+		<KeepOnScreen>true</KeepOnScreen>
+		<KeepOnScreenOffset>
+			<X>-8</X>
+			<Y>-8</Y>
+		</KeepOnScreenOffset>
+		<ClickThroughEmptyBuffs>true</ClickThroughEmptyBuffs>
+		<Escapable>false</Escapable>
+		<MinHSize>112</MinHSize>
+		<MinVSize>121</MinVSize>
+		<MaxHSize>900</MaxHSize>
+		<MaxVSize>700</MaxVSize>
+		<Pieces>DragBox:PIWDragBox1</Pieces>
+		<Pieces>Screen:PetInfoBacking</Pieces>
+		<Pieces>HorizontalLayoutBox:PIW_PetPanels</Pieces>
+		<Pieces>Screen:PetInfoControlsPart</Pieces>
+	</Screen>
+
+</XML>

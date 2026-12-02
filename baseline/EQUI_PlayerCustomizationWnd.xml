@@ -1,0 +1,399 @@
+<?xml version = "1.0"?>
+<XML ID = "EQInterfaceDefinitionLanguage">
+	<Schema xmlns = "EverQuestData" xmlns:dt = "EverQuestDataTypes"/>
+	
+	<StaticAnimation item="PCW_Inv_Seperator1">
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>5</X>
+			<Y>3</Y>
+		</Location>
+		<Size>
+			<CX>164</CX>
+			<CY>4</CY>
+		</Size>
+		<Animation>A_DividerMiddle</Animation>
+	</StaticAnimation>
+
+	<StaticText item="PCW_Heritage_Text">
+		<ScreenID>Heritage_Text</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>0</X>
+			<Y>8</Y>
+		</Location>
+		<Size>
+			<CX>178</CX>
+			<CY>50</CY>
+		</Size>
+		<Text>Heritage</Text>
+		<TextColor>
+			<R>182</R>
+			<G>253</G>
+			<B>130</B>
+		</TextColor>
+		<DisabledColor>
+			<R>128</R>
+			<G>128</G>
+			<B>128</B>
+		</DisabledColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</StaticText>
+
+	<Button item = "PCW_ParentId_Down_Button">
+		<ScreenID>ParentId_Down_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>5</X>
+			<Y>29</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Template>BDT_HSBLeft</Template>
+	</Button>
+
+	<StaticText item ="PCW_ParentId_Text">
+		<ScreenID>ParentId_Text</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>28</X>
+			<Y>27</Y>
+		</Location>
+		<Size>
+			<CX>120</CX>
+			<CY>16</CY>
+		</Size>
+		<Text>PARENT ID</Text>
+		<TextColor>
+			<R>182</R>
+			<G>253</G>
+			<B>130</B>
+		</TextColor>
+		<DisabledColor>
+			<R>128</R>
+			<G>128</G>
+			<B>128</B>
+		</DisabledColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</StaticText>
+
+	<Button item = "PCW_ParentId_Up_Button">
+		<ScreenID>ParentId_Up_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>147</X>
+			<Y>29</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Template>BDT_HSBRight</Template>
+		<SoundPressed/>
+		<SoundUp/>
+		<SoundFlyby/>
+	</Button>
+
+	<StaticAnimation item="PCW_Inv_Seperator2">
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>5</X>
+			<Y>43</Y>
+		</Location>
+		<Size>
+			<CX>164</CX>
+			<CY>4</CY>
+		</Size>
+		<Animation>A_DividerMiddle</Animation>
+	</StaticAnimation>
+
+	<Button item = "PCW_Face_Down_Button">
+		<ScreenID>Face_Down_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>15</X>
+			<Y>54</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Template>BDT_HSBLeft</Template>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+	</Button>
+
+	<StaticText item ="PCW_Face_Text">
+		<ScreenID>Face_Text</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>45</X>
+			<Y>52</Y>
+		</Location>
+		<Size>
+			<CX>80</CX>
+			<CY>16</CY>
+		</Size>
+		<Text>FACE</Text>
+		<DisabledColor>
+			<R>128</R>
+			<G>128</G>
+			<B>128</B>
+		</DisabledColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</StaticText>
+
+	<Button item = "PCW_Face_Up_Button">
+		<ScreenID>Face_Up_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>133</X>
+			<Y>54</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Template>BDT_HSBRight</Template>
+		<SoundPressed/>
+		<SoundUp/>
+		<SoundFlyby/>
+	</Button>
+
+	<Button item = "PCW_Eyes_Down_Button">
+		<ScreenID>Eyes_Down_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>15</X>
+			<Y>74</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Template>BDT_HSBLeft</Template>
+	</Button>
+
+	<StaticText item ="PCW_Eyes_Text">
+		<ScreenID>Eyes_Text</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>45</X>
+			<Y>72</Y>
+		</Location>
+		<Size>
+			<CX>80</CX>
+			<CY>16</CY>
+		</Size>
+		<Text>EYES</Text>
+		<DisabledColor>
+			<R>128</R>
+			<G>128</G>
+			<B>128</B>
+		</DisabledColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</StaticText>
+
+	<Button item = "PCW_Eyes_Up_Button">
+		<ScreenID>Eyes_Up_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>133</X>
+			<Y>74</Y>
+		</Location>
+		<Size>
+			<CX>22</CX>
+			<CY>12</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Template>BDT_HSBRight</Template>
+	</Button>
+
+	<Button item = "PCW_Random_Button">
+		<ScreenID>Random_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>54</X>
+			<Y>94</Y>
+		</Location>
+		<Size>
+			<CX>68</CX>
+			<CY>20</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Text>Random</Text>
+		<Template>BDT_Normal</Template>
+	</Button>
+
+	<Button item = "PCW_Accept_Button">
+		<ScreenID>Accept_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>2</X>
+			<Y>94</Y>
+		</Location>
+		<Size>
+			<CX>50</CX>
+			<CY>20</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Text>Accept</Text>
+		<Template>BDT_SmallNormal</Template>
+	</Button>
+
+	<Button item = "PCW_Cancel_Button">
+		<ScreenID>Cancel_Button</ScreenID>
+		<!--<Font>3</Font>-->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>124</X>
+			<Y>94</Y>
+		</Location>
+		<Size>
+			<CX>48</CX>
+			<CY>20</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<Style_Checkbox>false</Style_Checkbox>
+		<!--<RadioGroup/>-->
+		<Text>Cancel</Text>
+		<Template>BDT_SmallNormal</Template>
+	</Button>
+
+
+	<Label item = "PCW_FaceLocked_Label">
+		<ScreenID>FaceLocked_Label</ScreenID>
+		<!-- Shown by code, with the reason Accept is greyed out, while a locked Kerran face is previewed. -->
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>2</X>
+			<Y>118</Y>
+		</Location>
+		<Size>
+			<CX>172</CX>
+			<CY>32</CY>
+		</Size>
+		<TextColor>
+			<R>255</R>
+			<G>96</G>
+			<B>96</B>
+		</TextColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</Label>
+
+	<Screen item = "PlayerCustomizationWnd">
+		<!--<ScreenID/>-->
+		<!--<Font/>-->
+		<Text>Set Appearance</Text>
+		<RelativePosition>false</RelativePosition>
+		<Location>
+			<X>0</X>
+			<Y>90</Y>
+		</Location>
+		<Size>
+			<CX>184</CX>
+			<CY>182</CY>
+		</Size>
+		<Style_VScroll>false</Style_VScroll>
+		<Style_HScroll>false</Style_HScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<!--<TooltipReference/>-->
+		<DrawTemplate>WDT_Rounded</DrawTemplate>
+		<Style_Titlebar>true</Style_Titlebar>
+		<Style_Qmarkbox>true</Style_Qmarkbox>
+		<Style_Closebox>true</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>true</Style_Border>
+		<Style_Sizable>false</Style_Sizable>
+		<KeepOnScreen>true</KeepOnScreen>
+		<KeepOnScreenOffset>
+			<X>-3</X>
+			<Y>-3</Y>
+		</KeepOnScreenOffset>			
+		<Pieces>PCW_Inv_Seperator1</Pieces>
+		<Pieces>PCW_Heritage_Text</Pieces>
+		<Pieces>PCW_ParentId_Down_Button</Pieces>
+		<Pieces>PCW_ParentId_Text</Pieces>
+		<Pieces>PCW_ParentId_Up_Button</Pieces>
+		<Pieces>PCW_Inv_Seperator2</Pieces>
+		<Pieces>PCW_Face_Down_Button</Pieces>
+		<Pieces>PCW_Face_Text</Pieces>
+		<Pieces>PCW_Face_Up_Button</Pieces>
+		<Pieces>PCW_Eyes_Down_Button</Pieces>
+		<Pieces>PCW_Eyes_Text</Pieces>
+		<Pieces>PCW_Eyes_Up_Button</Pieces>
+		<Pieces>PCW_Random_Button</Pieces>
+		<Pieces>PCW_Accept_Button</Pieces>
+		<Pieces>PCW_Cancel_Button</Pieces>
+		<Pieces>PCW_FaceLocked_Label</Pieces>
+	</Screen>
+
+</XML>

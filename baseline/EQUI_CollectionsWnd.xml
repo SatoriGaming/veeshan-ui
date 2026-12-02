@@ -1,0 +1,517 @@
+<?xml version = "1.0"?>
+<XML ID="EQInterfaceDefinitionLanguage">
+	<Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes"/>
+
+	<Ui2DAnimation item="A_CollectionBook_1">	<!-- EverQuest = A_EQ -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>0</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_CollectionBook_1Hover">	<!-- A_EQHover -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>32</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_CollectionBook_1Selected">	<!-- A_EQSelected -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>64</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_CollectionBook_2Hover">	<!-- A_ROKHover -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>128</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_CollectionBook_2Selected">	<!-- A_ROKSelected -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>160</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_CollectionBook_2">	<!-- The Rulers of Kunark = A_ROK -->
+		<Frames>
+			<Texture>EQ_expansion_logos.tga</Texture>
+			<Location>
+				<X>0</X>
+				<Y>96</Y>
+			</Location>
+			<Size>
+				<CX>128</CX>
+				<CY>32</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+		</Frames>
+	</Ui2DAnimation>
+
+	<!-- ===== Left: book / chapter / page tree (same setup as FAC_Categories) ===== -->
+	<TreeView item="CW_BookTree">
+		<ScreenID>CW_BookTree</ScreenID>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>false</AutoStretch>
+		<Location>
+			<X>0</X>
+			<Y>0</Y>
+		</Location>
+		<Size>
+			<CX>220</CX>
+			<CY>300</CY>
+		</Size>
+		<MinHSize>220</MinHSize>
+		<Style_Border>true</Style_Border>
+		<Style_VScroll>true</Style_VScroll>
+		<Style_AutoVScroll>true</Style_AutoVScroll>
+		<Columns>
+			<Heading>Collections:</Heading>
+		</Columns>
+	</TreeView>
+
+	<!-- ===== Right (inside CW_PageLayout): search ===== -->
+	<Editbox item="CW_SearchInput">
+		<ScreenID>CW_SearchInput</ScreenID>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<BottomAnchorOffset>22</BottomAnchorOffset>
+		<LeftAnchorOffset>0</LeftAnchorOffset>
+		<RightAnchorOffset>200</RightAnchorOffset>
+		<TooltipReference>Search by collection or item name.</TooltipReference>
+		<Style_Border>true</Style_Border>
+	</Editbox>
+
+	<Button item="CW_SearchButton">
+		<ScreenID>CW_SearchButton</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>false</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<BottomAnchorOffset>22</BottomAnchorOffset>
+		<LeftAnchorOffset>198</LeftAnchorOffset>
+		<RightAnchorOffset>148</RightAnchorOffset>
+		<Style_Checkbox>false</Style_Checkbox>
+		<Text>Search</Text>
+		<Template>BDT_Normal</Template>
+	</Button>
+
+	<!-- ===== Right: page header ===== -->
+	<Label item="CW_PageTitle">
+		<ScreenID>CW_PageTitle</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>30</TopAnchorOffset>
+		<BottomAnchorOffset>48</BottomAnchorOffset>
+		<LeftAnchorOffset>7</LeftAnchorOffset>
+		<RightAnchorOffset>110</RightAnchorOffset>
+		<Font>5</Font>
+		<TextColor>
+			<R>255</R>
+			<G>255</G>
+			<B>255</B>
+		</TextColor>
+		<NoWrap>true</NoWrap>
+		<Text>Select a collection</Text>
+	</Label>
+
+	<Label item="CW_PageSubtitle">
+		<ScreenID>CW_PageSubtitle</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>48</TopAnchorOffset>
+		<BottomAnchorOffset>62</BottomAnchorOffset>
+		<LeftAnchorOffset>7</LeftAnchorOffset>
+		<RightAnchorOffset>110</RightAnchorOffset>
+		<Font>2</Font>
+		<TextColor>
+			<R>220</R>
+			<G>220</G>
+			<B>220</B>
+		</TextColor>
+		<NoWrap>true</NoWrap>
+		<Text></Text>
+	</Label>
+
+	<Gauge item="CW_PageGauge">
+		<ScreenID>CW_PageGauge</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>50</TopAnchorOffset>
+		<BottomAnchorOffset>86</BottomAnchorOffset>
+		<LeftAnchorOffset>4</LeftAnchorOffset>
+		<RightAnchorOffset>4</RightAnchorOffset>
+		<FillTint>
+			<R>230</R>
+			<G>160</G>
+			<B>0</B>
+		</FillTint>
+		<GaugeDrawTemplate>
+			<Fill>A_GaugeFill</Fill>
+			<EndCapLeft>A_GaugeEndCapLeft</EndCapLeft>
+			<EndCapRight>A_GaugeEndCapRight</EndCapRight>
+			<Background>A_GaugeBackground</Background>
+		</GaugeDrawTemplate>
+	</Gauge>
+
+	<Label item="CW_PageCount">
+		<ScreenID>CW_PageCount</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>false</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>34</TopAnchorOffset>
+		<BottomAnchorOffset>84</BottomAnchorOffset>
+		<LeftAnchorOffset>104</LeftAnchorOffset>
+		<RightAnchorOffset>6</RightAnchorOffset>
+		<Font>6</Font>
+		<TextColor>
+			<R>255</R>
+			<G>255</G>
+			<B>255</B>
+		</TextColor>
+		<AlignRight>true</AlignRight>
+		<Text>0/0</Text>
+	</Label>
+
+	<!-- ===== Item tile template (hidden; cloned into CW_ItemTiles at runtime) ===== -->
+	<InvSlot item="CW_ItemSlot">
+		<ScreenID>CW_ItemSlot</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>3</X>
+			<Y>3</Y>
+		</Location>
+		<Size>
+			<CX>40</CX>
+			<CY>40</CY>
+		</Size>
+		<Background>A_RecessedBox</Background>
+		<!-- Rebound to the real slot at runtime (CInvSlotWnd::SetItemLocation). -->
+		<EQType>inventory/Collections 0</EQType>
+	</InvSlot>
+
+	<Label item="CW_SlotTypeLabel">
+		<ScreenID>CW_SlotTypeLabel</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>6</X>
+			<Y>5</Y>
+		</Location>
+		<Size>
+			<CX>38</CX>
+			<CY>12</CY>
+		</Size>
+		<Font>1</Font>
+		<TextColor>
+			<R>200</R>
+			<G>200</G>
+			<B>200</B>
+		</TextColor>
+		<NoWrap>true</NoWrap>
+		<Text></Text>
+	</Label>
+
+	<Label item="CW_ItemName">
+		<ScreenID>CW_ItemName</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>49</X>
+			<Y>4</Y>
+		</Location>
+		<Size>
+			<CX>140</CX>
+			<CY>17</CY>
+		</Size>
+		<Font>3</Font>
+		<NoWrap>true</NoWrap>
+		<TextColor>
+			<R>140</R>
+			<G>140</G>
+			<B>140</B>
+		</TextColor>
+		<Text></Text>
+	</Label>
+
+	<!-- "Tier N  x/y" bar: the collected item's upgrade level.  Code shows it only on filled upgrade-mode items. -->
+	<Label item="CW_ItemTierLabel">
+		<ScreenID>CW_ItemTierLabel</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>50</X>
+			<Y>22</Y>
+		</Location>
+		<Size>
+			<CX>140</CX>
+			<CY>14</CY>
+		</Size>
+		<Font>2</Font>
+		<Text></Text>
+	</Label>
+
+	<Gauge item="CW_ItemTierGauge">
+		<ScreenID>CW_ItemTierGauge</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>50</X>
+			<Y>35</Y>
+		</Location>
+		<Size>
+			<CX>134</CX>
+			<CY>8</CY>
+		</Size>
+		<GaugeOffsetX>0</GaugeOffsetX>
+		<GaugeOffsetY>0</GaugeOffsetY>
+		<FillTint>
+			<R>230</R>
+			<G>160</G>
+			<B>0</B>
+		</FillTint>
+		<GaugeDrawTemplate>
+			<Fill>A_GaugeFill</Fill>
+			<Background>A_GaugeBackground</Background>
+		</GaugeDrawTemplate>
+	</Gauge>
+
+	<Screen item="CW_ItemTile">
+		<ScreenID>CW_ItemTile</ScreenID>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>0</X>
+			<Y>0</Y>
+		</Location>
+		<Size>
+			<CX>196</CX>
+			<CY>50</CY>
+		</Size>
+		<Style_Border>true</Style_Border>
+		<Style_Transparent>false</Style_Transparent>
+		<Pieces>CW_ItemSlot</Pieces>
+		<Pieces>Label:CW_SlotTypeLabel</Pieces>
+		<Pieces>Label:CW_ItemName</Pieces>
+		<Pieces>Label:CW_ItemTierLabel</Pieces>
+		<Pieces>Gauge:CW_ItemTierGauge</Pieces>
+	</Screen>
+
+	<!-- ===== Right: item grid ===== -->
+	<TileLayoutBox item="CW_ItemTiles">
+		<ScreenID>CW_ItemTiles</ScreenID>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<TopAnchorOffset>92</TopAnchorOffset>
+		<BottomAnchorOffset>0</BottomAnchorOffset>
+		<LeftAnchorOffset>2</LeftAnchorOffset>
+		<RightAnchorOffset>2</RightAnchorOffset>
+		<Style_Border>true</Style_Border>
+		<Style_VScroll>true</Style_VScroll>
+		<Style_Transparent>false</Style_Transparent>
+		<Spacing>6</Spacing>
+		<SecondarySpacing>6</SecondarySpacing>
+		<HorizontalFirst>true</HorizontalFirst>
+		<FirstPieceTemplate>false</FirstPieceTemplate>
+	</TileLayoutBox>
+
+	<Button item="CW_AddAllButton">
+		<ScreenID>CW_AddAllButton</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>false</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorOffset>0</TopAnchorOffset>
+		<BottomAnchorOffset>22</BottomAnchorOffset>
+		<LeftAnchorOffset>146</LeftAnchorOffset>
+		<RightAnchorOffset>2</RightAnchorOffset>
+		<Text>Add All From Inventory</Text>
+		<TooltipReference>Moves every collectable item from your inventory (and your bank, while it is open) into its collection slot.</TooltipReference>
+		<Template>BDT_Normal</Template>
+	</Button>
+
+	<!-- Shown when the selected page's book hasn't been purchased (the page stays viewable). -->
+	<Label item="CW_BookLockedLabel">
+		<ScreenID>CW_BookLockedLabel</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorToTop>false</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<TopAnchorOffset>20</TopAnchorOffset>
+		<BottomAnchorOffset>6</BottomAnchorOffset>
+		<LeftAnchorOffset>20</LeftAnchorOffset>
+		<RightAnchorOffset>20</RightAnchorOffset>
+		<Font>3</Font>
+		<TextColor>
+			<R>255</R>
+			<G>200</G>
+			<B>60</B>
+		</TextColor>
+		<AlignCenter>true</AlignCenter>
+		<NoWrap>true</NoWrap>
+		<Text></Text>
+	</Label>
+
+	<!-- ===== Page background art =====
+	     Only marks where the art goes; it draws nothing itself.  The window draws the page's art
+	     (uifiles\SKIN\collections\art\collection_art_NNNN.tga) in this box, under every other piece, filling the box and
+	     cropping the image to its shape (never stretched).  Move and size it freely; hide it (Style_Visible false) to turn
+	     the art off.  Without this piece the art fills CW_ItemTiles.
+	     Optional BackgroundTextureTint multiplies the art's color: white (the default) leaves it as is, gray darkens it.
+	     Example: BackgroundTextureTint with R, G and B all 160 darkens it to about 60%.
+	     Anything above the art must be transparent for it to show: CW_PageLayout is, and code hides CW_ItemTiles'
+	     background while a page has art.  The tiles keep their own backgrounds. -->
+	<Screen item="CW_PageArt">
+		<ScreenID>CW_PageArt</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<!-- Same box as CW_ItemTiles. -->
+		<TopAnchorOffset>92</TopAnchorOffset>
+		<BottomAnchorOffset>0</BottomAnchorOffset>
+		<LeftAnchorOffset>2</LeftAnchorOffset>
+		<RightAnchorOffset>2</RightAnchorOffset>
+		<Style_Transparent>true</Style_Transparent>
+	</Screen>
+
+	<!-- ===== Right side container (like FAC_FactionLayout) =====
+	     Transparent so the page art (uifiles\SKIN\collections\art\collection_art_NNNN.tga, drawn by the window behind
+	     its children) shows through.  CW_ItemTiles' background is hidden by code while a page has art. -->
+
+	<Screen item="CW_PageLayout">
+		<ScreenID>CW_PageLayout</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<Style_Transparent>true</Style_Transparent>
+		<Pieces>Screen:CW_PageArt</Pieces>
+		<Pieces>CW_SearchInput</Pieces>
+		<Pieces>Button:CW_SearchButton</Pieces>
+		<Pieces>Label:CW_PageTitle</Pieces>
+		<Pieces>Label:CW_PageSubtitle</Pieces>
+		<Pieces>Gauge:CW_PageGauge</Pieces>
+		<Pieces>Label:CW_PageCount</Pieces>
+		<Pieces>TileLayoutBox:CW_ItemTiles</Pieces>
+		<Pieces>Button:CW_AddAllButton</Pieces>
+		<Pieces>Label:CW_BookLockedLabel</Pieces>
+	</Screen>
+
+	<!-- ===== Tree | page, with a draggable divider (like FAC_Main_Layout) ===== -->
+	<HorizontalLayoutBox item="CW_Main_Layout">
+		<ScreenID>CW_Main_Layout</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<Style_Transparent>true</Style_Transparent>
+		<LeftAnchorOffset>2</LeftAnchorOffset>
+		<TopAnchorOffset>2</TopAnchorOffset>
+		<RightAnchorOffset>0</RightAnchorOffset>
+		<BottomAnchorOffset>2</BottomAnchorOffset>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<Pieces>TreeView:CW_BookTree</Pieces>
+		<Pieces>Screen:CW_PageLayout</Pieces>
+	</HorizontalLayoutBox>
+
+	<!-- ===== Window ===== -->
+	<Screen item="CollectionsWnd">
+		<RelativePosition>false</RelativePosition>
+		<Location>
+			<X>200</X>
+			<Y>150</Y>
+		</Location>
+		<Size>
+			<CX>880</CX>
+			<CY>530</CY>
+		</Size>
+		<Text>Collections</Text>
+		<DrawTemplate>WDT_Rounded</DrawTemplate>
+		<MinVSize>263</MinVSize>
+		<MinHSize>650</MinHSize>
+		<Style_Titlebar>true</Style_Titlebar>
+		<Style_Qmarkbox>false</Style_Qmarkbox>
+		<Style_Closebox>true</Style_Closebox>
+		<Style_Minimizebox>true</Style_Minimizebox>
+		<Style_Border>true</Style_Border>
+		<Style_Sizable>true</Style_Sizable>
+		<Pieces>Screen:CW_ItemTile</Pieces>
+		<Pieces>HorizontalLayoutBox:CW_Main_Layout</Pieces>
+	</Screen>
+</XML>
