@@ -33,12 +33,17 @@ class ColorRule:
 
 @dataclass(frozen=True)
 class AddRule:
-    """Give ``element``s that have ``after`` but no ``tag`` a ``tag`` color, inserted after ``after``."""
+    """Insert ``values`` into each ``element`` that has an ``after`` line, sets none of
+    the inserted tags yet, and contains every ``requires`` snippet.
+
+    ``values`` are ``(tag, color)`` or ``(tag, "literal")`` pairs, written in order
+    right after the ``after`` line, matching its indentation and line endings.
+    """
 
     element: str
     after: str
-    tag: str
-    target: RGB
+    values: tuple[tuple[str, RGB | str], ...]
+    requires: tuple[str, ...] = ()
 
 
 @dataclass
@@ -58,7 +63,11 @@ class Rules:
                 ColorRule(tuple(r["from"]), tokens.color(r["to"]), frozenset(r.get("tags", ["TextColor"])))
             )
         for r in data.get("add", []):
-            rules.add.append(AddRule(r["element"], r["after"], r["tag"], tokens.color(r["to"])))
+            values = tuple(
+                (v["tag"], tokens.color(v["to"]) if "to" in v else str(v["value"]))
+                for v in r["set"]
+            )
+            rules.add.append(AddRule(r["element"], r["after"], values, tuple(r.get("requires", []))))
         for r in data.get("gauge", {}).get("by_color", []):
             rules.gauge_by_color[tuple(r["from"])] = tokens.color(r["to"])
         for r in data.get("gauge", {}).get("by_type", []):
@@ -92,19 +101,26 @@ def _add_missing(text: str, rule: AddRule) -> str:
 
     def block(m: re.Match) -> str:
         body = m.group(0)
-        if f"<{rule.tag}>" in body:
+        if any(f"<{tag}>" in body for tag, _ in rule.values):
+            return body
+        if not all(req in body for req in rule.requires):
             return body
         a = anchor_re.search(body)
         if not a:
             return body
         i, nl = a["indent"], a["nl"]
-        r, g, b = rule.target
         inner = i + ("\t" if "\t" in i or not i else "  ")
-        color = (
-            f"{i}<{rule.tag}>{nl}{inner}<R>{r}</R>{nl}{inner}<G>{g}</G>{nl}"
-            f"{inner}<B>{b}</B>{nl}{i}</{rule.tag}>{nl}"
-        )
-        return body[: a.end()] + color + body[a.end():]
+        added = ""
+        for tag, value in rule.values:
+            if isinstance(value, tuple):
+                r, g, b = value
+                added += (
+                    f"{i}<{tag}>{nl}{inner}<R>{r}</R>{nl}{inner}<G>{g}</G>{nl}"
+                    f"{inner}<B>{b}</B>{nl}{i}</{tag}>{nl}"
+                )
+            else:
+                added += f"{i}<{tag}>{value}</{tag}>{nl}"
+        return body[: a.end()] + added + body[a.end():]
 
     return block_re.sub(block, text)
 

@@ -71,7 +71,7 @@ def test_fill_tint_outside_gauges_is_untouched(tmp_path):
 
 def test_missing_tab_colors_are_added_only_where_absent(tmp_path):
     p = tmp_path / "r.toml"
-    p.write_text('[[add]]\nelement = "Page"\nafter = "TabText"\ntag = "TabTextActiveColor"\nto = "text.heading"\n')
+    p.write_text('[[add]]\nelement = "Page"\nafter = "TabText"\nset = [{ tag = "TabTextActiveColor", to = "text.heading" }]\n')
     r = Rules.load(p, TOKENS)
     bare = '\t<Page item="P">\r\n\t\t<TabText>Abilities</TabText>\r\n\t\t<TabIcon>X</TabIcon>\r\n\t</Page>'
     out = restyle_xml(bare, r)
@@ -103,3 +103,27 @@ def test_surface_texture_keeps_alpha_size_and_format(tmp_path):
     img = Image.open(out / "bg.tga")
     assert img.size == (8, 4)
     assert img.convert("RGBA").getpixel((3, 2)) == (15, 10, 6, 128)
+
+
+def test_checkbox_labels_get_text_and_checked_colors(tmp_path):
+    p = tmp_path / "r.toml"
+    p.write_text(
+        '[[add]]\nelement = "Button"\nafter = "Text"\n'
+        'requires = ["<Style_Checkbox>true</Style_Checkbox>"]\n'
+        'set = [{ tag = "TextColor", to = "text.body" }, '
+        '{ tag = "UseCustomPressedColor", value = "true" }, '
+        '{ tag = "PressedColor", to = "text.body" }]\n'
+    )
+    r = Rules.load(p, TOKENS)
+    box = '<Button item="B">\n\t<Style_Checkbox>true</Style_Checkbox>\n\t<Text>Show basic</Text>\n</Button>'
+    out = restyle_xml(box, r)
+    assert "\t<Text>Show basic</Text>\n\t<TextColor>\n\t\t<R>241</R>" in out
+    assert out.index("<TextColor>") < out.index("<UseCustomPressedColor>true</UseCustomPressedColor>") < out.index("<PressedColor>")
+    # Already colored (e.g. the AA window's red/green Auto-Grant box): left alone.
+    colored = box.replace("<Text>Show basic</Text>", "<Text>X</Text>\n\t<TextColor><R>255</R><G>0</G><B>0</B></TextColor>")
+    assert restyle_xml(colored, r) == colored
+    # Plain buttons and unlabeled checkboxes: left alone.
+    plain = '<Button item="B">\n\t<Text>Done</Text>\n</Button>'
+    assert restyle_xml(plain, r) == plain
+    unlabeled = '<Button item="B">\n\t<Style_Checkbox>true</Style_Checkbox>\n\t<Text />\n</Button>'
+    assert restyle_xml(unlabeled, r) == unlabeled
