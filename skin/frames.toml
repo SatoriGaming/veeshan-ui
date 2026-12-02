@@ -3,8 +3,8 @@
 # points the listed Baseline WindowDrawTemplates at those pieces. Templates not
 # listed keep Daybreak's frames.
 
-[style.window]                 # every main window: dark outer edge, 2px bronze line
-layers = ["border.outer", "border.edge", "border.edge"]
+[style.window]                 # every main window: dark edge, muted bronze fading into the body (option C)
+layers = ["border.outer", "border.muted", "border.mid", "border.fade"]
 radius = "frame.corner_px"
 title = { fill = "surface.raised", rule = "border.outer", height = 16 }
 

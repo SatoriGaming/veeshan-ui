@@ -13,6 +13,9 @@ hover   = "#2a1d10"   # button and row mouseover
 outer     = "#362011" # dark outer edge of every frame
 edge      = "#a27240" # bronze frame line
 highlight = "#d0a254" # focused or selected frame, active tab underline
+muted     = "#7d5631" # window frame line: bronze toned down to sit with the body
+mid       = "#4a311a" # frame fade, step 1
+fade      = "#1f150b" # frame fade, step 2: nearly the window body
 
 [text]
 body     = "#f1e7d4"  # parchment: default text
