@@ -1,0 +1,62 @@
+# Veeshan UI Design Tokens: the single source of the Veeshan look.
+# Generated textures and Owned XML read colors, borders and fonts from here.
+# Colors are "#rrggbb". Starting point: SpinUI Reloaded's palette, tidied into a
+# consistent scale (see docs/design.md once M1 is approved).
+
+[surface]
+sunken  = "#080503"   # list and slot wells, gauge troughs
+base    = "#0f0a06"   # window body
+raised  = "#19120b"   # title bars, tabs, button faces
+hover   = "#2a1d10"   # button and row mouseover
+
+[border]
+outer     = "#362011" # dark outer edge of every frame
+edge      = "#a27240" # bronze frame line
+highlight = "#d0a254" # focused or selected frame, active tab underline
+
+[text]
+body     = "#f1e7d4"  # parchment: default text
+heading  = "#f8d68c"  # gold: window titles, section labels, active tabs
+muted    = "#a8977a"  # secondary info: timers, units, hints
+disabled = "#6e6354"
+cool     = "#e8eaf0"  # numbers on gauges, where warm text reads poorly on red/blue
+
+[gauge]
+trough    = "#080503"
+hp        = "#de3e48"
+mana      = "#427ef4"
+endurance = "#d0a254"
+xp        = "#e8c55c"
+aa        = "#7eaaf4"
+casting   = "#b48ef0"  # new: Spin reused the AA blue for casting
+breath    = "#41a0e4"
+pet_hp    = "#c96a4a"  # new: distinct from player HP so pet bars are readable at a glance
+aggro     = "#f08c32"
+
+[state]
+good    = "#5fc46a"
+warning = "#f08c32"
+danger  = "#de3e48"
+
+[consider]
+# Reference only: since Game Release 2026-12-01 players choose these in
+# Options > Interface > Colors. Veeshan never hardcodes them in XML.
+gray       = "#8c8c8c"
+green      = "#3cc43c"
+light_blue = "#5ad2f0"
+blue       = "#5b84f2"
+white      = "#f0f0f0"
+yellow     = "#f0dc3c"
+red        = "#f03c3c"
+
+[frame]
+border_px     = 2     # bronze line width in generated window pieces
+corner_px     = 3     # corner rounding in generated window pieces
+alpha         = 235   # window opacity (0-255)
+fade_to_alpha = 150   # opacity when the mouse leaves a fading window
+
+[font]
+# EQ fonts are numbered 0 (smallest) to 6 (largest).
+small   = 2
+body    = 3
+heading = 4
