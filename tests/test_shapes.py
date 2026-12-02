@@ -103,3 +103,10 @@ def test_player_and_target_are_the_same_height():
 
     for n in by_name["player"].variants:
         assert height(by_name["player"], n) == height(by_name["target"], n), f"Variant {n}"
+
+
+def test_profiles_carry_our_window_sizes():
+    ini = "[PlayerWindow]\r\nXPos=1\r\nWidth=400\r\nHeight=300\r\n[PlayerWindow_1]\r\nWidth=400\r\nHeight=300\r\n"
+    out = shapes.set_saved_size(ini, "PlayerWindow", (336, 200))
+    assert out == "[PlayerWindow]\r\nXPos=1\r\nWidth=336\r\nHeight=200\r\n[PlayerWindow_1]\r\nWidth=400\r\nHeight=300\r\n"
+    assert shapes.set_saved_size(ini, "Missing", (1, 1)) == ini

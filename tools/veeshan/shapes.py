@@ -12,6 +12,7 @@ Output is ASCII XML with CRLF line endings, like Daybreak's files.
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,13 +83,47 @@ def render(skin: Path, shape: Shape, tokens: Tokens, number: int) -> str:
     return "\r\n".join(out).strip("\r\n") + "\r\n"
 
 
+def window_size(xml: str, window: str) -> tuple[int, int]:
+    screen = re.search(rf'<Screen item="{re.escape(window)}">.*?</Screen>', xml, re.S).group(0)
+    w, h = re.search(r"<Size>\s*<CX>(\d+)</CX>\s*<CY>(\d+)</CY>", screen).groups()
+    return int(w), int(h)
+
+
+def set_saved_size(ini_text: str, section: str, size: tuple[int, int]) -> str:
+    """Set Width/Height in ``[section]`` of a Resolution Profile, if that section has them.
+
+    The client restores a window's saved size over the XML size, so the profile
+    must carry our size or new characters start with Daybreak's.
+    """
+    m = re.search(rf"(?m)^\[{re.escape(section)}\]\r?$", ini_text)
+    if not m:
+        return ini_text
+    end = re.search(r"(?m)^\[", ini_text[m.end():])
+    stop = m.end() + end.start() if end else len(ini_text)
+    body = ini_text[m.end():stop]
+    for key, value in zip(("Width", "Height"), size):
+        body = re.sub(rf"(?m)^({key}=)\d+(\r?)$", rf"\g<1>{value}\g<2>", body)
+    return ini_text[: m.end()] + body + ini_text[stop:]
+
+
 def generate(skin: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     written = []
+    sizes: dict[str, tuple[int, int]] = {}
     for shape in shapes(skin):
+        window = shape.design.get("window") or re.sub(r"^EQUI_|\{n\}\.xml$", "", shape.file)
         for number in shape.variants:
             name = shape.file_for(number)
-            (out_dir / name).write_bytes(render(skin, shape, tokens, number).encode("ascii"))
+            xml = render(skin, shape, tokens, number)
+            (out_dir / name).write_bytes(xml.encode("ascii"))
             written.append(name)
+            sizes[window if number == 0 else f"{window}_{number}"] = window_size(xml, window)
+    for ini in out_dir.glob("default*.ini"):
+        text = ini.read_bytes().decode("latin-1")
+        new = text
+        for section, size in sizes.items():
+            new = set_saved_size(new, section, size)
+        if new != text:
+            ini.write_bytes(new.encode("latin-1"))
     return written
 
 
