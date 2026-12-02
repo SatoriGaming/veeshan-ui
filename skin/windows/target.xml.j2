@@ -142,8 +142,8 @@
 		<Animation>TT_Indicator</Animation>
 	</StaticAnimation>
 {{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, d.tot_height + 3, tt_t, 1, tt_b, text_x=3, text_y=d.tot_dy, font=d.tot_font, text_col=c.value) }}
-{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.meta, "", 132, tt_t + 2, 110, tt_b, lt=false, align="right") }}
-{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.meta, "", 106, tt_t + 2, pct + 4, tt_b, lt=false) }}
+{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.value, "", 132, tt_t + 2, 110, tt_b, lt=false, align="right") }}
+{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.value, "", 106, tt_t + 2, pct + 4, tt_b, lt=false) }}
 {{ m.label("TTargetOfTarget_HPLabel", "TTargetOfTarget_HPLabel", 120, d.tot_font, c.value, "", pct, tt_t + d.tot_dy, 4, tt_b, lt=false, align="right") }}
 
 	<!-- Aggro: your share on the left, the next highest on the right. -->
@@ -159,7 +159,6 @@
 			<CX>{{ d.buff_icon + 2 }}</CX>
 			<CY>{{ d.buff_icon + 2 }}</CY>
 		</Size>
-		<Template>BDT_TargetBuff</Template>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
 		<Style_Transparent>false</Style_Transparent>
@@ -167,13 +166,18 @@
 		<Font>1</Font>
 		<FontShadow>true</FontShadow>
 		<TextAlignCenter>true</TextAlignCenter>
+{%- if v.buffs == "none" %}
+		<TextOffsetX>-1000</TextOffsetX>
+		<TextOffsetY>-1000</TextOffsetY>
+{%- endif %}
+		<Template>BDT_TargetBuff</Template>
 		<DecalOffset>
 			<X>1</X>
 			<Y>1</Y>
 		</DecalOffset>
 		<DecalSize>
-			<CX>{{ d.buff_icon }}</CX>
-			<CY>{{ d.buff_icon }}</CY>
+			<CX>{{ 0 if v.buffs == "none" else d.buff_icon }}</CX>
+			<CY>{{ 0 if v.buffs == "none" else d.buff_icon }}</CY>
 		</DecalSize>
 	</Button>
 	<TileLayoutBox item="Target_Buttons">

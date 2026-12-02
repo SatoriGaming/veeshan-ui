@@ -206,7 +206,6 @@
 			<CX>{{ d.buff_icon + 2 }}</CX>
 			<CY>{{ d.buff_icon + 2 }}</CY>
 		</Size>
-		<Template>BDT_PlayerBuff</Template>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
 		<Style_Transparent>false</Style_Transparent>
@@ -214,6 +213,11 @@
 		<Font>1</Font>
 		<FontShadow>true</FontShadow>
 		<TextAlignCenter>true</TextAlignCenter>
+{%- if v.buffs == "none" %}
+		<TextOffsetX>-1000</TextOffsetX>
+		<TextOffsetY>-1000</TextOffsetY>
+{%- endif %}
+		<Template>BDT_PlayerBuff</Template>
 		<DecalOffset>
 			<X>1</X>
 			<Y>1</Y>
@@ -361,8 +365,10 @@
 		</Menus>
 {%- for p in ["Screen:PlayerSubWindow", "PW_BuffWindow", "A_AttackIndicatorAnimTop", "A_AttackIndicatorAnimBottom",
               "A_AttackIndicatorAnimLeft", "A_AttackIndicatorAnimRight", "A_AttackIndicatorAnimFill",
-              "DragBox:PWDragBox1", "DragBox:PWDragBox2", "DragBox:PWDragBox3",
-              "Mainhand_Timer", "Offhand_Timer", "Server_Tick", "Pet_HP", "Player_CombatTimer", "Player_CombatTimerLabel"] %}
+              "DragBox:PWDragBox1", "DragBox:PWDragBox2", "DragBox:PWDragBox3"] %}
+{#- Daybreak also lists the tick, swing, pet HP and combat timer here, but the client then
+    places them relative to the whole window (the tick bar landed in the buff strip). They
+    are listed once, in PlayerSubWindow. -#}
 		<Pieces>{{ p }}</Pieces>
 {%- endfor %}
 	</Screen>

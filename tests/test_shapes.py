@@ -80,3 +80,13 @@ def test_colors_accept_tokens_and_hex():
     hp = re.search(r'<Gauge item="Player_HP">.*?<FillTint>\s*<R>(\d+)</R>\s*<G>(\d+)</G>\s*<B>(\d+)</B>', xml, re.S)
     assert tuple(int(x) for x in hp.groups()) == TOKENS.color("gauge.hp")
     assert "<R>108</R>" in xml  # the rune purple given as #6c286c
+
+
+def test_each_control_has_one_parent():
+    """A control listed under two Screens is placed relative to the last one (the tick bar bug)."""
+    for shape in shapes.shapes(SKIN):
+        for n in shape.variants:
+            xml = shapes.render(SKIN, shape, TOKENS, n)
+            pieces = [p.split(":")[-1] for p in re.findall(r"<Pieces>([^<]+)</Pieces>", xml)]
+            dupes = {p for p in pieces if pieces.count(p) > 1}
+            assert not dupes, f"{shape.file_for(n)}: {sorted(dupes)}"
