@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import uilog
 from .baseline import REQUIRED_HEADER, import_baseline
-from .build import build, owned_files
+from .build import build, owned_files, redesigned_files
 from .check import ERROR, check, load_control_map, write_control_map
 from .config import Repo
 from .deploy import deploy, package
@@ -17,7 +17,7 @@ from .skinxml import parse_file
 
 
 def _run_check(repo: Repo, verbose: bool) -> int:
-    owned = {p.name for p in owned_files(repo) if p.suffix.lower() == ".xml"}
+    owned = {name for name in redesigned_files(repo) if name.lower().endswith(".xml")}
     problems = check(
         repo.baseline,
         repo.build_dir,
@@ -41,7 +41,7 @@ def _run_check(repo: Repo, verbose: bool) -> int:
 def cmd_build(repo: Repo, args: argparse.Namespace) -> int:
     out = build(repo)
     print(f"built {out.relative_to(repo.root)} on Baseline {repo.baseline_release()} "
-          f"with {len(owned_files(repo))} Owned File(s)")
+          f"with {len(owned_files(repo))} Owned File(s) and {len(redesigned_files(repo)) - len(owned_files(repo))} generated Variant(s)")
     return 0 if args.no_check else _run_check(repo, args.verbose)
 
 

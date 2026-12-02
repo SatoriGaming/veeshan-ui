@@ -1,0 +1,54 @@
+# Buff windows (M3): Spell Effects (BuffWindow) and Song Effects
+# (ShortDurationBuffWindow), the static list Shape.
+#
+# One design, generated into every static-list Variant number Daybreak ships:
+#   0-2  icon on the RIGHT,  12-14  icon on the LEFT,
+#   each with partial (1, 5, 10, ...), no, or full slot numbering.
+# The resizable (3-5, 15-17) and Legacy icon-grid (6-11) Variants stay Daybreak's.
+#
+# Sizes are client pixels, the same at every Resolution Profile.
+
+[design]
+icon = 28            # buff icon, square (Daybreak: 23)
+icon_gap = 4         # between icon and name
+row_gap = 1          # between rows
+width = 210          # window width (Daybreak: 200)
+name_font = 3
+name_height = 15
+number_font = 1
+number_width = 13
+number_height = 11
+name_color = "text.body"
+number_color = "text.muted"
+
+# New characters start with the icon on the left. Existing characters keep the
+# Variant they chose; pick another from the window's layout menu.
+default_variant = 12
+
+[window.BuffWindow]
+file = "EQUI_BuffWindow{n}.xml"   # {n} is empty for Variant 0
+prefix = "BW"
+screen_prefix = "Buff"
+title = "Spell Effects"
+names = "Spell Names"
+rows = 30
+name_eqtype = 500
+location = [415, 392]
+
+[window.ShortDurationBuffWindow]
+file = "EQUI_ShortDurationBuffWindow{n}.xml"
+prefix = "SDBW"
+screen_prefix = "SDBuff"
+title = "Song Effects"
+names = "Song Names"
+rows = 15
+name_eqtype = 600
+location = [415, 395]
+
+[variants]
+0  = { side = "right", numbering = "partial" }
+1  = { side = "right", numbering = "none" }
+2  = { side = "right", numbering = "full" }
+12 = { side = "left",  numbering = "partial" }
+13 = { side = "left",  numbering = "none" }
+14 = { side = "left",  numbering = "full" }
