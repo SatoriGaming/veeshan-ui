@@ -13,6 +13,7 @@ template = "target.xml.j2"
 file = "EQUI_TargetWindow{n}.xml"
 
 [design]
+# Must stay the same height as the player window (tests check this).
 width = 336
 min_width = 260      # resizable Variants (width only; height is fixed)
 max_width = 440
@@ -22,13 +23,13 @@ frame = 4
 header = 16
 gauge_gap = 2
 hp_height = 22
-bar_height = 16      # mana and endurance, one row each
+bar_height = 18      # mana and endurance, one row each
 tot_height = 16      # target's target row
 percent_width = 36
 name_font = 4        # the target's name in the HP bar
 hp_font = 5          # HP percent
 meta_font = 3        # level and class
-bar_font = 3
+bar_font = 4
 tot_font = 3
 name_dy = 3          # text offsets from the top of each bar, to centre it
 hp_dy = 2

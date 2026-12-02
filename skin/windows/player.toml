@@ -14,6 +14,7 @@ template = "player.xml.j2"
 file = "EQUI_PlayerWindow{n}.xml"    # {n} is empty for Variant 0
 
 [design]
+# The target window must stay the same height (tests check this) so the two sit flush side by side.
 width = 336          # Daybreak's width
 min_width = 260      # resizable Variants (width only; height is fixed)
 max_width = 440
@@ -23,7 +24,7 @@ frame = 4            # Veeshan frame thickness around the stats panel
 header = 16
 gauge_gap = 2
 hp_height = 20
-bar_height = 18      # mana and endurance
+bar_height = 20      # mana and endurance (same as HP)
 thin_height = 5      # XP and AA
 split = 160          # where the XP bar ends and AA begins
 name_right = 150     # where the name ends and level/class begin
@@ -33,7 +34,7 @@ name_font = 3
 meta_font = 3
 tag_font = 3
 hp_font = 5          # HP numbers and percent (Daybreak's size)
-bar_font = 4         # mana and endurance numbers and percent (Daybreak's size)
+bar_font = 5         # mana and endurance numbers and percent, as large as HP
 tag_dy = 3           # text offsets from the top of each bar, to centre it
 hp_dy = 1
 bar_dy = 1

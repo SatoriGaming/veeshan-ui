@@ -90,3 +90,16 @@ def test_each_control_has_one_parent():
             pieces = [p.split(":")[-1] for p in re.findall(r"<Pieces>([^<]+)</Pieces>", xml)]
             dupes = {p for p in pieces if pieces.count(p) > 1}
             assert not dupes, f"{shape.file_for(n)}: {sorted(dupes)}"
+
+
+def test_player_and_target_are_the_same_height():
+    """People park them side by side; their buff strips and panels should line up."""
+    by_name = {s.name: s for s in shapes.shapes(SKIN)}
+
+    def height(shape, n):
+        xml = shapes.render(SKIN, shape, TOKENS, n)
+        screen = re.search(r'<Screen item="(?:Player|Target)Window">.*?</Screen>', xml, re.S).group(0)
+        return int(re.search(r"<Size>\s*<CX>\d+</CX>\s*<CY>(\d+)</CY>", screen).group(1))
+
+    for n in by_name["player"].variants:
+        assert height(by_name["player"], n) == height(by_name["target"], n), f"Variant {n}"
