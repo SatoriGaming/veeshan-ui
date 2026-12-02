@@ -7,73 +7,7 @@
   Variables:  d  design numbers    c  colours (R, G, B)    v  this Variant
   Coordinates inside PlayerSubWindow are relative to its client area.
 -#}
-{%- macro tf(x) %}{{ "true" if x else "false" }}{% endmacro -%}
-{%- macro rgb(tag, col, ind="\t\t") -%}
-{{ ind }}<{{ tag }}>
-{{ ind }}	<R>{{ col[0] }}</R>
-{{ ind }}	<G>{{ col[1] }}</G>
-{{ ind }}	<B>{{ col[2] }}</B>
-{{ ind }}</{{ tag }}>
-{%- endmacro -%}
-{#- l, t, r, b: anchor offsets. rl: right edge measured from the left. bt: bottom measured from the top. -#}
-{%- macro at(l, t, r, b, rl=false, bt=true, lt=true, tt=true) -%}
-		<RelativePosition>true</RelativePosition>
-		<AutoStretch>true</AutoStretch>
-		<LeftAnchorToLeft>{{ tf(lt) }}</LeftAnchorToLeft>
-		<TopAnchorToTop>{{ tf(tt) }}</TopAnchorToTop>
-		<RightAnchorToLeft>{{ tf(rl) }}</RightAnchorToLeft>
-		<BottomAnchorToTop>{{ tf(bt) }}</BottomAnchorToTop>
-		<LeftAnchorOffset>{{ l }}</LeftAnchorOffset>
-		<TopAnchorOffset>{{ t }}</TopAnchorOffset>
-		<RightAnchorOffset>{{ r }}</RightAnchorOffset>
-		<BottomAnchorOffset>{{ b }}</BottomAnchorOffset>
-{%- endmacro -%}
-{%- macro label(item, sid, eqtype, font, col, text, l, t, r, b, rl=false, align="left", lt=true) -%}
-	<Label item="{{ item }}">
-		<ScreenID>{{ sid }}</ScreenID>
-{%- if eqtype %}
-		<EQType>{{ eqtype }}</EQType>
-{%- endif %}
-		<Font>{{ font }}</Font>
-		<Text>{{ text }}</Text>
-{{ rgb("TextColor", col) }}
-		<NoWrap>true</NoWrap>
-		<AlignCenter>{{ tf(align == "center") }}</AlignCenter>
-		<AlignRight>{{ tf(align == "right") }}</AlignRight>
-		<Style_Tooltip>false</Style_Tooltip>
-		<FontShadow>true</FontShadow>
-{{ at(l, t, r, b, rl=rl, lt=lt) }}
-	</Label>
-{%- endmacro -%}
-{%- macro gauge(item, sid, eqtype, fill, l, t, r, b, background=true, offset_y=0, text_y=None, lines=false, rl=false) -%}
-	<Gauge item="{{ item }}">
-		<ScreenID>{{ sid }}</ScreenID>
-		<TextOffsetX>-100</TextOffsetX>
-		<TextOffsetY>{{ -50 if text_y is none else text_y }}</TextOffsetY>
-		<GaugeOffsetY>{{ offset_y }}</GaugeOffsetY>
-{{ rgb("FillTint", fill) }}
-{%- if lines %}
-{{ rgb("LinesFillTint", c.lines) }}
-		<DrawLinesFill>true</DrawLinesFill>
-{%- endif %}
-		<EQType>{{ eqtype }}</EQType>
-		<GaugeDrawTemplate>
-{%- if background %}
-			<Background>A_GaugeBackground</Background>
-{%- endif %}
-			<Fill>A_GaugeFill</Fill>
-{%- if lines %}
-			<LinesFill>A_GaugeLinesFill</LinesFill>
-{%- endif %}
-		</GaugeDrawTemplate>
-{{ at(l, t, r, b, rl=rl) }}
-	</Gauge>
-{%- endmacro -%}
-{%- macro empty(tag, item, sid) -%}
-	<{{ tag }} item="{{ item }}">
-		<ScreenID>{{ sid }}</ScreenID>
-	</{{ tag }}>
-{%- endmacro -%}
+{%- import "_macros.j2" as m with context -%}
 {#- ---------------------------------------------------------------- layout -#}
 {%- set g = d.gauge_gap -%}
 {%- set hp_t = d.header + g -%}{%- set hp_b = hp_t + d.hp_height -%}
@@ -128,25 +62,25 @@
 		<ScreenID>A_AttackIndicatorAnimTop</ScreenID>
 		<Animation>A_AttackIndicatorTop</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ at(1, sub_t + 1, 1, sub_t + 1 + ind) }}
+{{ m.at(1, sub_t + 1, 1, sub_t + 1 + ind) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_AttackIndicatorAnimBottom">
 		<ScreenID>A_AttackIndicatorAnimBottom</ScreenID>
 		<Animation>A_AttackIndicatorBottom</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ at(1, sub_b + 1 + ind, 1, sub_b + 1, bt=false, tt=false) }}
+{{ m.at(1, sub_b + 1 + ind, 1, sub_b + 1, bt=false, tt=false) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_AttackIndicatorAnimLeft">
 		<ScreenID>A_AttackIndicatorAnimLeft</ScreenID>
 		<Animation>A_AttackIndicatorLeft</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ at(1, sub_t + 1 + ind, 1 + ind, sub_b + 1 + ind, rl=true, bt=false) }}
+{{ m.at(1, sub_t + 1 + ind, 1 + ind, sub_b + 1 + ind, rl=true, bt=false) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_AttackIndicatorAnimRight">
 		<ScreenID>A_AttackIndicatorAnimRight</ScreenID>
 		<Animation>A_AttackIndicatorRight</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ at(1 + ind, sub_t + 1 + ind, 1, sub_b + 1 + ind, bt=false, lt=false) }}
+{{ m.at(1 + ind, sub_t + 1 + ind, 1, sub_b + 1 + ind, bt=false, lt=false) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_AttackIndicatorAnimFill">
 		<ScreenID>A_AttackIndicatorAnimFill</ScreenID>
@@ -176,13 +110,13 @@
 {%- endfor %}
 
 	<!-- Header: name, level and class, then status icons on the right. -->
-{{ label("PW_VName", "PW_VName", 1, d.name_font, c.name, "Playername", 3, 0, d.name_right, d.header, rl=true) }}
-{{ label("PW_Level", "LevelLabel", 2, d.meta_font, c.meta, "60", d.name_right + 2, 1, d.name_right + 20, d.header, rl=true, align="right") }}
-{{ label("PW_Class", "PW_Class", 3, d.meta_font, c.meta, "Shadow Knight", d.name_right + 24, 1, 82, d.header) }}
+{{ m.label("PW_VName", "PW_VName", 1, d.name_font, c.name, "Playername", 3, 0, d.name_right, d.header, rl=true) }}
+{{ m.label("PW_Level", "LevelLabel", 2, d.meta_font, c.meta, "60", d.name_right + 2, 1, d.name_right + 20, d.header, rl=true, align="right") }}
+{{ m.label("PW_Class", "PW_Class", 3, d.meta_font, c.meta, "Shadow Knight", d.name_right + 24, 1, 82, d.header) }}
 	<Gauge item="Player_CombatTimer">
 		<ScreenID>Player_CombatTimer</ScreenID>
 	</Gauge>
-{{ label("Player_CombatTimerLabel", "Player_CombatTimerLabel", 137, 1, c.good, "00:30", 50, 2, 16, d.header - 2, lt=false, align="right") }}
+{{ m.label("Player_CombatTimerLabel", "Player_CombatTimerLabel", 137, 1, c.good, "00:30", 50, 2, 16, d.header - 2, lt=false, align="right") }}
 	<Button item="PW_CombatStateAnim">
 		<ScreenID>PW_CombatStateAnim</ScreenID>
 		<Style_Transparent>false</Style_Transparent>
@@ -191,7 +125,7 @@
 			<CX>13</CX>
 			<CY>13</CY>
 		</DecalSize>
-{{ at(14, 1, 1, 14, lt=false) }}
+{{ m.at(14, 1, 1, 14, lt=false) }}
 	</Button>
 {%- for item, tip, anim, l, r in [
       ("PW_NewMailIcon", "You have unread mail in your inbox.", "A_NewMailIcon", 66, 51),
@@ -209,57 +143,57 @@
 			<CX>15</CX>
 			<CY>15</CY>
 		</DecalSize>
-{{ at(l, 0, r, 15, lt=false) }}
+{{ m.at(l, 0, r, 15, lt=false) }}
 	</Button>
 {%- endfor %}
 {%- for item, sid in [("PW_GroupRoleTank", "GroupRoleTank"), ("PW_GroupRoleAssist", "GroupRoleAssist"), ("PW_GroupRolePuller", "GroupRolePuller"), ("PW_GroupRoleMarkNPC", "GroupRoleMarkNPC")] %}
-{{ empty("Button", item, sid) }}
+{{ m.empty("Button", item, sid) }}
 {%- endfor %}
 {%- for item in ["PW_AggroPctPlayerLabel", "PW_AggroNameSecondaryLabel", "PW_AggroPctSecondaryLabel"] %}
-{{ empty("Label", item, item) }}
+{{ m.empty("Label", item, item) }}
 {%- endfor %}
 
 	<!-- HP: rune shields under and over, pet HP along the bottom edge. -->
-{{ gauge("PW_Rune_Underlay", "PW_Rune_Underlay", 303, c.rune, 1, hp_t, 1, hp_b, background=false, text_y=15) }}
-{{ gauge("Player_HP", "PlayerHP", 1, c.hp, 1, hp_t, 1, hp_b, text_y=15) }}
-{{ gauge("PW_Rune_Overlay", "PW_Rune_Overlay", 304, c.rune, 1, hp_t, 1, hp_b, background=false, text_y=15) }}
-{{ gauge("Pet_HP", "PetHP", 16, c.pet_hp, 1, hp_b - 2, 1, hp_b, background=false) }}
-{{ label("PW_VHPTag", "PW_VHPTag", None, d.tag_font, c.tag, "HP", 5, hp_t + 1, tag_r, hp_b - 1, rl=true) }}
-{{ label("PW_HPNumbers", "PW_HPNumbers", 70, d.hp_font, c.value, "0", tag_r, hp_t + 1, pct + 4, hp_b - 1, align="right") }}
-{{ label("Player_HPLabel", "HPLabel", 19, d.hp_font, c.value, "100", pct, hp_t + 1, 4, hp_b - 1, lt=false, align="right") }}
-{{ empty("Label", "Player_HPPercLabel", "HPPerLabel") }}
+{{ m.gauge("PW_Rune_Underlay", "PW_Rune_Underlay", 303, c.rune, 1, hp_t, 1, hp_b, background=false, text_y=15) }}
+{{ m.gauge("Player_HP", "PlayerHP", 1, c.hp, 1, hp_t, 1, hp_b, text_y=15) }}
+{{ m.gauge("PW_Rune_Overlay", "PW_Rune_Overlay", 304, c.rune, 1, hp_t, 1, hp_b, background=false, text_y=15) }}
+{{ m.gauge("Pet_HP", "PetHP", 16, c.pet_hp, 1, hp_b - 2, 1, hp_b, background=false) }}
+{{ m.label("PW_VHPTag", "PW_VHPTag", None, d.tag_font, c.tag, "HP", 5, hp_t + 1, tag_r, hp_b - 1, rl=true) }}
+{{ m.label("PW_HPNumbers", "PW_HPNumbers", 70, d.hp_font, c.value, "0", tag_r, hp_t + 1, pct + 4, hp_b - 1, align="right") }}
+{{ m.label("Player_HPLabel", "HPLabel", 19, d.hp_font, c.value, "100", pct, hp_t + 1, 4, hp_b - 1, lt=false, align="right") }}
+{{ m.empty("Label", "Player_HPPercLabel", "HPPerLabel") }}
 
 	<!-- Mana: the casting bar fills over it; the mana tick runs along its bottom edge. -->
-{{ gauge("Player_Mana", "PlayerMana", 2, c.mana, 1, mp_t, 1, mp_b) }}
-{{ gauge("PW_Castspell_Gauge", "PW_Castspell_Gauge", 7, c.casting, 1, mp_t, 1, mp_b, background=false) }}
-{{ gauge("Server_Tick", "Server_Tick", 183, c.timer, 1, mp_b - 2, 1, mp_b, background=false) }}
-{{ label("PW_VManaTag", "PW_VManaTag", None, d.tag_font, c.tag, "Mana", 5, mp_t, tag_r, mp_b, rl=true) }}
-{{ label("PW_Castspell_Name", "PW_Castspell_Name", 134, d.bar_font, c.value, "", tag_r, mp_t, 110, mp_b) }}
-{{ label("PW_MPNumbers", "PW_MPNumbers", 1006, d.bar_font, c.value, "0", tag_r, mp_t, pct + 4, mp_b, align="right") }}
-{{ label("Player_ManaLabel", "ManaLabel", 20, d.bar_font, c.value, "100", pct, mp_t, 4, mp_b, lt=false, align="right") }}
-{{ empty("Label", "Player_ManaPercLabel", "ManPercLabel") }}
+{{ m.gauge("Player_Mana", "PlayerMana", 2, c.mana, 1, mp_t, 1, mp_b) }}
+{{ m.gauge("PW_Castspell_Gauge", "PW_Castspell_Gauge", 7, c.casting, 1, mp_t, 1, mp_b, background=false) }}
+{{ m.gauge("Server_Tick", "Server_Tick", 183, c.timer, 1, mp_b - 2, 1, mp_b, background=false) }}
+{{ m.label("PW_VManaTag", "PW_VManaTag", None, d.tag_font, c.tag, "Mana", 5, mp_t, tag_r, mp_b, rl=true) }}
+{{ m.label("PW_Castspell_Name", "PW_Castspell_Name", 134, d.bar_font, c.value, "", tag_r, mp_t, 110, mp_b) }}
+{{ m.label("PW_MPNumbers", "PW_MPNumbers", 1006, d.bar_font, c.value, "0", tag_r, mp_t, pct + 4, mp_b, align="right") }}
+{{ m.label("Player_ManaLabel", "ManaLabel", 20, d.bar_font, c.value, "100", pct, mp_t, 4, mp_b, lt=false, align="right") }}
+{{ m.empty("Label", "Player_ManaPercLabel", "ManPercLabel") }}
 
 	<!-- Endurance: main and off hand swing timers run along its bottom edge. -->
-{{ gauge("Player_Fatigue", "PlayerFatigue", 3, c.endurance, 1, en_t, 1, en_b) }}
-{{ gauge("Mainhand_Timer", "Mainhand_Timer", 184, c.timer, 1, en_b - 2, 1, en_b - 1, background=false) }}
-{{ gauge("Offhand_Timer", "Offhand_Timer", 185, c.timer, 1, en_b - 1, 1, en_b, background=false) }}
-{{ label("PW_VEndTag", "PW_VEndTag", None, d.tag_font, c.tag, "End", 5, en_t, tag_r, en_b, rl=true) }}
-{{ label("PW_ENNumbers", "PW_ENNumbers", 129, d.bar_font, c.value, "0", tag_r, en_t, pct + 4, en_b, align="right") }}
-{{ label("Player_FatigueLabel", "FatigueLabel", 21, d.bar_font, c.value, "100", pct, en_t, 4, en_b, lt=false, align="right") }}
-{{ empty("Label", "Player_FatiguePercLabel", "FatiguePercLabel") }}
+{{ m.gauge("Player_Fatigue", "PlayerFatigue", 3, c.endurance, 1, en_t, 1, en_b) }}
+{{ m.gauge("Mainhand_Timer", "Mainhand_Timer", 184, c.timer, 1, en_b - 2, 1, en_b - 1, background=false) }}
+{{ m.gauge("Offhand_Timer", "Offhand_Timer", 185, c.timer, 1, en_b - 1, 1, en_b, background=false) }}
+{{ m.label("PW_VEndTag", "PW_VEndTag", None, d.tag_font, c.tag, "End", 5, en_t, tag_r, en_b, rl=true) }}
+{{ m.label("PW_ENNumbers", "PW_ENNumbers", 129, d.bar_font, c.value, "0", tag_r, en_t, pct + 4, en_b, align="right") }}
+{{ m.label("Player_FatigueLabel", "FatigueLabel", 21, d.bar_font, c.value, "100", pct, en_t, 4, en_b, lt=false, align="right") }}
+{{ m.empty("Label", "Player_FatiguePercLabel", "FatiguePercLabel") }}
 
 	<!-- Experience and AA side by side, with their percentages underneath. -->
-{{ gauge("PW_ExpGauge", "ExpGauge", 4, c.xp, 1, xp_t, half, xp_b, lines=true, rl=true) }}
-{{ gauge("PW_AltAdvGauge", "AltAdvGauge", 5, c.aa, half + 4, xp_t, 1, xp_b, lines=true) }}
-{{ label("PW_VXPTag", "PW_VXPTag", None, 1, c.meta, "XP", 3, xl_t, 30, xl_b, rl=true) }}
-{{ label("PW_ExpLabel", "ExpLabel", 26, 1, c.meta, "100", 20, xl_t, half, xl_b, rl=true, align="right") }}
-{{ label("PW_VAATag", "PW_VAATag", None, 1, c.meta, "AA", half + 6, xl_t, half + 36, xl_b, rl=true) }}
-{{ label("PW_AltAdvLabel", "AltAdvLabel", 27, 1, c.meta, "", half + 24, xl_t, 3, xl_b, align="right") }}
+{{ m.gauge("PW_ExpGauge", "ExpGauge", 4, c.xp, 1, xp_t, half, xp_b, lines=true, rl=true) }}
+{{ m.gauge("PW_AltAdvGauge", "AltAdvGauge", 5, c.aa, half + 4, xp_t, 1, xp_b, lines=true) }}
+{{ m.label("PW_VXPTag", "PW_VXPTag", None, 1, c.meta, "XP", 3, xl_t, 30, xl_b, rl=true) }}
+{{ m.label("PW_ExpLabel", "ExpLabel", 26, 1, c.meta, "100", 20, xl_t, half, xl_b, rl=true, align="right") }}
+{{ m.label("PW_VAATag", "PW_VAATag", None, 1, c.meta, "AA", half + 6, xl_t, half + 36, xl_b, rl=true) }}
+{{ m.label("PW_AltAdvLabel", "AltAdvLabel", 27, 1, c.meta, "", half + 24, xl_t, 3, xl_b, align="right") }}
 
 	<!-- Stance on the left; invocation or arte on the right. -->
-{{ label("PW_StanceInfo", "PW_StanceInfo", 1026, 2, c.meta, "", 3, st_t, half, st_b, rl=true) }}
-{{ label("PW_InvocationInfo", "PW_InvocationInfo", 1017, 2, c.meta, "", half, st_t, 3, st_b, align="right") }}
-{{ label("PW_ArteInfo", "PW_ArteInfo", 1015, 2, c.meta, "", half, st_t, 3, st_b, align="right") }}
+{{ m.label("PW_StanceInfo", "PW_StanceInfo", 1026, 2, c.meta, "", 3, st_t, half, st_b, rl=true) }}
+{{ m.label("PW_InvocationInfo", "PW_InvocationInfo", 1017, 2, c.meta, "", half, st_t, 3, st_b, align="right") }}
+{{ m.label("PW_ArteInfo", "PW_ArteInfo", 1015, 2, c.meta, "", half, st_t, 3, st_b, align="right") }}
 
 	<!-- Buffs. -->
 	<Button item="PW_Player_Buff_Template">
@@ -288,12 +222,12 @@
 	</Button>
 	<TileLayoutBox item="PW_Buttons">
 		<ScreenID>Buff_Buttons</ScreenID>
-{{ at(0, 0, 0, 0, bt=false) }}
+{{ m.at(0, 0, 0, 0, bt=false) }}
 		<Style_Transparent>false</Style_Transparent>
 		<Spacing>0</Spacing>
 		<SecondarySpacing>0</SecondarySpacing>
 		<HorizontalFirst>true</HorizontalFirst>
-		<AnchorToTop>{{ tf(v.buffs != "top") }}</AnchorToTop>
+		<AnchorToTop>{{ m.tf(v.buffs != "top") }}</AnchorToTop>
 		<AnchorToLeft>true</AnchorToLeft>
 		<FirstPieceTemplate>true</FirstPieceTemplate>
 {%- if v.buffs != "top" %}
@@ -304,12 +238,12 @@
 	<Screen item="PW_BuffWindow">
 		<ScreenID>BuffWindow</ScreenID>
 {%- if v.buffs == "top" %}
-{{ at(2, 2, 2, d.buff_height + 2) }}
+{{ m.at(2, 2, 2, d.buff_height + 2) }}
 		<AnchorToTop>false</AnchorToTop>
 {%- elif v.buffs == "bottom" %}
-{{ at(2, d.buff_height + 2, 2, 2, bt=false, tt=false) }}
+{{ m.at(2, d.buff_height + 2, 2, 2, bt=false, tt=false) }}
 {%- else %}
-{{ at(0, 0, 0, 0, bt=false, tt=false) }}
+{{ m.at(0, 0, 0, 0, bt=false, tt=false) }}
 {%- endif %}
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
@@ -337,14 +271,14 @@
 			<B>0</B>
 		</BackgroundTextureTint>
 		<Style_Transparent>true</Style_Transparent>
-{{ at(l, t, r, b, rl=rl, lt=lt) }}
+{{ m.at(l, t, r, b, rl=rl, lt=lt) }}
 	</DragBox>
 {%- endfor %}
 
 	<Screen item="PlayerSubWindow">
 		<ScreenID>PlayerSubWindow</ScreenID>
 		<DrawTemplate>WDT_RoundedNoTitle</DrawTemplate>
-{{ at(0, sub_t, 0, sub_b, bt=false) }}
+{{ m.at(0, sub_t, 0, sub_b, bt=false) }}
 		<ResizeLast>true</ResizeLast>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
@@ -394,7 +328,7 @@
 		<Style_Minimizebox>false</Style_Minimizebox>
 		<Style_Border>true</Style_Border>
 		<Style_Transparent>true</Style_Transparent>
-		<Style_Sizable>{{ tf(v.resizable) }}</Style_Sizable>
+		<Style_Sizable>{{ m.tf(v.resizable) }}</Style_Sizable>
 		<Style_ClientMovable>true</Style_ClientMovable>
 {%- if v.buffs != "none" %}
 		<ClickThroughEmptyBuffs>true</ClickThroughEmptyBuffs>

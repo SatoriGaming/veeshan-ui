@@ -1,0 +1,77 @@
+{#- Shared building blocks for Shape templates. Import with context: {% import "_macros.j2" as m with context %} -#}
+{%- macro tf(x) %}{{ "true" if x else "false" }}{% endmacro -%}
+{%- macro rgb(tag, col, ind="\t\t") -%}
+{{ ind }}<{{ tag }}>
+{{ ind }}	<R>{{ col[0] }}</R>
+{{ ind }}	<G>{{ col[1] }}</G>
+{{ ind }}	<B>{{ col[2] }}</B>
+{{ ind }}</{{ tag }}>
+{%- endmacro -%}
+{#- l, t, r, b: anchor offsets. rl: right edge measured from the left. bt: bottom measured from the top. -#}
+{%- macro at(l, t, r, b, rl=false, bt=true, lt=true, tt=true) -%}
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorToLeft>{{ tf(lt) }}</LeftAnchorToLeft>
+		<TopAnchorToTop>{{ tf(tt) }}</TopAnchorToTop>
+		<RightAnchorToLeft>{{ tf(rl) }}</RightAnchorToLeft>
+		<BottomAnchorToTop>{{ tf(bt) }}</BottomAnchorToTop>
+		<LeftAnchorOffset>{{ l }}</LeftAnchorOffset>
+		<TopAnchorOffset>{{ t }}</TopAnchorOffset>
+		<RightAnchorOffset>{{ r }}</RightAnchorOffset>
+		<BottomAnchorOffset>{{ b }}</BottomAnchorOffset>
+{%- endmacro -%}
+{%- macro label(item, sid, eqtype, font, col, text, l, t, r, b, rl=false, align="left", lt=true) -%}
+	<Label item="{{ item }}">
+		<ScreenID>{{ sid }}</ScreenID>
+{%- if eqtype %}
+		<EQType>{{ eqtype }}</EQType>
+{%- endif %}
+		<Font>{{ font }}</Font>
+		<Text>{{ text }}</Text>
+{{ rgb("TextColor", col) }}
+		<NoWrap>true</NoWrap>
+		<AlignCenter>{{ tf(align == "center") }}</AlignCenter>
+		<AlignRight>{{ tf(align == "right") }}</AlignRight>
+		<Style_Tooltip>false</Style_Tooltip>
+		<FontShadow>true</FontShadow>
+{{ at(l, t, r, b, rl=rl, lt=lt) }}
+	</Label>
+{%- endmacro -%}
+{%- macro gauge(item, sid, eqtype, fill, l, t, r, b, background=true, offset_y=0, text_y=None, lines=false, rl=false, text_x=-100, font=None, text_col=None, draw=true, lt=true) -%}
+	<Gauge item="{{ item }}">
+		<ScreenID>{{ sid }}</ScreenID>
+		<TextOffsetX>{{ text_x }}</TextOffsetX>
+		<TextOffsetY>{{ -50 if text_y is none else text_y }}</TextOffsetY>
+		<GaugeOffsetY>{{ offset_y }}</GaugeOffsetY>
+{%- if font %}
+		<Font>{{ font }}</Font>
+		<FontShadow>true</FontShadow>
+{%- endif %}
+{%- if text_col %}
+{{ rgb("TextColor", text_col) }}
+{%- endif %}
+{{ rgb("FillTint", fill) }}
+{%- if lines %}
+{{ rgb("LinesFillTint", c.lines) }}
+		<DrawLinesFill>true</DrawLinesFill>
+{%- endif %}
+		<EQType>{{ eqtype }}</EQType>
+		<GaugeDrawTemplate>
+{%- if draw and background %}
+			<Background>A_GaugeBackground</Background>
+{%- endif %}
+{%- if draw %}
+			<Fill>A_GaugeFill</Fill>
+{%- endif %}
+{%- if lines %}
+			<LinesFill>A_GaugeLinesFill</LinesFill>
+{%- endif %}
+		</GaugeDrawTemplate>
+{{ at(l, t, r, b, rl=rl, lt=lt) }}
+	</Gauge>
+{%- endmacro -%}
+{%- macro empty(tag, item, sid) -%}
+	<{{ tag }} item="{{ item }}">
+		<ScreenID>{{ sid }}</ScreenID>
+	</{{ tag }}>
+{%- endmacro -%}

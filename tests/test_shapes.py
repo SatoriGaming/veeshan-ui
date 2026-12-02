@@ -27,15 +27,22 @@ def test_every_player_variant_renders_well_formed_crlf_ascii():
         assert "\n" not in xml.replace("\r\n", "") and "\r\n\r\n\r\n" not in xml
 
 
-def test_player_keeps_every_daybreak_screen_id():
+def test_target_variants_cover_daybreaks_numbers():
+    target = next(s for s in shapes.shapes(SKIN) if s.name == "target")
+    assert sorted(target.variants) == list(range(7))
+
+
+def test_every_shape_keeps_every_daybreak_screen_id():
     baseline = REPO / "baseline"
-    for n in _player().variants:
-        name = _player().file_for(n)
-        xml = shapes.render(SKIN, _player(), TOKENS, n)
-        ours = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>", xml))
-        theirs = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>",
-                                re.sub(r"<!--.*?-->", "", (baseline / name).read_text(encoding="latin-1"), flags=re.S)))
-        assert theirs <= ours, f"{name} lost {sorted(theirs - ours)}"
+    for shape in shapes.shapes(SKIN):
+        for n in shape.variants:
+            name = shape.file_for(n)
+            xml = shapes.render(SKIN, shape, TOKENS, n)
+            etree.fromstring(xml.encode("ascii"))
+            ours = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>", xml))
+            daybreak = re.sub(r"<!--.*?-->", "", (baseline / name).read_text(encoding="latin-1"), flags=re.S)
+            theirs = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>", daybreak))
+            assert theirs <= ours, f"{name} lost {sorted(theirs - ours)}"
 
 
 def test_buff_placement_follows_the_variant():

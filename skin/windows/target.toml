@@ -1,0 +1,49 @@
+# Target window (M3): every TargetWindow Variant from one template,
+# skin/windows/target.xml.j2 (ADR-0001). Sizes are client pixels.
+#
+#   ┌ 58  Warrior                                    ┐  header
+#   │ a Ring of Scale sentry ██████████████████  43 │  name drawn in the HP bar
+#   │ ████ mana ████████ 80   ████ end █████████ 95 │  casting bar spans both
+#   │ ◆ Brannoc ███████████████  60 WAR       71 │  target's target
+#   └ 12%            Brannoc                    88% ┘  aggro
+
+[shape]
+template = "target.xml.j2"
+file = "EQUI_TargetWindow{n}.xml"
+
+[design]
+width = 320
+min_width = 240
+max_width = 420
+frame = 4
+header = 14
+gauge_gap = 2
+hp_height = 20
+bar_height = 12      # mana and endurance, side by side
+tot_height = 14      # target's target row
+split = 154          # where mana ends and endurance begins
+percent_width = 32
+name_font = 3
+meta_font = 2
+buff_icon = 21
+buff_height = 70
+
+[colors]
+name = "text.body"
+meta = "text.muted"
+value = "text.cool"
+hp = "gauge.hp"
+mana = "gauge.mana"
+endurance = "gauge.endurance"
+casting = "gauge.casting"
+tot_hp = "gauge.pet_hp"   # warmer than HP so the two red bars read apart
+lines = "#0050dc"
+
+[variants]
+0 = { menu = "Fixed Size - Buffs on Top",                          buffs = "top",    resizable = false, large_indicator = false }
+1 = { menu = "Resizable - Buffs on Bottom",                        buffs = "bottom", resizable = true,  large_indicator = false }
+2 = { menu = "Resizable - Buffs on Bottom, Large Target Con Indicator", buffs = "bottom", resizable = true, large_indicator = true }
+3 = { menu = "Resizable - Buffs on Top",                           buffs = "top",    resizable = true,  large_indicator = false }
+4 = { menu = "Resizable - Buffs on Top, Large Target Con Indicator", buffs = "top",  resizable = true,  large_indicator = true }
+5 = { menu = "Resizable - No Buffs",                               buffs = "none",   resizable = true,  large_indicator = false }
+6 = { menu = "Resizable - No Buffs, Large Target Con Indicator",   buffs = "none",   resizable = true,  large_indicator = true }
