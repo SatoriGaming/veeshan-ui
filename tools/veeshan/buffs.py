@@ -31,14 +31,18 @@ class Design:
     number_height: int
     name_color: RGB
     number_color: RGB
+    timer_align: str = "center"   # left, center or right, along the bottom of the icon
+
+    TIMER_ALIGNS = ("left", "center", "right")
 
     @property
     def pitch(self) -> int:
         return self.icon + self.row_gap
 
     @property
-    def button_width(self) -> int:
-        return self.icon + self.icon_gap
+    def text_from_side(self) -> int:
+        """Where names start, measured from the icon's side of the window."""
+        return self.icon + self.icon_gap + 2
 
 
 @dataclass(frozen=True)
@@ -86,6 +90,8 @@ def load(path: Path, tokens: Tokens) -> Spec:
     for key in ("name_color", "number_color"):
         d[key] = tokens.color(d[key])
     design = Design(**d)
+    if design.timer_align not in Design.TIMER_ALIGNS:
+        raise SystemExit(f"buffs.toml: timer_align must be one of {', '.join(Design.TIMER_ALIGNS)}")
     windows = tuple(
         Window(name, w["file"], w["prefix"], w["screen_prefix"], w["title"], w["names"], int(w["rows"]),
                int(w["name_eqtype"]), tuple(w["location"]))
@@ -153,7 +159,7 @@ def render(spec: Spec, window: Window, variant: Variant) -> str:
     # Centres, measured from the icon's own side of the window.
     icon_mid = d.icon // 2
     number_from_side = icon_mid - d.number_width // 2
-    text_from_side = d.button_width + 2
+    text_from_side = d.text_from_side
     name_width = d.width - text_from_side - 2
 
     out = [
@@ -199,9 +205,13 @@ def render(spec: Spec, window: Window, variant: Variant) -> str:
         "\t\t<ScreenID>Player_Buff_Template</ScreenID>",
         "\t\t<RelativePosition>true</RelativePosition>",
         "\t\t<Font>2</Font>",
-        f"\t\t<Size>{NL}\t\t\t<CX>{d.button_width}</CX>{NL}\t\t\t<CY>{d.icon}</CY>{NL}\t\t</Size>",
+        # Exactly icon-sized: a wider button shows its background beside the icon.
+        f"\t\t<Size>{NL}\t\t\t<CX>{d.icon}</CX>{NL}\t\t\t<CY>{d.icon}</CY>{NL}\t\t</Size>",
+        # The button's text is the time left, drawn on the icon. (SIDL order: before Template.)
+        f"\t\t<TextAlignCenter>{_bool(d.timer_align == 'center')}</TextAlignCenter>",
+        f"\t\t<TextAlignRight>{_bool(d.timer_align == 'right')}</TextAlignRight>",
         "\t\t<Template>BDT_PlayerBuff</Template>",
-        f"\t\t<DecalOffset>{NL}\t\t\t<X>{0 if left else d.icon_gap}</X>{NL}\t\t\t<Y>0</Y>{NL}\t\t</DecalOffset>",
+        f"\t\t<DecalOffset>{NL}\t\t\t<X>0</X>{NL}\t\t\t<Y>0</Y>{NL}\t\t</DecalOffset>",
         f"\t\t<DecalSize>{NL}\t\t\t<CX>{d.icon}</CX>{NL}\t\t\t<CY>{d.icon}</CY>{NL}\t\t</DecalSize>",
         "\t</Button>",
     ]

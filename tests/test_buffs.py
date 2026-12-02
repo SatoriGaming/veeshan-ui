@@ -54,7 +54,9 @@ def test_numbering(spec):
 def test_left_and_right_mirror_the_icon(spec):
     left, right = _render(spec, "BuffWindow", 12), _render(spec, "BuffWindow", 0)
     assert "<MenuName>LEFT - Static List, Spell Names, Partial Numbering</MenuName>" in left
-    assert re.search(r"<DecalOffset>\s*<X>0</X>", left) and re.search(r"<DecalOffset>\s*<X>4</X>", right)
+    for xml in (left, right):
+        button = re.search(r"<Button .*?</Button>", xml, re.S).group(0)
+        assert "<CX>28</CX>" in button and "<TextAlignCenter>true</TextAlignCenter>" in button
     assert "<AlignRight>true</AlignRight>" in right and "<AlignRight>true</AlignRight>" not in left
 
 

@@ -20,6 +20,7 @@ number_width = 13
 number_height = 11
 name_color = "text.body"
 number_color = "text.muted"
+timer_align = "center"   # time left on the icon: left, center or right
 
 # New characters start with the icon on the left. Existing characters keep the
 # Variant they chose; pick another from the window's layout menu.
