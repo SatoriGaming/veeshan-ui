@@ -31,9 +31,20 @@ class ColorRule:
     tags: frozenset[str]
 
 
+@dataclass(frozen=True)
+class AddRule:
+    """Give ``element``s that have ``after`` but no ``tag`` a ``tag`` color, inserted after ``after``."""
+
+    element: str
+    after: str
+    tag: str
+    target: RGB
+
+
 @dataclass
 class Rules:
     text: list[ColorRule] = field(default_factory=list)
+    add: list[AddRule] = field(default_factory=list)
     gauge_by_color: dict[RGB, RGB] = field(default_factory=dict)
     gauge_by_type: dict[int, RGB] = field(default_factory=dict)
     ini: dict[str, str] = field(default_factory=dict)
@@ -46,6 +57,8 @@ class Rules:
             rules.text.append(
                 ColorRule(tuple(r["from"]), tokens.color(r["to"]), frozenset(r.get("tags", ["TextColor"])))
             )
+        for r in data.get("add", []):
+            rules.add.append(AddRule(r["element"], r["after"], r["tag"], tokens.color(r["to"])))
         for r in data.get("gauge", {}).get("by_color", []):
             rules.gauge_by_color[tuple(r["from"])] = tokens.color(r["to"])
         for r in data.get("gauge", {}).get("by_type", []):
@@ -73,7 +86,33 @@ def _sub_color(m: re.Match, target: RGB) -> str:
     return f"{m['open']}{r}{m['g1']}{g}{m['b1']}{b}{m['close']}"
 
 
+def _add_missing(text: str, rule: AddRule) -> str:
+    block_re = re.compile(rf"<{rule.element}\b[^>]*>.*?</{rule.element}>", re.S)
+    anchor_re = re.compile(rf"(?m)^(?P<indent>[ \t]*)<{rule.after}>.*?</{rule.after}>[ \t]*(?P<nl>\r?\n)")
+
+    def block(m: re.Match) -> str:
+        body = m.group(0)
+        if f"<{rule.tag}>" in body:
+            return body
+        a = anchor_re.search(body)
+        if not a:
+            return body
+        i, nl = a["indent"], a["nl"]
+        r, g, b = rule.target
+        inner = i + ("\t" if "\t" in i or not i else "  ")
+        color = (
+            f"{i}<{rule.tag}>{nl}{inner}<R>{r}</R>{nl}{inner}<G>{g}</G>{nl}"
+            f"{inner}<B>{b}</B>{nl}{i}</{rule.tag}>{nl}"
+        )
+        return body[: a.end()] + color + body[a.end():]
+
+    return block_re.sub(block, text)
+
+
 def restyle_xml(text: str, rules: Rules) -> str:
+    for rule in rules.add:
+        text = _add_missing(text, rule)
+
     def gauge(block: re.Match) -> str:
         body = block.group(0)
         t = _EQTYPE.search(body)

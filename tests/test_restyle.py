@@ -69,6 +69,23 @@ def test_fill_tint_outside_gauges_is_untouched(tmp_path):
     assert restyle_xml(other, rules(tmp_path)) == other
 
 
+def test_missing_tab_colors_are_added_only_where_absent(tmp_path):
+    p = tmp_path / "r.toml"
+    p.write_text('[[add]]\nelement = "Page"\nafter = "TabText"\ntag = "TabTextActiveColor"\nto = "text.heading"\n')
+    r = Rules.load(p, TOKENS)
+    bare = '\t<Page item="P">\r\n\t\t<TabText>Abilities</TabText>\r\n\t\t<TabIcon>X</TabIcon>\r\n\t</Page>'
+    out = restyle_xml(bare, r)
+    assert out == bare.replace(
+        "</TabText>\r\n",
+        "</TabText>\r\n\t\t<TabTextActiveColor>\r\n\t\t\t<R>248</R>\r\n\t\t\t<G>214</G>\r\n"
+        "\t\t\t<B>140</B>\r\n\t\t</TabTextActiveColor>\r\n",
+    )
+    has = '<Page item="P">\n<TabText>A</TabText>\n<TabTextActiveColor><R>1</R><G>2</G><B>3</B></TabTextActiveColor>\n</Page>'
+    assert restyle_xml(has, r) == has
+    no_tab = '<Page item="P">\n<Pieces>X</Pieces>\n</Page>'
+    assert restyle_xml(no_tab, r) == no_tab
+
+
 def test_ini_values(tmp_path):
     ini = "[PlayerWindow]\r\nAlpha=255\r\nFadeToAlpha=255\r\nBGTint.alpha=255\r\n"
     assert restyle_ini(ini, rules(tmp_path)) == ini.replace("\nAlpha=255", "\nAlpha=235")

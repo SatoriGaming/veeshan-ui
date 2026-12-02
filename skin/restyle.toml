@@ -24,6 +24,21 @@ from = [255, 255, 0]        # active tab text (labels in this color are left alo
 to = "text.heading"
 tags = ["TabTextActiveColor"]
 
+# Colors Daybreak leaves to the client's built-in default (plain white).
+# These are added only where a tab has no color of its own.
+
+[[add]]
+element = "Page"
+after = "TabText"
+tag = "TabTextActiveColor"   # missing on the Actions window's 5 tabs
+to = "text.heading"
+
+[[add]]
+element = "Page"
+after = "TabText"
+tag = "TabTextColor"         # inactive tabs: missing on 161 of 167
+to = "text.body"
+
 # --- Gauges -----------------------------------------------------------------
 # Matched by gauge type first (EQUI.xml lists the GAUGETYPE numbers), then by
 # Daybreak's fill color. Type matters because Daybreak uses the same green for
