@@ -9,7 +9,7 @@
 {%- endmacro -%}
 {#- l, t, r, b: anchor offsets. rl: right edge measured from the left. bt: bottom measured from the top. -#}
 {%- macro at(l, t, r, b, rl=false, bt=true, lt=true, tt=true) -%}
-		<RelativePosition>true</RelativePosition>
+{{ "\t\t" }}<RelativePosition>true</RelativePosition>
 		<AutoStretch>true</AutoStretch>
 		<LeftAnchorToLeft>{{ tf(lt) }}</LeftAnchorToLeft>
 		<TopAnchorToTop>{{ tf(tt) }}</TopAnchorToTop>
@@ -21,7 +21,7 @@
 		<BottomAnchorOffset>{{ b }}</BottomAnchorOffset>
 {%- endmacro -%}
 {%- macro label(item, sid, eqtype, font, col, text, l, t, r, b, rl=false, align="left", lt=true) -%}
-	<Label item="{{ item }}">
+{{ "\t" }}<Label item="{{ item }}">
 		<ScreenID>{{ sid }}</ScreenID>
 {%- if eqtype %}
 		<EQType>{{ eqtype }}</EQType>
@@ -38,7 +38,7 @@
 	</Label>
 {%- endmacro -%}
 {%- macro gauge(item, sid, eqtype, fill, l, t, r, b, background=true, offset_y=0, text_y=None, lines=false, rl=false, text_x=-100, font=None, text_col=None, draw=true, lt=true) -%}
-	<Gauge item="{{ item }}">
+{{ "\t" }}<Gauge item="{{ item }}">
 		<ScreenID>{{ sid }}</ScreenID>
 		<TextOffsetX>{{ text_x }}</TextOffsetX>
 		<TextOffsetY>{{ -50 if text_y is none else text_y }}</TextOffsetY>
@@ -71,7 +71,7 @@
 	</Gauge>
 {%- endmacro -%}
 {%- macro empty(tag, item, sid) -%}
-	<{{ tag }} item="{{ item }}">
+{{ "\t" }}<{{ tag }} item="{{ item }}">
 		<ScreenID>{{ sid }}</ScreenID>
 	</{{ tag }}>
 {%- endmacro -%}

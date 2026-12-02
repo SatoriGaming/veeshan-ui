@@ -2,29 +2,38 @@
 # skin/windows/target.xml.j2 (ADR-0001). Sizes are client pixels.
 #
 #   ┌ 58  Warrior                                    ┐  header
-#   │ a Ring of Scale sentry ██████████████████  43 │  name drawn in the HP bar
-#   │ ████ mana ████████ 80   ████ end █████████ 95 │  casting bar spans both
-#   │ ◆ Brannoc ███████████████  60 WAR       71 │  target's target
-#   └ 12%            Brannoc                    88% ┘  aggro
+#   │ a Ring of Scale sentry ███████████████████  43 │  name drawn in the HP bar
+#   │ Ice Comet ████ mana ███████████████████████ 80 │  casting bar over mana
+#   │ ████████████ endurance ████████████████████ 95 │
+#   │ ◆ Brannoc ████████████████  60 WAR          71 │  target's target
+#   └ 12%            Brannoc                     88% ┘  aggro
 
 [shape]
 template = "target.xml.j2"
 file = "EQUI_TargetWindow{n}.xml"
 
 [design]
-width = 320
-min_width = 240
-max_width = 420
+width = 336
+min_width = 260      # resizable Variants (width only; height is fixed)
+max_width = 440
+win_top = 1          # Daybreak's transparent window border
+win_bottom = 5
 frame = 4
-header = 14
+header = 16
 gauge_gap = 2
-hp_height = 20
-bar_height = 12      # mana and endurance, side by side
-tot_height = 14      # target's target row
-split = 154          # where mana ends and endurance begins
-percent_width = 32
-name_font = 3
-meta_font = 2
+hp_height = 22
+bar_height = 16      # mana and endurance, one row each
+tot_height = 16      # target's target row
+percent_width = 36
+name_font = 4        # the target's name in the HP bar
+hp_font = 5          # HP percent
+meta_font = 3        # level and class
+bar_font = 3
+tot_font = 3
+name_dy = 3          # text offsets from the top of each bar, to centre it
+hp_dy = 2
+bar_dy = 1
+tot_dy = 1
 buff_icon = 21
 buff_height = 70
 

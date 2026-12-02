@@ -10,18 +10,21 @@
 {%- set g = d.gauge_gap -%}
 {%- set hp_t = d.header + g -%}{%- set hp_b = hp_t + d.hp_height -%}
 {%- set mp_t = hp_b + g -%}{%- set mp_b = mp_t + d.bar_height -%}
-{%- set tt_t = mp_b + g + 1 -%}{%- set tt_b = tt_t + d.tot_height -%}
-{%- set ag_t = tt_b + 2 -%}{%- set ag_b = ag_t + 12 -%}
+{%- set en_t = mp_b + g -%}{%- set en_b = en_t + d.bar_height -%}
+{%- set tt_t = en_b + g + 1 -%}{%- set tt_b = tt_t + d.tot_height -%}
+{%- set ag_t = tt_b + 1 -%}{%- set ag_b = ag_t + 13 -%}
 {%- set sub_h = ag_b + 2 * d.frame -%}
-{%- set half = d.split -%}
+{%- set pct = d.percent_width -%}
+{#- Everything hangs from the top at a fixed height (see player.xml.j2). -#}
+{%- set buffs_h = 0 if v.buffs == "none" else d.buff_height -%}
 {%- if v.buffs == "top" -%}
-{%- set sub_t = d.buff_height + 2 -%}{%- set sub_b = 2 -%}
-{%- elif v.buffs == "bottom" -%}
-{%- set sub_t = 2 -%}{%- set sub_b = d.buff_height + 4 -%}
+{%- set buff_t = 1 -%}{%- set sub_t = buff_t + buffs_h + 1 -%}
 {%- else -%}
-{%- set sub_t = 2 -%}{%- set sub_b = 2 -%}
+{%- set sub_t = 1 -%}{%- set buff_t = sub_t + sub_h + 1 -%}
 {%- endif -%}
-{%- set height = sub_t + sub_h + sub_b -%}
+{%- set sub_e = sub_t + sub_h -%}
+{%- set inner_h = (sub_e if v.buffs != "bottom" else buff_t + buffs_h) + 1 -%}
+{%- set height = d.win_top + inner_h + d.win_bottom -%}
 {%- set ind = 3 if v.large_indicator else 1 -%}
 <?xml version="1.0" encoding="us-ascii"?>
 <XML ID="EQInterfaceDefinitionLanguage">
@@ -61,50 +64,50 @@
 		<ScreenID>A_TargetBoxStaticAnimBottom</ScreenID>
 		<Animation>A_TargetBoxBottom</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ m.at(1, sub_b + 1 + ind, 1, sub_b + 1, bt=false, tt=false) }}
+{{ m.at(1, sub_e - 1 - ind, 1, sub_e - 1) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_TargetBoxStaticAnimLeft">
 		<ScreenID>A_TargetBoxStaticAnimLeft</ScreenID>
 		<Animation>A_TargetBoxLeft</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ m.at(1, sub_t + 1 + ind, 1 + ind, sub_b + 1 + ind, rl=true, bt=false) }}
+{{ m.at(1, sub_t + 1 + ind, 1 + ind, sub_e - 1 - ind, rl=true) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_TargetBoxStaticAnimRight">
 		<ScreenID>A_TargetBoxStaticAnimRight</ScreenID>
 		<Animation>A_TargetBoxRight</Animation>
 		<AutoDraw>false</AutoDraw>
-{{ m.at(1 + ind, sub_t + 1 + ind, 1, sub_b + 1 + ind, bt=false, lt=false) }}
+{{ m.at(1 + ind, sub_t + 1 + ind, 1, sub_e - 1 - ind, lt=false) }}
 	</StaticAnimation>
 	<StaticAnimation item="A_TargetBoxStaticAnimFill">
 		<ScreenID>A_TargetBoxStaticAnimFill</ScreenID>
 	</StaticAnimation>
 
 	<!-- Header: level and class. -->
-{{ m.label("Target_Level", "Target_Level", 1001, d.meta_font, c.meta, "", 3, 0, 26, d.header, rl=true) }}
-{{ m.label("Target_Class", "Target_Class", 1000, d.meta_font, c.meta, "", 28, 0, 4, d.header) }}
+{{ m.label("Target_Level", "Target_Level", 1001, d.meta_font, c.meta, "", 3, 1, 26, d.header, rl=true) }}
+{{ m.label("Target_Class", "Target_Class", 1000, d.meta_font, c.meta, "", 30, 1, 4, d.header) }}
 
 	<!-- HP with the target's name in it. -->
 {{ m.gauge("Target_HP", "TargetHP", 6, c.hp, 1, hp_t, 1, hp_b, text_x=-1000, text_y=-1000, font=d.name_font, text_col=c.name) }}
-{{ m.gauge("Target_HP_NameOnly", "TargetHP", 6, c.hp, 2, hp_t, d.percent_width + 6, hp_b, offset_y=-1000, text_x=4, text_y=(d.hp_height - 13) // 2, font=d.name_font, text_col=c.name, draw=false) }}
-{{ m.label("Target_HPLabel", "HPLabel", 29, d.name_font, c.value, "100", d.percent_width + 4, hp_t + 1, 4, hp_b - 1, lt=false, align="right") }}
+{{ m.gauge("Target_HP_NameOnly", "TargetHP", 6, c.hp, 2, hp_t, pct + 6, hp_b, offset_y=-1000, text_x=4, text_y=d.name_dy, font=d.name_font, text_col=c.name, draw=false) }}
+{{ m.label("Target_HPLabel", "HPLabel", 29, d.hp_font, c.value, "100", pct, hp_t + d.hp_dy, 4, hp_b, lt=false, align="right") }}
 {{ m.empty("Label", "Target_HPPercLabel", "HPPercLabel") }}
 
-	<!-- Mana (left) and endurance (right); the casting bar spans both. -->
-{{ m.gauge("Target_Mana", "TargetMana", 186, c.mana, 1, mp_t, half, mp_b, rl=true) }}
-{{ m.gauge("Target_Fatigue", "Target_Fatigue", 188, c.endurance, half + 4, mp_t, 1, mp_b) }}
+	<!-- Mana, with the casting bar over it, then endurance. -->
+{{ m.gauge("Target_Mana", "TargetMana", 186, c.mana, 1, mp_t, 1, mp_b) }}
 {{ m.gauge("Castspell_Gauge", "Castspell_Gauge", 187, c.casting, 1, mp_t, 1, mp_b, background=false) }}
-{{ m.label("Target_MPNumbers", "Target_MPNumbers", 1007, 1, c.value, "100", 4, mp_t, half + 3, mp_b, rl=true, align="right") }}
-{{ m.label("Target_FatigueLabel", "Target_FatigueLabel", 1013, 1, c.value, "100", half + 8, mp_t, 4, mp_b, align="right") }}
 	<Label item="Castspell_Name">
 		<ScreenID />
 		<EQType>1008</EQType>
-		<Font>1</Font>
+		<Font>{{ d.bar_font }}</Font>
 {{ m.rgb("TextColor", c.value) }}
 		<NoWrap>true</NoWrap>
 		<AlignLeft>true</AlignLeft>
 		<FontShadow>true</FontShadow>
-{{ m.at(4, mp_t, 40, mp_b) }}
+{{ m.at(5, mp_t + d.bar_dy, pct + 6, mp_b) }}
 	</Label>
+{{ m.label("Target_MPNumbers", "Target_MPNumbers", 1007, d.bar_font, c.value, "100", pct, mp_t + d.bar_dy, 4, mp_b, lt=false, align="right") }}
+{{ m.gauge("Target_Fatigue", "Target_Fatigue", 188, c.endurance, 1, en_t, 1, en_b) }}
+{{ m.label("Target_FatigueLabel", "Target_FatigueLabel", 1013, d.bar_font, c.value, "100", pct, en_t + d.bar_dy, 4, en_b, lt=false, align="right") }}
 
 	<!-- Target's target: indicator, HP with name, level and class, percent. -->
 	<Ui2DAnimation item="TT_Indicator">
@@ -138,10 +141,10 @@
 		</Size>
 		<Animation>TT_Indicator</Animation>
 	</StaticAnimation>
-{{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, d.tot_height + 3, tt_t, 1, tt_b, text_x=3, text_y=(d.tot_height - 12) // 2, font=2, text_col=c.value) }}
-{{ m.label("ToT_Level", "ToT_Level", 1003, 1, c.meta, "", 118, tt_t + 2, 98, tt_b, lt=false) }}
-{{ m.label("ToT_Class", "ToT_Class", 1002, 1, c.meta, "", 96, tt_t + 2, 40, tt_b, lt=false) }}
-{{ m.label("TTargetOfTarget_HPLabel", "TTargetOfTarget_HPLabel", 120, 2, c.value, "", 38, tt_t, 4, tt_b, lt=false, align="right") }}
+{{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, d.tot_height + 3, tt_t, 1, tt_b, text_x=3, text_y=d.tot_dy, font=d.tot_font, text_col=c.value) }}
+{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.meta, "", 132, tt_t + 2, 110, tt_b, lt=false, align="right") }}
+{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.meta, "", 106, tt_t + 2, pct + 4, tt_b, lt=false) }}
+{{ m.label("TTargetOfTarget_HPLabel", "TTargetOfTarget_HPLabel", 120, d.tot_font, c.value, "", pct, tt_t + d.tot_dy, 4, tt_b, lt=false, align="right") }}
 
 	<!-- Aggro: your share on the left, the next highest on the right. -->
 {{ m.label("Target_AggroPctPlayerLabel", "Target_AggroPctPlayerLabel", 306, 2, c.meta, "", 3, ag_t, 60, ag_b, rl=true) }}
@@ -187,13 +190,7 @@
 	</TileLayoutBox>
 	<Screen item="Target_BuffWindow">
 		<ScreenID>BuffWindow</ScreenID>
-{%- if v.buffs == "top" %}
-{{ m.at(2, 2, 2, d.buff_height + 2) }}
-{%- elif v.buffs == "bottom" %}
-{{ m.at(2, d.buff_height + 2, 2, 2, bt=false, tt=false) }}
-{%- else %}
-{{ m.at(0, 0, 0, 0, rl=true) }}
-{%- endif %}
+{{ m.at(2, buff_t, 2, buff_t + buffs_h) }}
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
 		<Style_Transparent>true</Style_Transparent>
@@ -207,8 +204,8 @@
 		<Pieces>TileLayoutBox:Target_Buttons</Pieces>
 	</Screen>
 
-	<!-- Drag by the stats panel or its aggro row (as Daybreak does). -->
-{%- for item, t, b in [("TWDragBox1", sub_t, sub_t + sub_h), ("TWDragBox2", sub_t + d.frame + ag_t, sub_t + d.frame + ag_b)] %}
+	<!-- Drag by the header or the aggro row. -->
+{%- for item, t, b in [("TWDragBox1", sub_t, sub_t + d.frame + d.header), ("TWDragBox2", sub_t + d.frame + ag_t, sub_e)] %}
 	<DragBox item="{{ item }}">
 		<ScreenID>{{ item }}</ScreenID>
 		<BackgroundTextureTint>
@@ -223,7 +220,7 @@
 
 	<Screen item="TargetSubWindow">
 		<DrawTemplate>WDT_RoundedNoTitle</DrawTemplate>
-{{ m.at(0, sub_t, 0, sub_b, bt=false) }}
+{{ m.at(0, sub_t, 0, sub_e) }}
 		<ResizeLast>true</ResizeLast>
 		<Style_VScroll>false</Style_VScroll>
 		<Style_HScroll>false</Style_HScroll>
@@ -272,7 +269,7 @@
 		<Escapable>false</Escapable>
 {%- if v.resizable %}
 		<MinHSize>{{ d.min_width }}</MinHSize>
-		<MinVSize>{{ height if v.buffs == "none" else height - d.buff_icon - 2 }}</MinVSize>
+		<MinVSize>{{ height }}</MinVSize>
 		<MaxHSize>{{ d.max_width }}</MaxHSize>
 		<MaxVSize>{{ height }}</MaxVSize>
 {%- endif %}

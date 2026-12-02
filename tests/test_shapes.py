@@ -45,15 +45,25 @@ def test_every_shape_keeps_every_daybreak_screen_id():
             assert theirs <= ours, f"{name} lost {sorted(theirs - ours)}"
 
 
-def test_buff_placement_follows_the_variant():
-    def buff_window(n):
-        xml = shapes.render(SKIN, _player(), TOKENS, n)
-        return re.search(r'<Screen item="PW_BuffWindow">.*?</Screen>', xml, re.S).group(0)
+def _top_of(xml, item):
+    block = re.search(rf'<(\w+) item="{item}">.*?</\1>', xml, re.S).group(0)
+    return int(re.search(r"<TopAnchorOffset>(-?\d+)", block).group(1))
 
-    assert "<BottomAnchorToTop>true</BottomAnchorToTop>" in buff_window(3)     # top strip
-    assert "<TopAnchorToTop>false</TopAnchorToTop>" in buff_window(1)          # bottom strip
-    none = shapes.render(SKIN, _player(), TOKENS, 5)
-    assert re.search(r"<DecalSize>\s*<CX>0</CX>", none)
+
+def test_buff_strip_sits_above_or_below_a_fixed_height_panel():
+    def render(n):
+        return shapes.render(SKIN, _player(), TOKENS, n)
+
+    assert _top_of(render(3), "PW_BuffWindow") < _top_of(render(3), "PlayerSubWindow")   # buffs on top
+    assert _top_of(render(1), "PW_BuffWindow") > _top_of(render(1), "PlayerSubWindow")   # buffs on bottom
+    assert re.search(r"<DecalSize>\s*<CX>0</CX>", render(5))                              # no buffs
+    for n in (1, 3, 5):
+        xml = render(n)
+        for item in ("PlayerSubWindow", "PW_BuffWindow"):
+            block = re.search(rf'<Screen item="{item}">.*?</Screen>', xml, re.S).group(0)
+            assert "AnchorToTop>false</" not in block.replace("<AnchorToTop>false</AnchorToTop>", ""), item
+        sizes = re.search(r"<MinVSize>(\d+)</MinVSize>.*?<MaxVSize>(\d+)</MaxVSize>", xml, re.S).groups()
+        assert sizes[0] == sizes[1]
 
 
 def test_large_indicator_is_thicker():
