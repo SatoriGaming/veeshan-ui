@@ -1,6 +1,10 @@
 {#-
   Veeshan casting bar: the Shape source for both CastingWindow Variants
   (with and without a title bar). See casting.toml.
+
+  The bar fills the window's height, so a taller saved size (the client
+  restores it over the XML size) gives a thicker bar, never empty space.
+  The window can be dragged from its own height up to extra_height taller.
 -#}
 {%- import "_macros.j2" as m with context -%}
 {%- set title = d.title if v.titlebar else 0 -%}
@@ -22,7 +26,7 @@
 			<Background>A_GaugeBackground</Background>
 			<Fill>A_GaugeFill</Fill>
 		</GaugeDrawTemplate>
-{{ m.at(1, 1, 1, 1 + d.gauge_height) }}
+{{ m.at(1, 1, 1, 1, bt=false) }}
 	</Gauge>
 {{ m.label("Casting_SpellName", "", 134, d.name_font, c.name, "", 4, 1 + d.name_dy, 4, 1 + d.gauge_height, align="center") | replace("<ScreenID></ScreenID>", "<ScreenID />") }}
 	<DragBox item="CWDragBox">
@@ -66,7 +70,7 @@
 		<MinHSize>{{ d.min_width }}</MinHSize>
 		<MinVSize>{{ height }}</MinVSize>
 		<MaxHSize>{{ d.max_width }}</MaxHSize>
-		<MaxVSize>{{ height }}</MaxVSize>
+		<MaxVSize>{{ height + d.extra_height }}</MaxVSize>
 		<Pieces>Casting_Gauge</Pieces>
 		<Pieces>Casting_SpellName</Pieces>
 		<Pieces>DragBox:CWDragBox</Pieces>

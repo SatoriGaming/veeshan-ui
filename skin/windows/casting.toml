@@ -17,7 +17,8 @@ min_width = 120      # narrower than the smallest Spell Gems window (163)
 max_width = 500
 frame = 4
 title = 16
-gauge_height = 22
+gauge_height = 22    # at the default height; the bar fills the window
+extra_height = 48    # how much taller the window may be dragged
 name_font = 4
 name_dy = 3          # centres font 4 in the bar
 
