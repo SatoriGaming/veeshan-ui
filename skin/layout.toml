@@ -94,3 +94,12 @@ element = "PIW_PetBuffArea"
 tag = "LeftAnchorOffset"
 from = 4
 to = -4
+
+# Chat: the text area ran 3px under the typing line, so the newest line sat on
+# its border. End the text area 3px above the typing line instead.
+[[adjust]]
+files = "EQUI_ChatWindow*.xml"
+element = "CW_ChatOutput"
+tag = "BottomAnchorOffset"
+from = 15
+to = 21

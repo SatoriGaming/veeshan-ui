@@ -1,6 +1,7 @@
 # Local-only reference material (SpinUI Reloaded, client logs): not ours to publish
 /example/
 /source/
+/reference/
 
 # Build output
 /dist/
