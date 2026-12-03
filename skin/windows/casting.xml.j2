@@ -8,7 +8,10 @@
 -#}
 {%- import "_macros.j2" as m with context -%}
 {%- set title = d.title if v.titlebar else 0 -%}
-{%- set height = d.frame + title + d.gauge_height + 2 + d.frame -%}
+{%- set inner = d.gauge_height + 2 -%}
+{#- Min/MaxVSize measure the area inside the frame and title bar (Daybreak: 18
+    inside a 28px window); Size measures the whole window. -#}
+{%- set height = d.frame + title + inner + d.frame -%}
 <?xml version="1.0" encoding="us-ascii"?>
 <XML ID="EQInterfaceDefinitionLanguage">
 	<Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes" />
@@ -68,9 +71,9 @@
 		<Style_Sizable>true</Style_Sizable>
 		<Escapable>false</Escapable>
 		<MinHSize>{{ d.min_width }}</MinHSize>
-		<MinVSize>{{ height }}</MinVSize>
+		<MinVSize>{{ inner }}</MinVSize>
 		<MaxHSize>{{ d.max_width }}</MaxHSize>
-		<MaxVSize>{{ height + d.extra_height }}</MaxVSize>
+		<MaxVSize>{{ inner + d.extra_height }}</MaxVSize>
 		<Pieces>Casting_Gauge</Pieces>
 		<Pieces>Casting_SpellName</Pieces>
 		<Pieces>DragBox:CWDragBox</Pieces>
