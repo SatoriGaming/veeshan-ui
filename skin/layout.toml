@@ -79,8 +79,17 @@ to = 106
 
 # ...and line the buff icons up with the panel's left edge, as on the Player and
 # Target windows (they started 9px in: the panels' 5px padding plus 4px).
+# One rule per file: Variant 0's file has no number, so a pattern like
+# EQUI_PetInfoWindow[01].xml would miss it.
 [[adjust]]
-files = "EQUI_PetInfoWindow[01].xml"
+files = "EQUI_PetInfoWindow.xml"
+element = "PIW_PetBuffArea"
+tag = "LeftAnchorOffset"
+from = 4
+to = -4
+
+[[adjust]]
+files = "EQUI_PetInfoWindow1.xml"
 element = "PIW_PetBuffArea"
 tag = "LeftAnchorOffset"
 from = 4
