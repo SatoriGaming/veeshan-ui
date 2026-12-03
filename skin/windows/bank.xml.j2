@@ -2,16 +2,17 @@
   Veeshan Bank windows: the Shape source for BigBankWnd (bank.toml) and
   BankWnd (bank_small.toml), which differ in element prefix and bag counts.
 
-  The controls stack in a column down the left. To their right each bag is a column:
-  its slot, then a TileLayoutBox of its contents (InvSlots addressed
-  "inventory/Bank <bag>/<slot>"); the game hides the slots a bag doesn't have.
-  Drag it narrower or shorter and it scrolls to the bags it hides.
+  The controls stack in a column down the left. To their right a scrolling
+  Bag Area holds the bags, each a column: its slot, then a TileLayoutBox of
+  its contents (InvSlots addressed "inventory/Bank <bag>/<slot>"); the game
+  hides the slots a bag doesn't have. Drag the window smaller and the Bag
+  Area scrolls while the controls stay put.
 
-  Bags can't reflow: InvSlots only showed as direct pieces of the window or
-  of a TileLayoutBox that is one. Inside a nested Screen, or a TileLayoutBox
-  inside another, they never appeared in game, so the columns sit at fixed
-  places. A scrolling sub-Screen holding just the bags failed the same way,
-  so the whole window scrolls, controls included.
+  Bags can't reflow: InvSlots inside a Screen that is a TileLayoutBox piece,
+  or inside a TileLayoutBox inside another, never appeared in game, so the
+  columns sit at fixed places. A plain sub-Screen holding the bags hid them
+  too, so the Bag Area is a one-tab TabBox: Daybreak's inventory keeps its
+  TileLayoutBox of InvSlots on a Page.
 
   Every Daybreak element keeps its item name and ScreenID.
 -#}
@@ -25,9 +26,11 @@
 {%- set column_h = (d.bag_slots // d.bag_columns) * d.slot -%}
 {%- set bags_x = d.pad + d.side_width + d.side_gap -%}
 {%- set bags_y = d.pad -%}
-{%- set bank_end = bags_x + d.bank_bags * pitch - d.bag_gap -%}
+{#- Bag positions below are inside the Bag Area, which starts at bags_x. -#}
+{%- set bank_end = d.bank_bags * pitch - d.bag_gap -%}
 {%- set shared_x = bank_end + d.shared_gap -%}
-{%- set inner_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else bank_end) + d.pad -%}
+{%- set area_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else bank_end) + d.pad + d.scrollbar -%}
+{%- set inner_w = bags_x + area_w -%}
 {%- set chrome = 2 * d.frame + d.title -%}
 {#- Daybreak always gives both MaxHSize and MaxVSize: with only one, the window vanished on resize. -#}
 
@@ -176,11 +179,11 @@
 {%- set y.v = y.v + d.header + d.button_gap %}
 {%- endfor %}
 {%- set side_h = y.v - d.button_gap %}
-{%- set bags_h = bags_y + contents_y + d.rows_shown * d.slot %}
+{%- set bags_h = d.tab + bags_y + contents_y + d.rows_shown * d.slot %}
 
 	<!-- Bags: a column each, bank then shared bank -->
 {%- for b in range(d.bank_bags) %}
-{{ cell(P ~ "_Bag" ~ b, P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, "Bank", b, bags_x + b * pitch) }}
+{{ cell(P ~ "_Bag" ~ b, P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, "Bank", b, b * pitch) }}
 {%- endfor %}
 {%- for b in range(d.shared_bags) %}
 {{ cell(P ~ "_SharedBag" ~ b, P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, "SharedBank", b, shared_x + b * pitch) }}
@@ -189,6 +192,36 @@
 {%- for b in range(d.shared_bags, d.shared_slots) %}
 {{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, px=0) }}
 {%- endfor %}
+
+	<Page item="{{ P }}_BagPage">
+		<ScreenID>{{ P }}_BagPage</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<TabText>Bags</TabText>
+{{ m.rgb("TabTextColor", c.body) }}
+{{ m.rgb("TabTextActiveColor", c.heading) }}
+		<Style_Sizable>true</Style_Sizable>
+		<Style_Border>false</Style_Border>
+		<Style_HScroll>true</Style_HScroll>
+		<Style_AutoHScroll>true</Style_AutoHScroll>
+		<Style_VScroll>true</Style_VScroll>
+		<Style_AutoVScroll>true</Style_AutoVScroll>
+{%- for b in range(d.bank_bags) %}
+		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
+		<Pieces>{{ P }}_Bag{{ b }}</Pieces>
+{%- endfor %}
+{%- for b in range(d.shared_bags) %}
+		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
+		<Pieces>{{ P }}_SharedBag{{ b }}</Pieces>
+{%- endfor %}
+	</Page>
+
+	<TabBox item="{{ P }}_BagArea">
+		<ScreenID>{{ P }}_BagArea</ScreenID>
+{{ m.at(bags_x, 0, 0, 0, bt=false) }}
+		<TabBorderTemplate>FT_DefTabBorder</TabBorderTemplate>
+		<PageBorderTemplate>FT_DefPageBorder</PageBorderTemplate>
+		<Pages>Page:{{ P }}_BagPage</Pages>
+	</TabBox>
 
 	<Screen item="{{ d.window }}">
 		<RelativePosition>false</RelativePosition>
@@ -200,10 +233,10 @@
 			<CX>{{ inner_w + 2 * d.frame }}</CX>
 			<CY>{{ chrome + [side_h, bags_h] | max + d.pad }}</CY>
 		</Size>
-		<MinHSize>{{ bags_x + d.min_bags * pitch - d.bag_gap + d.pad + 2 * d.frame }}</MinHSize>
+		<MinHSize>{{ bags_x + d.min_bags * pitch - d.bag_gap + d.pad + d.scrollbar + 2 * d.frame }}</MinHSize>
 		<MaxHSize>{{ inner_w + 2 * d.frame }}</MaxHSize>
 		<MinVSize>{{ side_h + d.pad }}</MinVSize>
-		<MaxVSize>{{ bags_y + contents_y + column_h + d.pad }}</MaxVSize>
+		<MaxVSize>{{ d.tab + bags_y + contents_y + column_h + d.pad + d.scrollbar }}</MaxVSize>
 		<Text>Bank</Text>
 		<Style_Transparent>false</Style_Transparent>
 		<DrawTemplate>WDT_Rounded</DrawTemplate>
@@ -213,10 +246,6 @@
 		<Style_Minimizebox>true</Style_Minimizebox>
 		<Style_Border>true</Style_Border>
 		<Style_Sizable>true</Style_Sizable>
-		<Style_HScroll>true</Style_HScroll>
-		<Style_AutoHScroll>true</Style_AutoHScroll>
-		<Style_VScroll>true</Style_VScroll>
-		<Style_AutoVScroll>true</Style_AutoVScroll>
 		<Pieces>{{ P }}_BankerName</Pieces>
 {%- for i in range(4) %}
 		<Pieces>{{ P }}_Money{{ i }}</Pieces>
@@ -226,14 +255,7 @@
 {%- endfor %}
 		<Pieces>{{ P }}_SharedBankLabel</Pieces>
 		<Pieces>{{ P }}_SharedMoney0</Pieces>
-{%- for b in range(d.bank_bags) %}
-		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
-		<Pieces>{{ P }}_Bag{{ b }}</Pieces>
-{%- endfor %}
-{%- for b in range(d.shared_bags) %}
-		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
-		<Pieces>{{ P }}_SharedBag{{ b }}</Pieces>
-{%- endfor %}
+		<Pieces>TabBox:{{ P }}_BagArea</Pieces>
 {%- for b in range(d.shared_bags, d.shared_slots) %}
 		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
 {%- endfor %}

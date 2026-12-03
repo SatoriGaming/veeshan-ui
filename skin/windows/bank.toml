@@ -14,7 +14,7 @@
 #   └─────────────────────────────────────────────────────────────┘
 #
 # The banker's name, money and buttons stack down the left. The game won't let
-# bags reflow, so a window dragged smaller scrolls to the bags it hides.
+# bags reflow, so a window dragged smaller scrolls the bags; the controls stay.
 #
 # Element names and ScreenIDs are Daybreak's, so the game wires them as before.
 # bank_small.toml renders the same template as BankWnd, the bank most bankers open.
@@ -35,7 +35,9 @@ slot = 30            # one item slot (Daybreak's bank slots: 40; 40 would make t
 bag_columns = 2      # slots across in each bag's column
 bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
 bag_gap = 6          # between neighbouring bag columns
-min_bags = 4         # narrowest the window drags: controls plus this many bags; scroll for the rest
+min_bags = 4         # narrowest the window drags: controls plus this many bags; the Bag Area scrolls to the rest
+scrollbar = 16       # room kept for the Bag Area's scrollbars
+tab = 24             # the Bag Area's tab strip, above the bags
 rows_shown = 7       # default height: a 14-slot bag whole; drag taller for bigger bags
 shared_gap = 16      # between the last bank bag and the shared bank
 bank_bags = 24
