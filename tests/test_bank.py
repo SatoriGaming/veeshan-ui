@@ -71,3 +71,13 @@ def test_a_sizable_bank_sets_both_maximums():
         d, xml = _bank(name)
         screen = _element(xml, d["window"])
         assert "<MaxHSize>" in screen and "<MaxVSize>" in screen, name
+
+
+def test_tile_boxes_are_referenced_with_their_type():
+    """On a Page, a bare TileLayoutBox name failed to load the skin ("referenced but NEVER declared")."""
+    for name, _, _ in BANKS:
+        _, xml = _bank(name)
+        boxes = re.findall(r'<TileLayoutBox item="([^"]+)">', xml)
+        for box in boxes:
+            assert f"<Pieces>{box}</Pieces>" not in xml, (name, box)
+            assert f"<Pieces>TileLayoutBox:{box}</Pieces>" in xml, (name, box)

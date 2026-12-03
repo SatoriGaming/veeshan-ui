@@ -207,11 +207,11 @@
 		<Style_AutoVScroll>true</Style_AutoVScroll>
 {%- for b in range(d.bank_bags) %}
 		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
-		<Pieces>{{ P }}_Bag{{ b }}</Pieces>
+		<Pieces>TileLayoutBox:{{ P }}_Bag{{ b }}</Pieces>
 {%- endfor %}
 {%- for b in range(d.shared_bags) %}
 		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
-		<Pieces>{{ P }}_SharedBag{{ b }}</Pieces>
+		<Pieces>TileLayoutBox:{{ P }}_SharedBag{{ b }}</Pieces>
 {%- endfor %}
 	</Page>
 
