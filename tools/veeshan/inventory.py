@@ -117,7 +117,7 @@ def rearrange(text: str, d: dict) -> str:
     text = at(text, "IW_Slots", round(centre - bags_w / 2), old_y)
 
     # Pet page: the two stat columns spread to the page's width, Pet Illusion over the second.
-    inner = page_w - 2 * d["pet_pad"]
+    inner = page_w - d["pet_pad"] - d["pet_right_pad"]
     spread = inner - 2 * d["pet_column"]
     text = size(text, "IWM_PetStatsScreen", inner, 190)
     text = size(text, "IW_PetInv", inner, 190)
