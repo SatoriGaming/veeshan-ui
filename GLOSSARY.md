@@ -86,13 +86,6 @@ _Avoid_: tweak, patch, nudge
 Where each inventory and bank bag's window first opens, arranged so that opening every bag gives a tidy grid beside the inventory or bank. It applies only until a character saves positions of its own.
 _Avoid_: bag grid, big bag
 
-**Bank Overview**:
-The bank window showing every bank and shared bank bag's contents at once, each bag's items in a column under its bag slot, so bank bags rarely need opening one by one.
-_Avoid_: one big bag (the bags stay separate; only their contents are shown together)
-
-**Bag Area**:
-The part of the Bank Overview that holds the bags. It scrolls when the window is smaller than the bags, while the banker's name, money and buttons stay in view beside it.
-
 **Control Look**:
 The colors one kind of control (button, symbol, checkbox, scrollbar thumb) takes in each of its states: normal, mouse-over, pressed or checked, and disabled.
 _Avoid_: button theme, control skin

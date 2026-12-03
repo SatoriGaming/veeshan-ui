@@ -2,49 +2,29 @@
   Veeshan Bank windows: the Shape source for BigBankWnd (bank.toml) and
   BankWnd (bank_small.toml), which differ in element prefix and bag counts.
 
-  The controls stack in a column down the left. To their right a scrolling
-  Bag Area holds the bags, each a column: its slot, then a TileLayoutBox of
-  its contents (InvSlots addressed "inventory/Bank <bag>/<slot>"); the game
-  hides the slots a bag doesn't have. Drag the window smaller and the Bag
-  Area scrolls while the controls stay put.
+  The banker's name, money and buttons stack in a column down the left; the
+  bank's bag slots stand in columns to their right, and clicking one opens
+  that bag in its own window, as in the inventory. The window has a fixed size.
 
-  Bags can't reflow: InvSlots inside a Screen that is a TileLayoutBox piece,
-  or inside a TileLayoutBox inside another, never appeared in game, so the
-  columns sit at fixed places. A plain sub-Screen holding the bags hid them
-  too, so the Bag Area is a one-tab TabBox: Daybreak's inventory keeps its
-  TileLayoutBox of InvSlots on a Page.
+  A Bank Overview (every bag's contents in the window) was tried and dropped:
+  the bags only showed as direct pieces of the window, so it could neither
+  reflow nor scroll the bags alone. InvSlots on a Page, in a sub-Screen, in a
+  Screen inside a TileLayoutBox, or in a TileLayoutBox inside another never
+  appeared in game.
 
   Every Daybreak element keeps its item name and ScreenID.
 -#}
 {%- import "_macros.j2" as m with context -%}
 {%- set P = d.prefix -%}
-{%- set colw = d.bag_columns * d.slot -%}
-{%- set cell_w = colw + 2 -%}
-{%- set contents_y = d.slot + d.gap -%}
-{%- set cells = d.bank_bags + d.shared_bags -%}
-{%- set pitch = cell_w + d.bag_gap -%}
-{%- set column_h = (d.bag_slots // d.bag_columns) * d.slot -%}
+{%- set step = d.slot + d.slot_gap -%}
 {%- set bags_x = d.pad + d.side_width + d.side_gap -%}
-{%- set bags_y = d.pad -%}
-{#- Bag positions below are inside the Bag Area, which starts at bags_x. -#}
-{%- set bank_end = d.bank_bags * pitch - d.bag_gap -%}
-{%- set shared_x = bank_end + d.shared_gap -%}
-{%- set area_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else bank_end) + d.pad + d.scrollbar -%}
-{%- set inner_w = bags_x + area_w -%}
+{%- set bank_cols = (d.bank_bags + d.bag_rows - 1) // d.bag_rows -%}
+{%- set shared_cols = (d.shared_bags + d.bag_rows - 1) // d.bag_rows -%}
+{%- set shared_x = bags_x + bank_cols * step - d.slot_gap + d.shared_gap -%}
+{%- set bags_end = (shared_x + shared_cols * step - d.slot_gap) if d.shared_bags else (bags_x + bank_cols * step - d.slot_gap) -%}
+{%- set inner_w = bags_end + d.pad -%}
+{%- set bags_h = d.pad + d.bag_rows * step - d.slot_gap -%}
 {%- set chrome = 2 * d.frame + d.title -%}
-{#- Daybreak always gives both MaxHSize and MaxVSize: with only one, the window vanished on resize. -#}
-
-{%- macro size(w, h) -%}
-{{ "\t\t" }}<RelativePosition>true</RelativePosition>
-		<Location>
-			<X>0</X>
-			<Y>0</Y>
-		</Location>
-		<Size>
-			<CX>{{ w }}</CX>
-			<CY>{{ h }}</CY>
-		</Size>
-{%- endmacro -%}
 
 {%- macro slot(item, eqtype, x=0, y=0, px=d.slot) -%}
 {{ "\t" }}<InvSlot item="{{ item }}">
@@ -61,36 +41,6 @@
 		<Background>A_RecessedBox</Background>
 		<EQType>{{ eqtype }}</EQType>
 	</InvSlot>
-{%- endmacro -%}
-
-{#- One bag: its slot, and its contents in a column below. -#}
-{%- macro cell(box, slot_item, slot_type, kind, bag, x) -%}
-{{ slot(slot_item, slot_type, x + (cell_w - d.slot) // 2, bags_y) }}
-{%- for s in range(d.bag_slots) %}
-{{ slot(box ~ "_Slot" ~ s, "inventory/" ~ kind ~ " " ~ bag ~ "/" ~ s) }}
-{%- endfor %}
-	<TileLayoutBox item="{{ box }}">
-		<ScreenID>{{ box }}</ScreenID>
-		<RelativePosition>true</RelativePosition>
-		<Location>
-			<X>{{ x }}</X>
-			<Y>{{ bags_y + contents_y }}</Y>
-		</Location>
-		<Size>
-			<CX>{{ cell_w }}</CX>
-			<CY>{{ column_h }}</CY>
-		</Size>
-		<Style_Transparent>true</Style_Transparent>
-		<Spacing>0</Spacing>
-		<SecondarySpacing>0</SecondarySpacing>
-		<HorizontalFirst>true</HorizontalFirst>
-		<AnchorToTop>true</AnchorToTop>
-		<AnchorToLeft>true</AnchorToLeft>
-		<FirstPieceTemplate>true</FirstPieceTemplate>
-{%- for s in range(d.bag_slots) %}
-		<Pieces>{{ box }}_Slot{{ s }}</Pieces>
-{%- endfor %}
-	</TileLayoutBox>
 {%- endmacro -%}
 
 {%- macro button(item, sid, text, x, y, w, template="BDT_Normal", tooltip=None, decal=false, h=d.header) -%}
@@ -179,49 +129,18 @@
 {%- set y.v = y.v + d.header + d.button_gap %}
 {%- endfor %}
 {%- set side_h = y.v - d.button_gap %}
-{%- set bags_h = d.tab + bags_y + contents_y + d.rows_shown * d.slot %}
 
-	<!-- Bags: a column each, bank then shared bank -->
+	<!-- Bag slots: columns of bag_rows, bank then shared bank; a click opens the bag -->
 {%- for b in range(d.bank_bags) %}
-{{ cell(P ~ "_Bag" ~ b, P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, "Bank", b, b * pitch) }}
+{{ slot(P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, bags_x + (b // d.bag_rows) * step, d.pad + (b % d.bag_rows) * step) }}
 {%- endfor %}
 {%- for b in range(d.shared_bags) %}
-{{ cell(P ~ "_SharedBag" ~ b, P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, "SharedBank", b, shared_x + b * pitch) }}
+{{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, shared_x + (b // d.bag_rows) * step, d.pad + (b % d.bag_rows) * step) }}
 {%- endfor %}
 {#- Shared slots the window keeps but does not show, as Daybreak's BankWnd does. #}
 {%- for b in range(d.shared_bags, d.shared_slots) %}
 {{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, px=0) }}
 {%- endfor %}
-
-	<Page item="{{ P }}_BagPage">
-		<ScreenID>{{ P }}_BagPage</ScreenID>
-		<RelativePosition>true</RelativePosition>
-		<TabText>Bags</TabText>
-{{ m.rgb("TabTextColor", c.body) }}
-{{ m.rgb("TabTextActiveColor", c.heading) }}
-		<Style_Sizable>true</Style_Sizable>
-		<Style_Border>false</Style_Border>
-		<Style_HScroll>true</Style_HScroll>
-		<Style_AutoHScroll>true</Style_AutoHScroll>
-		<Style_VScroll>true</Style_VScroll>
-		<Style_AutoVScroll>true</Style_AutoVScroll>
-{%- for b in range(d.bank_bags) %}
-		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
-		<Pieces>TileLayoutBox:{{ P }}_Bag{{ b }}</Pieces>
-{%- endfor %}
-{%- for b in range(d.shared_bags) %}
-		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
-		<Pieces>TileLayoutBox:{{ P }}_SharedBag{{ b }}</Pieces>
-{%- endfor %}
-	</Page>
-
-	<TabBox item="{{ P }}_BagArea">
-		<ScreenID>{{ P }}_BagArea</ScreenID>
-{{ m.at(bags_x, 0, 0, 0, bt=false) }}
-		<TabBorderTemplate>FT_DefTabBorder</TabBorderTemplate>
-		<PageBorderTemplate>FT_DefPageBorder</PageBorderTemplate>
-		<Pages>Page:{{ P }}_BagPage</Pages>
-	</TabBox>
 
 	<Screen item="{{ d.window }}">
 		<RelativePosition>false</RelativePosition>
@@ -233,10 +152,6 @@
 			<CX>{{ inner_w + 2 * d.frame }}</CX>
 			<CY>{{ chrome + [side_h, bags_h] | max + d.pad }}</CY>
 		</Size>
-		<MinHSize>{{ bags_x + d.min_bags * pitch - d.bag_gap + d.pad + d.scrollbar + 2 * d.frame }}</MinHSize>
-		<MaxHSize>{{ inner_w + 2 * d.frame }}</MaxHSize>
-		<MinVSize>{{ side_h + d.pad }}</MinVSize>
-		<MaxVSize>{{ d.tab + bags_y + contents_y + column_h + d.pad + d.scrollbar }}</MaxVSize>
 		<Text>Bank</Text>
 		<Style_Transparent>false</Style_Transparent>
 		<DrawTemplate>WDT_Rounded</DrawTemplate>
@@ -245,7 +160,7 @@
 		<Style_Closebox>true</Style_Closebox>
 		<Style_Minimizebox>true</Style_Minimizebox>
 		<Style_Border>true</Style_Border>
-		<Style_Sizable>true</Style_Sizable>
+		<Style_Sizable>false</Style_Sizable>
 		<Pieces>{{ P }}_BankerName</Pieces>
 {%- for i in range(4) %}
 		<Pieces>{{ P }}_Money{{ i }}</Pieces>
@@ -255,8 +170,10 @@
 {%- endfor %}
 		<Pieces>{{ P }}_SharedBankLabel</Pieces>
 		<Pieces>{{ P }}_SharedMoney0</Pieces>
-		<Pieces>TabBox:{{ P }}_BagArea</Pieces>
-{%- for b in range(d.shared_bags, d.shared_slots) %}
+{%- for b in range(d.bank_bags) %}
+		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
+{%- endfor %}
+{%- for b in range(d.shared_slots) %}
 		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
 {%- endfor %}
 	</Screen>

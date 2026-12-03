@@ -1,20 +1,18 @@
-# Big bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its
-# contents at once, Aya-style: each bag is a cell, its slot on top and its
-# items in a short column below. The game shows only as many slots as the bag
-# holds, so a 10-slot bag makes a short column and an empty bag slot none.
+# Big bank window (M3): skin/windows/bank.xml.j2.
 #
-#   ┌─────────────────────────── Bank ───────────────────────────┐
-#   │ Banker        [0]  [1]  [2]  ...  [23]   [S0] ... [S5]      │
-#   │ ◎ pp           ▪▪   ▪▪   ▪▪        ▪▪     ▪▪       ▪▪       │
-#   │ ◎ gp ...       ▪▪   ▪▪             ▪▪     ▪▪                │
-#   │ Change                                                      │
-#   │ Shared ◎ pp                                                 │
-#   │ Auto-Bank ...                                               │
-#   │ Done                                                        │
-#   └─────────────────────────────────────────────────────────────┘
+#   ┌──────────── Bank ────────────┐
+#   │ Banker        [0] [8] [16] [S0]│
+#   │ ◎ pp          [1] [9] [17] [S1]│
+#   │ ◎ gp ...      ...             │
+#   │ Change                        │
+#   │ Shared ◎ pp                   │
+#   │ Auto-Bank ...                 │
+#   │ Done          [7] [15] [23]   │
+#   └───────────────────────────────┘
 #
-# The banker's name, money and buttons stack down the left. The game won't let
-# bags reflow, so a window dragged smaller scrolls the bags; the controls stay.
+# The banker's name, money and buttons stack down the left; the bag slots
+# stand in columns to their right, and a click opens the bag in its own
+# window, as in the inventory.
 #
 # Element names and ScreenIDs are Daybreak's, so the game wires them as before.
 # bank_small.toml renders the same template as BankWnd, the bank most bankers open.
@@ -30,22 +28,16 @@ shroud_text = "Shroud Bank"
 frame = 4
 title = 16
 pad = 4
-gap = 4              # under each bag slot, above its contents
-slot = 30            # one item slot (Daybreak's bank slots: 40; 40 would make this window wider than a 2560 screen)
-bag_columns = 2      # slots across in each bag's column
-bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
-bag_gap = 6          # between neighbouring bag columns
-min_bags = 4         # narrowest the window drags: controls plus this many bags; the Bag Area scrolls to the rest
-scrollbar = 16       # room kept for the Bag Area's scrollbars
-tab = 24             # the Bag Area's tab strip, above the bags
-rows_shown = 7       # default height: a 14-slot bag whole; drag taller for bigger bags
-shared_gap = 16      # between the last bank bag and the shared bank
+slot = 40            # one bag slot, as in the inventory
+slot_gap = 2         # between bag slots
+bag_rows = 8         # bag slots per column
+shared_gap = 10      # between the bank's bag slots and the shared bank's
 bank_bags = 24
-shared_bags = 6      # shown, each with its contents
+shared_bags = 6      # shown
 shared_slots = 6     # defined; any past shared_bags are kept hidden
 header = 24          # one control in the left column
 side_width = 120     # the control column: banker name, money, buttons
-side_gap = 10        # between the control column and the bags
+side_gap = 10        # between the control column and the bag slots
 section_gap = 10     # between the money and the buttons
 button_gap = 4
 font = 2             # header buttons and labels

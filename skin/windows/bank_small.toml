@@ -1,6 +1,6 @@
 # Bank window (M3): BankWnd, the bank EQ Legends bankers open, drawn from the
-# same template as bank.toml (BigBankWnd): every bag's contents under its bag
-# slot. Daybreak gives it 16 bag slots and keeps its 2 shared bank slots
+# same template as bank.toml (BigBankWnd): controls down the left, bag slots
+# to their right. Daybreak gives it 16 bag slots and keeps its 2 shared bank slots
 # hidden; so do we. Element names are Daybreak's (BW_...).
 
 [shape]
@@ -14,22 +14,16 @@ shroud_text = "Shrouds"
 frame = 4
 title = 16
 pad = 4
-gap = 4              # under each bag slot, above its contents
-slot = 40            # one item slot (Daybreak's bank slots: 40, as in the inventory)
-bag_columns = 2      # slots across in each bag's column
-bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
-bag_gap = 6          # between neighbouring bag columns
-min_bags = 4         # narrowest the window drags: controls plus this many bags; the Bag Area scrolls to the rest
-scrollbar = 16       # room kept for the Bag Area's scrollbars
-tab = 24             # the Bag Area's tab strip, above the bags
-rows_shown = 7       # default height: a 14-slot bag whole; drag taller for bigger bags
-shared_gap = 16      # between the last bank bag and the shared bank
+slot = 40            # one bag slot, as in the inventory
+slot_gap = 2         # between bag slots
+bag_rows = 8         # bag slots per column
+shared_gap = 10      # between the bank's bag slots and the shared bank's
 bank_bags = 16
-shared_bags = 0      # shown, each with its contents
+shared_bags = 0      # shown
 shared_slots = 2     # defined; any past shared_bags are kept hidden
 header = 24          # one control in the left column
 side_width = 120     # the control column: banker name, money, buttons
-side_gap = 10        # between the control column and the bags
+side_gap = 10        # between the control column and the bag slots
 section_gap = 10     # between the money and the buttons
 button_gap = 4
 font = 2             # header buttons and labels

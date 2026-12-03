@@ -80,7 +80,7 @@ def layout(
     out["BigBankWnd"] = out["BankWnd"] = (left, top)
     x = left + bank[0] + L["gap"]
     if x + pitch[0] > w - L["margin"]:
-        x = left  # no room beside the bank: its bags open over it (the bank shows their contents anyway)
+        x = left  # no room beside the bank: its bags open over it
     n = L["bank_bags"]
     columns = min(L["bank_columns"], room(x))
     while columns < room(x) and top + -(-n // columns) * pitch[1] > h - L["margin"]:
@@ -95,9 +95,9 @@ def apply_bags(spec_path: Path, out_dir: Path) -> int:
     """Write the Bag Layout into every Resolution Profile; returns how many profiles changed."""
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     inventory = window_size(_read(out_dir / "EQUI_InventoryWindow.xml"), "InventoryWindow")
-    # BankWnd and BigBankWnd open in the same place; leave room for the larger.
-    banks = [window_size(_read(out_dir / f"EQUI_{w}.xml"), w) for w in ("BigBankWnd", "BankWnd")]
-    bank = (max(w for w, _ in banks), max(h for _, h in banks))
+    # BankWnd and BigBankWnd open in the same place. Bags open beside BankWnd,
+    # the bank bankers open; the rarely seen BigBankWnd is wider and they overlap it.
+    bank = window_size(_read(out_dir / "EQUI_BankWnd.xml"), "BankWnd")
     changed = 0
     for name, screen in spec["screen"].items():
         path = out_dir / f"{name}.ini"
