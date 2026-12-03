@@ -26,13 +26,12 @@ def _pieces(xml, item):
     return re.findall(r"<Pieces>(?:\w+:)?([^<]+)</Pieces>", _element(xml, item))
 
 
-def test_bags_sit_in_a_bag_area_that_is_a_piece_of_the_window():
-    """InvSlots in a Screen inside a TileLayoutBox, or in a TileLayoutBox inside another, never showed in game."""
+def test_bag_slots_and_contents_are_pieces_of_the_window_itself():
+    """InvSlots nested in a sub-Screen, or in a TileLayoutBox inside another, never showed in game."""
     for name, p, bags in BANKS:
         d, xml = _bank(name)
-        assert f"<Pieces>Screen:{p}_BagArea</Pieces>" in _element(xml, d["window"])
-        assert xml.count("<Pieces>Screen:") == 1
-        window = _pieces(xml, f"{p}_BagArea")
+        window = _pieces(xml, d["window"])
+        assert "<Pieces>Screen:" not in xml
         for b in range(bags):
             assert f"{p}_BankSlot{b}" in window and f"{p}_Bag{b}" in window
             assert _pieces(xml, f"{p}_Bag{b}") == [f"{p}_Bag{b}_Slot{s}" for s in range(60)]
@@ -43,25 +42,21 @@ def test_bags_sit_in_a_bag_area_that_is_a_piece_of_the_window():
             assert not any(piece in boxes for piece in _pieces(xml, box)), box
 
 
-def test_everything_fits_the_full_width_and_a_narrower_window_scrolls_its_bags():
-    """Bags can't reflow, so a bank dragged smaller scrolls its Bag Area; the controls stay put."""
+def test_everything_fits_the_full_width_and_a_narrower_window_scrolls():
+    """Bags can't reflow, so a bank dragged narrower or shorter scrolls to what it hides."""
     for name, p, _ in BANKS:
         d, xml = _bank(name)
         screen = _element(xml, d["window"])
         width = shapes.window_size(xml, d["window"])[0]
         assert f"<MaxHSize>{width}</MaxHSize>" in screen
         assert int(re.search(r"<MinHSize>(\d+)</MinHSize>", screen).group(1)) < width
-        area = _element(xml, f"{p}_BagArea")
         for axis in "HV":
-            assert f"<Style_{axis}Scroll>true</Style_{axis}Scroll>" in area, name
-            assert f"<Style_{axis}Scroll>" not in screen, name
+            assert f"<Style_{axis}Scroll>true</Style_{axis}Scroll>" in screen, name
         inner = width - 2 * d["frame"]
-        area_x = int(re.search(r"<LeftAnchorOffset>(\d+)</LeftAnchorOffset>", _element(xml, f"{p}_BagArea")).group(1))
         rights = [int(r) for r in re.findall(r"<RightAnchorOffset>(\d+)</RightAnchorOffset>", xml)]
-        assert max(rights) <= area_x, name  # the controls stay clear of the Bag Area
         boxes = [int(x) + int(w) for x, w in re.findall(
             r'<TileLayoutBox item=.*?<X>(\d+)</X>.*?<CX>(\d+)</CX>', xml, re.S)]
-        assert area_x + max(boxes) + d["scrollbar"] <= inner, name
+        assert max(rights + boxes) <= inner, name
 
 
 def test_a_sizable_bank_sets_both_maximums():
