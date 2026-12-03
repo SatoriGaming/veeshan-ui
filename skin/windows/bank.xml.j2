@@ -1,5 +1,6 @@
 {#-
-  Veeshan Bank window: the Shape source for BigBankWnd. See bank.toml.
+  Veeshan Bank windows: the Shape source for BigBankWnd (bank.toml) and
+  BankWnd (bank_small.toml), which differ in element prefix and bag counts.
 
   Each bag's contents are a TileLayoutBox of InvSlots addressed
   "inventory/Bank <bag>/<slot>"; the game hides the slots a bag doesn't have.
@@ -11,13 +12,15 @@
 {%- set slots_y = d.pad + d.header + d.gap -%}
 {%- set bags_y = slots_y + d.slot + d.gap -%}
 {%- set column_h = (d.bag_slots // d.bag_columns) * d.slot -%}
-{%- set shared_x = d.pad + d.bank_bags * pitch - d.bag_gap + d.shared_gap -%}
-{%- set inner_w = shared_x + d.shared_bags * pitch - d.bag_gap + d.pad -%}
+{%- set bank_end = d.pad + d.bank_bags * pitch - d.bag_gap -%}
+{%- set shared_x = bank_end + d.shared_gap -%}
+{%- set inner_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else bank_end) + d.pad -%}
+{%- set P = d.prefix -%}
 {%- set chrome = 2 * d.frame + d.title -%}
 {%- set btn_y = d.pad + 2 -%}
 {%- set btn_b = d.pad + d.header - 2 -%}
 
-{%- macro slot(item, eqtype, x, y) -%}
+{%- macro slot(item, eqtype, x, y, size=d.slot) -%}
 {{ "\t" }}<InvSlot item="{{ item }}">
 		<ScreenID>{{ item }}</ScreenID>
 		<RelativePosition>true</RelativePosition>
@@ -26,8 +29,8 @@
 			<Y>{{ y }}</Y>
 		</Location>
 		<Size>
-			<CX>{{ d.slot }}</CX>
-			<CY>{{ d.slot }}</CY>
+			<CX>{{ size }}</CX>
+			<CY>{{ size }}</CY>
 		</Size>
 		<Background>A_RecessedBox</Background>
 		<EQType>{{ eqtype }}</EQType>
@@ -100,44 +103,51 @@
 
 	<!-- Button row -->
 {%- set x = namespace(v=d.pad) %}
-{{ m.label("BIGB_BankerName", "BIGB_BankerName", None, d.font, c.heading, "Banker Name", x.v, d.pad + 5, x.v + 150, d.pad + d.header, rl=true) }}
-{%- set x.v = x.v + 150 + d.button_gap %}
+{{ m.label(P ~ "_BankerName", P ~ "_BankerName", None, d.font, c.heading, "Banker Name", x.v, d.pad + 5, x.v + d.name_width, d.pad + d.header, rl=true) }}
+{%- set x.v = x.v + d.name_width + d.button_gap %}
 {%- for coin in ["Platinum", "Gold", "Silver", "Copper"] %}
-{{ button("BIGB_Money" ~ loop.index0, "BIGB_Money" ~ loop.index0, "60000", x.v, d.coin_width, "BDT_" ~ coin ~ "Coin", "Drop coins here or click to pick up " ~ coin, d.pad, d.pad + d.header, decal=true) }}
+{{ button(P ~ "_Money" ~ loop.index0, P ~ "_Money" ~ loop.index0, "60000", x.v, d.coin_width, "BDT_" ~ coin ~ "Coin", "Drop coins here or click to pick up " ~ coin, d.pad, d.pad + d.header, decal=true) }}
 {%- set x.v = x.v + d.coin_width + 2 %}
 {%- endfor %}
 {%- set buttons = [
-  ("BIGB_ChangeButton", "ChangeButton", "Change", 60, "BDT_Normal", None),
-  ("BIGB_AutoButton", "AutoButton", "Auto-Bank", 76, "BDT_Normal", "Click on this button with an item on your cursor, and it will be placed in your non-shared bank, if possible."),
-  ("BIGB_FindItemButton", "FindItemButton", "Find Item", 84, "BDT_FindItem", "Toggle the Find Item window."),
-  ("BIGB_AltStorageButton", "AltStorageButton", "Shroud Bank", 90, "BDT_Normal", "Click on this button to open the Alt Storage access window."),
-  ("BIGB_DragonHoard", "DragonHoard", "Dragon's Hoard", 104, "BDT_Normal", "Click on this button to open your Dragon's Hoard."),
-  ("BIGB_TradeskillDepot", "TradeskillDepot", "Tradeskill Depot", 116, "BDT_Normal", "Click on this button to open your personal Tradeskill Depot."),
-  ("BIGB_DoneButton", "DoneButton", "Done", 60, "BDT_Normal", None),
+  (P ~ "_ChangeButton", "ChangeButton", "Change", 60, "BDT_Normal", None),
+  (P ~ "_AutoButton", "AutoButton", "Auto-Bank", 76, "BDT_Normal", "Click on this button with an item on your cursor, and it will be placed in your non-shared bank, if possible."),
+  (P ~ "_FindItemButton", "FindItemButton", "Find Item", 84, "BDT_FindItem", "Toggle the Find Item window."),
+  (P ~ "_AltStorageButton", "AltStorageButton", d.shroud_text, 90, "BDT_Normal", "Click on this button to open the Alt Storage access window."),
+  (P ~ "_DragonHoard", "DragonHoard", "Dragon's Hoard", 104, "BDT_Normal", "Click on this button to open your Dragon's Hoard."),
+  (P ~ "_TradeskillDepot", "TradeskillDepot", "Tradeskill Depot", 116, "BDT_Normal", "Click on this button to open your personal Tradeskill Depot."),
+  (P ~ "_DoneButton", "DoneButton", "Done", 60, "BDT_Normal", None),
 ] %}
 {%- for item, sid, text, w, template, tip in buttons %}
 {%- set x.v = x.v + (d.button_gap + 8 if loop.index0 == 1 else d.button_gap) %}
 {{ button(item, sid, text, x.v, w, template, tip, decal=(template == "BDT_FindItem")) }}
 {%- set x.v = x.v + w %}
 {%- endfor %}
-{{ m.label("BIGB_SharedBankLabel", "BIGB_SharedBankLabel", None, d.font, c.heading, "Shared Bank", shared_x, d.pad + 5, shared_x + 80, d.pad + d.header, rl=true) }}
-{{ button("BIGB_SharedMoney0", "BIGB_SharedMoney0", "60000", shared_x + 84, d.coin_width, "BDT_PlatinumCoin", "Drop coins here or click to pick up Platinum", d.pad, d.pad + d.header, decal=true) }}
+{%- set sx = shared_x if d.shared_bags else 0 %}
+{%- set sw = 80 if d.shared_bags else 0 %}
+{%- set cw = d.coin_width if d.shared_bags else 0 %}
+{{ m.label(P ~ "_SharedBankLabel", P ~ "_SharedBankLabel", None, d.font, c.heading, "Shared Bank", sx, d.pad + 5, sx + sw, d.pad + 5 + (d.header - 5 if d.shared_bags else 0), rl=true) }}
+{{ button(P ~ "_SharedMoney0", P ~ "_SharedMoney0", "60000", sx + (84 if d.shared_bags else 0), cw, "BDT_PlatinumCoin", "Drop coins here or click to pick up Platinum", d.pad, d.pad + (d.header if d.shared_bags else 0), decal=true) }}
 
 	<!-- Bank bags: the bag slot, its contents below -->
 {%- for b in range(d.bank_bags) %}
 {%- set bx = d.pad + b * pitch %}
-{{ slot("BIGB_BankSlot" ~ b, "inventory/Bank " ~ b, bx + (colw - d.slot) // 2, slots_y) }}
-{{ column("BIGB_Bag" ~ b, "BIGB_Bag" ~ b, "Bank", b, bx) }}
+{{ slot(P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, bx + (colw - d.slot) // 2, slots_y) }}
+{{ column(P ~ "_Bag" ~ b, P ~ "_Bag" ~ b, "Bank", b, bx) }}
 {%- endfor %}
 
 	<!-- Shared bank -->
 {%- for b in range(d.shared_bags) %}
 {%- set bx = shared_x + b * pitch %}
-{{ slot("BIGB_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, bx + (colw - d.slot) // 2, slots_y) }}
-{{ column("BIGB_SharedBag" ~ b, "BIGB_SharedBag" ~ b, "SharedBank", b, bx) }}
+{{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, bx + (colw - d.slot) // 2, slots_y) }}
+{{ column(P ~ "_SharedBag" ~ b, P ~ "_SharedBag" ~ b, "SharedBank", b, bx) }}
+{%- endfor %}
+{#- Shared slots the window keeps but does not show, as Daybreak's BankWnd does. #}
+{%- for b in range(d.shared_bags, d.shared_slots) %}
+{{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, 0, 0, size=0) }}
 {%- endfor %}
 
-	<Screen item="BigBankWnd">
+	<Screen item="{{ d.window }}">
 		<RelativePosition>false</RelativePosition>
 		<Location>
 			<X>0</X>
@@ -159,23 +169,25 @@
 		<Style_Minimizebox>true</Style_Minimizebox>
 		<Style_Border>true</Style_Border>
 		<Style_Sizable>true</Style_Sizable>
-		<Pieces>BIGB_BankerName</Pieces>
-		<Pieces>BIGB_Money0</Pieces>
-		<Pieces>BIGB_Money1</Pieces>
-		<Pieces>BIGB_Money2</Pieces>
-		<Pieces>BIGB_Money3</Pieces>
+		<Pieces>{{ P }}_BankerName</Pieces>
+		<Pieces>{{ P }}_Money0</Pieces>
+		<Pieces>{{ P }}_Money1</Pieces>
+		<Pieces>{{ P }}_Money2</Pieces>
+		<Pieces>{{ P }}_Money3</Pieces>
 {%- for item, sid, text, w, template, tip in buttons %}
 		<Pieces>{{ item }}</Pieces>
 {%- endfor %}
-		<Pieces>BIGB_SharedBankLabel</Pieces>
-		<Pieces>BIGB_SharedMoney0</Pieces>
+		<Pieces>{{ P }}_SharedBankLabel</Pieces>
+		<Pieces>{{ P }}_SharedMoney0</Pieces>
 {%- for b in range(d.bank_bags) %}
-		<Pieces>BIGB_BankSlot{{ b }}</Pieces>
-		<Pieces>BIGB_Bag{{ b }}</Pieces>
+		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
+		<Pieces>{{ P }}_Bag{{ b }}</Pieces>
 {%- endfor %}
-{%- for b in range(d.shared_bags) %}
-		<Pieces>BIGB_SharedBankSlot{{ b }}</Pieces>
-		<Pieces>BIGB_SharedBag{{ b }}</Pieces>
+{%- for b in range(d.shared_slots) %}
+		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
+{%- if b < d.shared_bags %}
+		<Pieces>{{ P }}_SharedBag{{ b }}</Pieces>
+{%- endif %}
 {%- endfor %}
 	</Screen>
 </XML>

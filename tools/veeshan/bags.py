@@ -95,7 +95,9 @@ def apply_bags(spec_path: Path, out_dir: Path) -> int:
     """Write the Bag Layout into every Resolution Profile; returns how many profiles changed."""
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     inventory = window_size(_read(out_dir / "EQUI_InventoryWindow.xml"), "InventoryWindow")
-    bank = window_size(_read(out_dir / "EQUI_BigBankWnd.xml"), "BigBankWnd")
+    # BankWnd and BigBankWnd open in the same place; leave room for the larger.
+    banks = [window_size(_read(out_dir / f"EQUI_{w}.xml"), w) for w in ("BigBankWnd", "BankWnd")]
+    bank = (max(w for w, _ in banks), max(h for _, h in banks))
     changed = 0
     for name, screen in spec["screen"].items():
         path = out_dir / f"{name}.ini"

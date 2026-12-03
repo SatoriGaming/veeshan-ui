@@ -1,4 +1,4 @@
-# Bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its contents
+# Big bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its contents
 # at once, Aya-style: the bag slots run across the top and each bag's items
 # hang below it in a short column. The game shows only as many slots as the
 # bag holds, so a 10-slot bag makes a short column and an empty bag slot none.
@@ -12,6 +12,7 @@
 #   └────────────────────────────────────────────────────────────────────────────────┘
 #
 # Element names and ScreenIDs are Daybreak's, so the game wires them as before.
+# bank_small.toml renders the same template as BankWnd, the bank most bankers open.
 
 [shape]
 template = "bank.xml.j2"
@@ -19,6 +20,8 @@ file = "EQUI_BigBankWnd{n}.xml"
 
 [design]
 window = "BigBankWnd"
+prefix = "BIGB"      # Daybreak's element names: BIGB_BankSlot0, ...
+shroud_text = "Shroud Bank"
 frame = 4
 title = 16
 pad = 4
@@ -30,9 +33,11 @@ bag_gap = 6          # between neighbouring bag columns
 rows_shown = 20      # the default height shows a 40-slot bag whole
 min_width = 400      # drag narrower to hide the right-hand bags
 bank_bags = 24
-shared_bags = 6
+shared_bags = 6      # shown, each with its contents
+shared_slots = 6     # defined; any past shared_bags are kept hidden
 shared_gap = 16      # between the last bank bag and the shared bank
 header = 24          # button row
+name_width = 150     # banker name
 coin_width = 85
 button_gap = 4
 font = 2             # header buttons and labels

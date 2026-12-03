@@ -1,0 +1,39 @@
+# Bank window (M3): BankWnd, the bank EQ Legends bankers open, drawn from the
+# same template as bank.toml (BigBankWnd): every bag's contents under its bag
+# slot. Daybreak gives it 16 bag slots and keeps its 2 shared bank slots
+# hidden; so do we. Element names are Daybreak's (BW_...).
+
+[shape]
+template = "bank.xml.j2"
+file = "EQUI_BankWnd{n}.xml"
+
+[design]
+window = "BankWnd"
+prefix = "BW"        # Daybreak's element names: BW_BankSlot0, ...
+shroud_text = "Shrouds"
+frame = 4
+title = 16
+pad = 4
+gap = 4              # between the button row, the bag slots and the columns
+slot = 30            # one item slot (Daybreak's bank slots: 40)
+bag_columns = 2      # slots across in each bag's column
+bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
+bag_gap = 6          # between neighbouring bag columns
+rows_shown = 20      # the default height shows a 40-slot bag whole
+min_width = 400      # drag narrower to hide the right-hand bags
+bank_bags = 16
+shared_bags = 0      # shown, each with its contents
+shared_slots = 2     # defined; any past shared_bags are kept hidden
+shared_gap = 16      # between the last bank bag and the shared bank
+header = 24          # button row
+name_width = 110     # banker name
+coin_width = 76
+button_gap = 4
+font = 2             # header buttons and labels
+
+[colors]
+heading = "text.heading"
+body = "text.body"
+
+[variants]
+0 = {}
