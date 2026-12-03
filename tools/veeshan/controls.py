@@ -64,9 +64,18 @@ class Source:
         return self.image.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox() or (0, 0, self.w, self.h)
 
 
-def baseline_sources(skin_dir: Path, pattern: re.Pattern[str]) -> dict[str, Source]:
-    """Single-frame animations in EQUI_Animations.xml whose names match ``pattern``."""
-    text = (skin_dir / "EQUI_Animations.xml").read_bytes().decode("latin-1")
+ANIMATIONS = "EQUI_Animations.xml"
+
+
+def baseline_sources(
+    skin_dir: Path, pattern: re.Pattern[str], files: tuple[str, ...] = (ANIMATIONS,)
+) -> dict[str, Source]:
+    """Single-frame animations in ``files`` whose names match ``pattern``.
+
+    Most animations live in EQUI_Animations.xml; a few windows (the hotbars)
+    declare their own.
+    """
+    text = "".join((skin_dir / f).read_bytes().decode("latin-1") for f in files)
     textures: dict[str, Image.Image] = {}
     found = {}
     for m in _ANIM.finditer(text):
@@ -103,8 +112,11 @@ def _down(im: Image.Image, w: int, h: int) -> Image.Image:
 
 
 def draw_button(w: int, h: int, look: dict) -> Image.Image:
-    """A flat face with a 1px line, an optional inner line and a top sheen."""
-    im = Image.new("RGBA", (w, h), _rgba(look["fill"]))
+    """A flat face with a 1px line, an optional inner line and a top sheen.
+
+    Without a fill the face is clear: a frame drawn over whatever is beneath.
+    """
+    im = Image.new("RGBA", (w, h), _rgba(look.get("fill")) or (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if look.get("sheen") and h > 4:
         d.line((1, 1, w - 2, 1), fill=_rgba(look["sheen"]))
@@ -350,13 +362,15 @@ def _shape_for(rule: Rule, name: str) -> Rule:
     return rule
 
 
-def plan(skin_dir: Path, rules: list[Rule], looks: dict) -> dict[str, Image.Image]:
+def plan(
+    skin_dir: Path, rules: list[Rule], looks: dict, files: tuple[str, ...] = (ANIMATIONS,)
+) -> dict[str, Image.Image]:
     """Every matched animation's new image, by animation name."""
     if not rules:
         return {}
     union = re.compile("|".join(f"(?:{r.match.pattern})" for r in rules))
     images = {}
-    for name, src in baseline_sources(skin_dir, union).items():
+    for name, src in baseline_sources(skin_dir, union, files).items():
         if not src.w or not src.h:
             continue  # Daybreak uses 0x0 pieces as "nothing here"
         rule = next(r for r in rules if r.match.search(name))
@@ -364,8 +378,13 @@ def plan(skin_dir: Path, rules: list[Rule], looks: dict) -> dict[str, Image.Imag
     return images
 
 
-def repoint(animations_xml: str, pieces: dict[str, tuple[int, int]], atlas_size: tuple[int, int]) -> str:
-    """Point each named animation at its spot in our atlas and declare the atlas."""
+def repoint(
+    animations_xml: str,
+    pieces: dict[str, tuple[int, int]],
+    atlas_size: tuple[int, int],
+    declare: bool = True,
+) -> str:
+    """Point each named animation at its spot in our atlas and, if ``declare``, declare the atlas."""
 
     def one(m: re.Match[str]) -> str:
         spot = pieces.get(m.group("name"))
@@ -377,7 +396,7 @@ def repoint(animations_xml: str, pieces: dict[str, tuple[int, int]], atlas_size:
         return m.group(0).replace(m.group("body"), body)
 
     out = _ANIM.sub(one, animations_xml)
-    if f'<TextureInfo item="{ATLAS}">' not in out:
+    if declare and f'<TextureInfo item="{ATLAS}">' not in out:
         nl = "\r\n" if "\r\n" in out else "\n"
         w, h = atlas_size
         info = (
@@ -396,12 +415,18 @@ def repoint(animations_xml: str, pieces: dict[str, tuple[int, int]], atlas_size:
 def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     looks = _look_table(spec, tokens)
-    images = plan(out_dir, load_rules(spec, looks), looks)
+    # EQUI_Animations.xml first: it declares the atlas, and the client loads it before any window.
+    files = (ANIMATIONS, *(f for f in spec.get("files", []) if f != ANIMATIONS))
+    images = plan(out_dir, load_rules(spec, looks), looks, files)
     if not images:
         return []
     atlas, pieces = pack(images, ATLAS_WIDTH, ATLAS)
     atlas.save(out_dir / ATLAS, format="TGA")
-    path = out_dir / "EQUI_Animations.xml"
-    text = path.read_bytes().decode("latin-1")
-    path.write_bytes(repoint(text, {p.name: (p.x, p.y) for p in pieces}, atlas.size).encode("latin-1"))
+    spots = {p.name: (p.x, p.y) for p in pieces}
+    for f in files:
+        path = out_dir / f
+        text = path.read_bytes().decode("latin-1")
+        new = repoint(text, spots, atlas.size, declare=f == ANIMATIONS)
+        if new != text:
+            path.write_bytes(new.encode("latin-1"))
     return sorted(images)

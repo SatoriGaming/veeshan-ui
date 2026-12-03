@@ -28,3 +28,19 @@ element = "AAW_Subwindows"
 tag = "RightAnchorOffset"
 from = 146
 to = 154
+
+# Spell Gems with names: Daybreak's font 2 names and font 1 numbers are hard to
+# read at 4K. One size up for each; names still fit two lines in a 30px row.
+[[adjust]]
+files = "EQUI_CastSpellWnd[23].xml"
+elements = 'CSPW_Spell_\d+_Label'
+tag = "Font"
+from = 2
+to = 3
+
+[[adjust]]
+files = "EQUI_CastSpellWnd3.xml"
+elements = 'CSPW_Spell_\d+_Number'
+tag = "Font"
+from = 1
+to = 2

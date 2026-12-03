@@ -61,11 +61,11 @@ To redesign a Window, copy its file from `baseline/` into `skin/files/` and edit
 - **A color, border or opacity everywhere:** edit `skin/tokens.toml`.
 - **Which Baseline values become which token:** `skin/restyle.toml` (Restyle Rules). Only exact matches change.
 - **Window borders and title bars:** `skin/frames.toml` (Frame Styles and which templates use them).
-- **Buttons, title-bar buttons, scrollbars, checkboxes, radio buttons, tab lines:** `skin/controls.toml` (Control Looks and which Daybreak animations are redrawn with them). After a Baseline import, skim the `EQUI_Animations.xml` diff for control animations Daybreak added or renamed; they keep Daybreak's art until a pattern matches them.
+- **Buttons, title-bar buttons, scrollbars, checkboxes, radio buttons, tab lines, hotbar buttons:** `skin/controls.toml` (Control Looks and which Daybreak animations are redrawn with them; `files` lists windows that declare their own animations, such as the hotbars). After a Baseline import, skim the `EQUI_Animations.xml` diff for control animations Daybreak added or renamed; they keep Daybreak's art until a pattern matches them.
 - **Which textures are generated:** `skin/textures.toml`. To replace one with hand-made art, drop a file with the same name into `skin/files/`; it wins.
 
 - **A Redesigned Window generated from a Shape:** `skin/windows/<family>.toml` holds the design numbers and which Variant numbers to generate (ADR-0001). The buff windows live in `skin/windows/buffs.toml`. Other windows pair a `<name>.toml` (`[shape]`, `[design]`, `[colors]`, `[variants]`) with a Jinja template `<name>.xml.j2`, e.g. the player window. Generated files count as owned for `veeshan check`, so a Control Daybreak adds to one of those windows shows up as missing.
-- **Spacing in a Window we don't own:** `skin/layout.toml` (Layout Adjustments). Each names the old value; if a Game Release changes it, the build stops with a message so you can re-check that window.
+- **Spacing in a Window we don't own:** `skin/layout.toml` (Layout Adjustments). Each names the old value (`elements` takes a pattern to change a whole family, such as every spell gem label); if a Game Release changes it, the build stops with a message so you can re-check that window.
 
 After a Baseline import, skim the diff for new colors Daybreak introduced. They stay Daybreak's until a Restyle Rule maps them.
 

@@ -29,3 +29,9 @@ def test_a_rule_that_matches_nothing_stops_the_build(tmp_path):
     assert b"<CX>509</CX>" in (tmp_path / "EQUI_A.xml").read_bytes()
     with pytest.raises(SystemExit, match="no longer 504"):
         apply_layout(spec, tmp_path)
+
+
+def test_elements_pattern_changes_every_matching_element():
+    rule = LayoutRule("Tabs|Other", "RightAnchorOffset", "115", "120", pattern=True)
+    out, n = adjust(XML, rule)
+    assert n == 2 and out.count("<RightAnchorOffset>120</RightAnchorOffset>") == 2

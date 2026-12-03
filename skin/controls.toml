@@ -15,6 +15,9 @@
 #         slider_thumb  knob (button colors) plus the groove after it
 #         slider_fill   filled part of a slider: gradient from..to in the groove
 #         slider_track  empty groove (slider end caps)
+#
+# Animations are read from EQUI_Animations.xml and from these windows' own files:
+files = ["EQUI_HotButtonWnd.xml"]
 
 [look.button]
 normal        = { fill = "surface.raised", line = "border.muted",     sheen = "surface.hover" }
@@ -46,6 +49,14 @@ disabled      = { fill = "surface.base",   line = "border.mid",                 
 
 [look.slider_fill]
 normal = { from = "border.mid", to = "border.highlight", track = "surface.sunken", track_line = "border.mid" }
+
+# Hotbar buttons: a dark well with a bronze rim under the icon; gold rim on
+# mouse-over, a gold ring over the icon while pressed.
+[look.slot]
+normal        = { fill = "surface.sunken", line = "border.muted",     inner = "border.fade" }
+flyby         = { fill = "surface.sunken", line = "border.highlight", inner = "border.mid" }
+pressed       = {                          line = "border.highlight", inner = "border.highlight" }
+pressed_flyby = {                          line = "text.heading",     inner = "border.highlight" }
 
 [look.line]
 normal = { color = "border.muted" }
@@ -142,3 +153,10 @@ look = "slider_fill"
 match = '^A_SliderEndCap'
 draw = "slider_track"
 look = "slider"
+
+# Hotbar buttons (Disabled keeps Daybreak's cross).
+[[piece]]
+match = '^A_HotButton\d+(Normal|Flyby|Pressed|PressedFlyby)$'
+draw = "button"
+look = "slot"
+

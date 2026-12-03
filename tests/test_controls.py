@@ -106,3 +106,20 @@ def test_slider_thumb_keeps_knob_and_groove_where_daybreak_had_them():
     assert im.getpixel((0, 0))[:3] == LINE                 # knob edge
     assert im.getpixel((30, 0))[3] == 0                    # nothing above the groove
     assert im.getpixel((30, 3))[:3] == (74, 49, 26) and im.getpixel((30, 6))[:3] == (8, 5, 3)
+
+
+def test_a_button_without_fill_is_a_clear_frame():
+    im = draw_button(40, 40, {"line": LINE, "inner": MARK})
+    assert im.getpixel((0, 0))[:3] == LINE and im.getpixel((1, 1))[:3] == MARK
+    assert im.getpixel((20, 20))[3] == 0
+
+
+def test_animations_in_window_files_are_drawn_and_repointed_without_redeclaring(tmp_path):
+    (tmp_path / "EQUI_Animations.xml").write_bytes(ANIMS.replace("A_BtnNormal", "A_Unrelated").encode())
+    (tmp_path / "EQUI_Wnd.xml").write_bytes(ANIMS.encode())
+    Image.new("RGBA", (32, 32), (90, 90, 90, 255)).save(tmp_path / "pieces.tga")
+    looks = {"button": {"normal": {"fill": FILL, "line": LINE}}}
+    rules = [Rule(re.compile(r"^A_Btn"), "button", "button")]
+    assert list(plan(tmp_path, rules, looks, ("EQUI_Animations.xml", "EQUI_Wnd.xml"))) == ["A_BtnNormal"]
+    out = repoint(ANIMS, {"A_BtnNormal": (30, 2)}, (256, 512), declare=False)
+    assert f"<Texture>{ATLAS}</Texture>" in out and f'<TextureInfo item="{ATLAS}">' not in out
