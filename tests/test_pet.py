@@ -59,3 +59,11 @@ def test_window_is_wider():
     for name in SPEC["rearrange"]["files"]:
         _, after = _variant(name)
         assert re.search(rf"<Size>\s*<CX>{D['width']}</CX>", _el(after, "PetInfoWindow")), name
+
+
+def test_backing_stays_inside_the_window():
+    """Daybreak's -1/-2 offsets pushed our frame's right border off the window."""
+    for name in SPEC["rearrange"]["files"]:
+        _, after = _variant(name)
+        for tag in ("LeftAnchorOffset", "RightAnchorOffset", "BottomAnchorOffset"):
+            assert _v(after, "PetInfoBacking", tag) == 0, (name, tag)

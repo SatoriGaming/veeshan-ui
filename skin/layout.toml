@@ -28,6 +28,37 @@ tag = "Font"
 from = 1
 to = 2
 
+# Stance bar: its buttons have no frame art, so the 36px icon inside a 40px
+# button looked 2px smaller than the hotbars' framed 40px buttons beside it.
+# Fill the button with the icon instead.
+[[adjust]]
+files = "EQUI_StanceWnd*.xml"
+element = "SW_ButtonTemplate"
+tag = "DecalOffset/X"
+from = 2
+to = 0
+
+[[adjust]]
+files = "EQUI_StanceWnd*.xml"
+element = "SW_ButtonTemplate"
+tag = "DecalOffset/Y"
+from = 2
+to = 0
+
+[[adjust]]
+files = "EQUI_StanceWnd*.xml"
+element = "SW_ButtonTemplate"
+tag = "DecalSize/CX"
+from = 36
+to = 40
+
+[[adjust]]
+files = "EQUI_StanceWnd*.xml"
+element = "SW_ButtonTemplate"
+tag = "DecalSize/CY"
+from = 36
+to = 40
+
 # Chat: the text area ran 3px under the typing line, so the newest line sat on
 # its border. End the text area 3px above the typing line instead.
 [[adjust]]

@@ -35,3 +35,11 @@ def test_elements_pattern_changes_every_matching_element():
     rule = LayoutRule("Tabs|Other", "RightAnchorOffset", "115", "120", pattern=True)
     out, n = adjust(XML, rule)
     assert n == 2 and out.count("<RightAnchorOffset>120</RightAnchorOffset>") == 2
+
+
+def test_a_rule_can_name_a_value_inside_a_parent_tag():
+    xml = ('<Button item="B"><Size><CX>40</CX><CY>40</CY></Size>'
+           '<DecalSize><CX>36</CX><CY>36</CY></DecalSize></Button>')
+    out, n = adjust(xml, LayoutRule("B", "DecalSize/CX", "36", "40"))
+    assert n == 1
+    assert "<Size><CX>40</CX><CY>40</CY></Size>" in out and "<DecalSize><CX>40</CX><CY>36</CY></DecalSize>" in out

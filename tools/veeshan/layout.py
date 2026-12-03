@@ -37,20 +37,29 @@ def load(path: Path) -> list[LayoutRule]:
 
 
 def adjust(text: str, rule: LayoutRule) -> tuple[str, int]:
-    """Apply one rule to one file's text; returns the new text and how many elements changed."""
+    """Apply one rule to one file's text; returns the new text and how many elements changed.
+
+    ``tag`` may name a value inside a parent tag, as "DecalSize/CX".
+    """
     name = f"(?:{rule.element})" if rule.pattern else re.escape(rule.element)
     block_re = re.compile(rf'<(?P<t>\w+) item="{name}">.*?</(?P=t)>', re.S)
-    value_re = re.compile(rf"(<{rule.tag}>\s*){re.escape(rule.old)}(\s*</{rule.tag}>)")
+    parent, _, tag = rule.tag.rpartition("/")
+    value_re = re.compile(rf"(<{tag}>\s*){re.escape(rule.old)}(\s*</{tag}>)")
     changed = 0
 
-    def block(m: re.Match) -> str:
+    def inner(body: str) -> str:
         nonlocal changed
-        body = m.group(0)
-        first = re.search(rf"<{rule.tag}>\s*([^<]*?)\s*</{rule.tag}>", body)
+        first = re.search(rf"<{tag}>\s*([^<]*?)\s*</{tag}>", body)
         if not first or first.group(1) != rule.old:
             return body
         changed += 1
         return value_re.sub(rf"\g<1>{rule.new}\g<2>", body, count=1)
+
+    def block(m: re.Match) -> str:
+        body = m.group(0)
+        if not parent:
+            return inner(body)
+        return re.sub(rf"<{parent}>.*?</{parent}>", lambda p: inner(p.group(0)), body, count=1, flags=re.S)
 
     return block_re.sub(block, text), changed
 

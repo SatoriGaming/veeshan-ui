@@ -68,6 +68,11 @@ def rearrange(text: str, d: dict) -> str:
     if has_buffs:
         text = setting(text, "PIW_PetBuffArea", "LeftAnchorOffset", str(d["buff_left"]))
 
+    # Daybreak's backing reaches 1-2px past the window's sides and bottom; our frame
+    # is drawn at its edge, so the right border was cut off. Keep it inside.
+    for tag in ("LeftAnchorOffset", "RightAnchorOffset", "BottomAnchorOffset"):
+        text = setting(text, "PetInfoBacking", tag, "0")
+
     m = re.search(r"<Size>\s*<CX>(\d+)</CX>\s*<CY>(\d+)</CY>", _block(text, "PIW_PetPanel").group(0))
     text = size(text, "PIW_PetPanel", int(m.group(1)), int(m.group(2)) + panel_grow)
     m = re.search(r"<Size>\s*<CX>(\d+)</CX>\s*<CY>(\d+)</CY>", _block(text, "PetInfoWindow").group(0))
