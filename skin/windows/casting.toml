@@ -13,7 +13,7 @@ file = "EQUI_CastingWindow{n}.xml"
 
 [design]
 width = 300          # Daybreak: 145
-min_width = 160
+min_width = 120      # narrower than the smallest Spell Gems window (163)
 max_width = 500
 frame = 4
 title = 16
