@@ -110,3 +110,25 @@ def test_profiles_carry_our_window_sizes():
     out = shapes.set_saved_size(ini, "PlayerWindow", (336, 200))
     assert out == "[PlayerWindow]\r\nXPos=1\r\nWidth=336\r\nHeight=200\r\n[PlayerWindow_1]\r\nWidth=400\r\nHeight=300\r\n"
     assert shapes.set_saved_size(ini, "Missing", (1, 1)) == ini
+
+
+def test_min_height_excludes_the_window_frame():
+    """MinVSize measures inside the frame and title bar; the client adds them on top.
+
+    A MinVSize equal to the whole window's height left the casting bar about 24px
+    taller than designed in game, with no way to drag it shorter.
+    """
+    chrome = {"WDT_Rounded": 24, "WDT_RoundedNoTitle": 8}  # 4px frame, 16px title
+    transparent = 6  # Transparent templates: 1px top, 5px bottom
+    for shape in shapes.shapes(SKIN):
+        for n in shape.variants:
+            xml = shapes.render(SKIN, shape, TOKENS, n)
+            for screen in re.findall(r"<Screen item=.*?</Screen>", xml, re.S):
+                min_v = re.search(r"<MinVSize>(\d+)</MinVSize>", screen)
+                if not min_v:
+                    continue
+                cy = int(re.search(r"<Size>\s*<CX>\d+</CX>\s*<CY>(\d+)</CY>", screen).group(1))
+                template = re.search(r"<DrawTemplate>(\w+)</DrawTemplate>", screen).group(1)
+                border = chrome.get(template, transparent if "Transparent" in template else None)
+                assert border is not None, f"{shape.name} {n}: unknown frame {template}"
+                assert int(min_v.group(1)) == cy - border, f"{shape.name} Variant {n}"
