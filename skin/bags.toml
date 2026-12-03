@@ -1,0 +1,24 @@
+# Bag Layout: where each bag's window first opens, written into every
+# Resolution Profile (default*.ini). Opening all bags then gives a tidy grid,
+# like Spin's: inventory bags in a row beside the inventory window, bank bags
+# in rows beside the bank window, each bag opening downwards.
+#
+# The game only uses these for characters that have not saved their own
+# positions yet; a character's own UI file wins after that.
+
+[screen]                 # each profile's screen size
+default720  = [1280, 720]
+default1080 = [1920, 1080]
+default1440 = [2560, 1440]
+default4k   = [3840, 2160]
+
+[layout]
+left = 0.05              # inventory and bank windows: fraction of the screen width
+top = 0.10               # inventory window: fraction of the screen height
+margin = 20              # keep this far from the screen's right and bottom edges
+gap = 6                  # between a window and its bags, and between window and bank
+pitch_x = 100            # one bag column: a 10-slot bag is 96px wide
+pitch_y = 200            # one bag row: a 10-slot bag is 194px tall
+inventory_bags = 10      # BagInv1-10
+bank_bags = 24           # BagBank1-24
+bank_columns = 8         # bank bags per row, widened if the rows would not fit

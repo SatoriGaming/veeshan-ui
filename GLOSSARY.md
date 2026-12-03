@@ -82,6 +82,10 @@ _Avoid_: border skin, frame theme
 A single spacing or size change to a Window Veeshan does not own, stated as "from this Baseline value to this one" so it stops applying if Daybreak changes that layout.
 _Avoid_: tweak, patch, nudge
 
+**Bag Layout**:
+Where each inventory and bank bag's window first opens, arranged so that opening every bag gives a tidy grid beside the inventory or bank. It applies only until a character saves positions of its own.
+_Avoid_: bag grid, big bag
+
 **Control Look**:
 The colors one kind of control (button, symbol, checkbox, scrollbar thumb) takes in each of its states: normal, mouse-over, pressed or checked, and disabled.
 _Avoid_: button theme, control skin
