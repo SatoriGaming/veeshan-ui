@@ -76,3 +76,12 @@ element = "PIW_PetBuffArea"
 tag = "BottomAnchorOffset"
 from = 103
 to = 106
+
+# ...and line the buff icons up with the panel's left edge, as on the Player and
+# Target windows (they started 9px in: the panels' 5px padding plus 4px).
+[[adjust]]
+files = "EQUI_PetInfoWindow[01].xml"
+element = "PIW_PetBuffArea"
+tag = "LeftAnchorOffset"
+from = 4
+to = -4
