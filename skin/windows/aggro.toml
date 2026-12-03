@@ -1,0 +1,44 @@
+# Combat Overlay (M3): Daybreak's Aggro Meter window (AggroMeterWnd), redrawn
+# by skin/windows/aggro.xml.j2 as a low-profile strip to keep near the middle
+# of the screen: your target's health, its cast bar and your aggro.
+#
+#   ┌ a Ring of Scale sentry ████████████████████ 43 ┐  target health
+#   │ ░░░░░░░░░░░░░ Ice Comet ░░░░░░░░░░░░░░░░░░░░░░ │  target's cast bar (empty when it isn't casting)
+#   │ ███████████████████ 62% ░░░░░░░░░░░░░░░░░░░░░ │  your aggro
+#   └ Brannoc                                    100% ┘  most hated
+#
+# Daybreak's aggro pieces keep their names and ScreenIDs; the target health and
+# cast bar are the Target window's data sources (EQTypes 6, 29, 187, 1008).
+# Make it see-through or click-through from the window's own menu.
+
+[shape]
+template = "aggro.xml.j2"
+file = "EQUI_AggroMeterWnd{n}.xml"
+
+[design]
+width = 300
+min_width = 180
+max_width = 600
+frame = 4
+pad = 2              # around and between rows
+hp_height = 18       # target health
+cast_height = 12     # target's cast bar
+aggro_height = 10    # your aggro
+hated_height = 12    # most hated name and share
+percent_width = 36
+name_font = 3
+pct_font = 3
+small_font = 2
+name_dy = 2          # text offsets from the top of a bar, to centre it
+small_dy = 0
+
+[colors]
+name = "text.body"
+value = "text.cool"
+meta = "text.muted"
+hp = "gauge.hp"
+casting = "gauge.casting"
+aggro = "gauge.aggro"
+
+[variants]
+0 = {}
