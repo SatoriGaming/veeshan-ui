@@ -1,0 +1,38 @@
+# Inventory (M3): the Equipment page rearranged from Daybreak's own file by
+# tools/veeshan/inventory.py. Equipment slots frame the page (a column each
+# side, a row along the bottom) and every stat group shows in the middle, so
+# the page no longer scrolls.
+#
+#   ┌───────────────────────────────────┬──────────┐
+#   │ Ear  Vitals        Attributes  Ear│ name, XP │
+#   │ Head ...           ...       Wrist│ weight   │
+#   │ ...  Modifiers     Resists   ...  │ bags     │
+#   │ ...  Information   Mitigation ... │          │
+#   │      Pri Sec Rng Ammo Pwr  [class]│ buttons  │
+#   └───────────────────────────────────┴──────────┘
+#
+# Default Layout Variants only (0, 1 No Name, 3 Resizable); Legacy (2) keeps
+# Daybreak's arrangement.
+
+[rearrange]
+files = ["EQUI_InventoryWindow.xml", "EQUI_InventoryWindow1.xml", "EQUI_InventoryWindow3.xml"]
+
+[design]
+pad = 4              # page edge to the slots
+slot = 40
+pitch = 42           # slot to slot
+gap = 8              # slots to the stats
+stats_width = 356    # two 175px columns and Daybreak's 6px between them
+rows = 14            # rows in the main stats box (Daybreak: 14 = 230px)
+row = 16             # one stats row: 14px and Daybreak's 2px spacing
+group_gap = 8        # between stat groups
+right_column = 120   # name, XP, weight, bags and buttons (layout.toml had widened it to 120)
+title = 16
+frame = 4
+tabs = 22            # tab strip above the page
+money = 22           # coin row below the page
+
+# Equipment slot numbers (inventory/Equip N), top to bottom / left to right.
+left   = [1, 2, 3, 5, 6, 7, 8, 17, 12]   # ear, head, face, neck, shoulders, arms, back, chest, hands
+right  = [4, 9, 10, 20, 18, 19, 15, 16, 0] # ear, wrists, waist, legs, feet, fingers, charm
+bottom = [13, 14, 11, 22, 21]            # primary, secondary, range, ammo, power source
