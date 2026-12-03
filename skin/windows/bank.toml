@@ -1,0 +1,45 @@
+# Bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its contents
+# at once, Aya-style: the bag slots run across the top and each bag's items
+# hang below it in a short column. The game shows only as many slots as the
+# bag holds, so a 10-slot bag makes a short column and an empty bag slot none.
+#
+#   ┌──────────────────────────────────── Bank ─────────────────────────────────────┐
+#   │ Banker  ◎pp ◎gp ◎sp ◎cp Change  Auto-Bank  Find Item ... Done    Shared ◎pp     │
+#   │  [0]  [1]  [2]  [3]  ...  [23]                               [S0] ... [S5]     │
+#   │  ▪▪   ▪▪   ▪▪   ▪▪        ▪▪                                  ▪▪       ▪▪      │
+#   │  ▪▪   ▪▪   ▪▪             ▪▪                                  ▪▪               │
+#   │  ...                                                                           │
+#   └────────────────────────────────────────────────────────────────────────────────┘
+#
+# Element names and ScreenIDs are Daybreak's, so the game wires them as before.
+
+[shape]
+template = "bank.xml.j2"
+file = "EQUI_BigBankWnd{n}.xml"
+
+[design]
+window = "BigBankWnd"
+frame = 4
+title = 16
+pad = 4
+gap = 4              # between the button row, the bag slots and the columns
+slot = 30            # one item slot (Daybreak's bank slots: 40)
+bag_columns = 2      # slots across in each bag's column
+bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
+bag_gap = 6          # between neighbouring bag columns
+rows_shown = 20      # the default height shows a 40-slot bag whole
+min_width = 400      # drag narrower to hide the right-hand bags
+bank_bags = 24
+shared_bags = 6
+shared_gap = 16      # between the last bank bag and the shared bank
+header = 24          # button row
+coin_width = 85
+button_gap = 4
+font = 2             # header buttons and labels
+
+[colors]
+heading = "text.heading"
+body = "text.body"
+
+[variants]
+0 = {}

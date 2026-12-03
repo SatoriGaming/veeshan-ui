@@ -1,7 +1,9 @@
 # Bag Layout: where each bag's window first opens, written into every
 # Resolution Profile (default*.ini). Opening all bags then gives a tidy grid,
 # like Spin's: inventory bags in a row beside the inventory window, bank bags
-# in rows beside the bank window, each bag opening downwards.
+# in rows beside the bank window, each bag opening downwards. The bank window
+# shows every bank bag's contents itself, so where the screen has no room
+# beside it, its bags open over it instead.
 #
 # The game only uses these for characters that have not saved their own
 # positions yet; a character's own UI file wins after that.

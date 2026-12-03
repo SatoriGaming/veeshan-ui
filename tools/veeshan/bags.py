@@ -36,6 +36,7 @@ def place(ini: str, name: str, x: int, y: int, screen: tuple[int, int], template
     if span is None:
         src = _section(ini, template)
         body = ini[src[0]:src[1]] if src else nl
+        body = re.sub(r"(?m)^(Width|Height)=.*\n", "", body)  # the template's size is not this window's
         if not body.endswith(nl):
             body += nl
         # A section's body starts at the "\n" of its header line, after any "\r".
@@ -75,8 +76,11 @@ def layout(
         out[f"BagInv{i}"] = pos
 
     top = min(inv[1] + inventory[1] + L["gap"], h - L["margin"] - bank[1])
-    out["BigBankWnd"] = out["BankWnd"] = (inv[0], top)
-    x = inv[0] + bank[0] + L["gap"]
+    left = max(0, min(inv[0], w - L["margin"] - bank[0]))  # a wide bank shifts left to stay on screen
+    out["BigBankWnd"] = out["BankWnd"] = (left, top)
+    x = left + bank[0] + L["gap"]
+    if x + pitch[0] > w - L["margin"]:
+        x = left  # no room beside the bank: its bags open over it (the bank shows their contents anyway)
     n = L["bank_bags"]
     columns = min(L["bank_columns"], room(x))
     while columns < room(x) and top + -(-n // columns) * pitch[1] > h - L["margin"]:
