@@ -42,12 +42,16 @@ def test_bag_slots_and_contents_are_pieces_of_the_window_itself():
             assert not any(piece in boxes for piece in _pieces(xml, box)), box
 
 
-def test_everything_fits_the_fixed_width():
+def test_everything_fits_the_full_width_and_a_narrower_window_scrolls():
+    """Bags can't reflow, so a bank dragged narrower or shorter scrolls to what it hides."""
     for name, p, _ in BANKS:
         d, xml = _bank(name)
         screen = _element(xml, d["window"])
         width = shapes.window_size(xml, d["window"])[0]
-        assert f"<MinHSize>{width}</MinHSize>" in screen and f"<MaxHSize>{width}</MaxHSize>" in screen
+        assert f"<MaxHSize>{width}</MaxHSize>" in screen
+        assert int(re.search(r"<MinHSize>(\d+)</MinHSize>", screen).group(1)) < width
+        for axis in "HV":
+            assert f"<Style_{axis}Scroll>true</Style_{axis}Scroll>" in screen, name
         inner = width - 2 * d["frame"]
         rights = [int(r) for r in re.findall(r"<RightAnchorOffset>(\d+)</RightAnchorOffset>", xml)]
         boxes = [int(x) + int(w) for x, w in re.findall(

@@ -5,7 +5,7 @@
   The controls stack in a column down the left. To their right each bag is a column:
   its slot, then a TileLayoutBox of its contents (InvSlots addressed
   "inventory/Bank <bag>/<slot>"); the game hides the slots a bag doesn't have.
-  The width is fixed; the height can be dragged to show more of big bags.
+  Drag it narrower or shorter and it scrolls to the bags it hides.
 
   Bags can't reflow: InvSlots only showed as direct pieces of the window or
   of a TileLayoutBox that is one. Inside a nested Screen, or a TileLayoutBox
@@ -112,10 +112,8 @@
 		</DecalSize>
 {%- endif %}
 {%- if template == "BDT_FindItem" %}
-		<TextAlignCenter>false</TextAlignCenter>
+		<TextAlignCenter>true</TextAlignCenter>
 		<TextAlignVCenter>true</TextAlignVCenter>
-		<TextOffsetX>21</TextOffsetX>
-		<TextOffsetY>1</TextOffsetY>
 {%- endif %}
 		<Template>{{ template }}</Template>
 	</Button>
@@ -201,7 +199,7 @@
 			<CX>{{ inner_w + 2 * d.frame }}</CX>
 			<CY>{{ chrome + [side_h, bags_h] | max + d.pad }}</CY>
 		</Size>
-		<MinHSize>{{ inner_w + 2 * d.frame }}</MinHSize>
+		<MinHSize>{{ bags_x + d.min_bags * pitch - d.bag_gap + d.pad + 2 * d.frame }}</MinHSize>
 		<MaxHSize>{{ inner_w + 2 * d.frame }}</MaxHSize>
 		<MinVSize>{{ side_h + d.pad }}</MinVSize>
 		<MaxVSize>{{ bags_y + contents_y + column_h + d.pad }}</MaxVSize>
@@ -214,6 +212,10 @@
 		<Style_Minimizebox>true</Style_Minimizebox>
 		<Style_Border>true</Style_Border>
 		<Style_Sizable>true</Style_Sizable>
+		<Style_HScroll>true</Style_HScroll>
+		<Style_AutoHScroll>true</Style_AutoHScroll>
+		<Style_VScroll>true</Style_VScroll>
+		<Style_AutoVScroll>true</Style_AutoVScroll>
 		<Pieces>{{ P }}_BankerName</Pieces>
 {%- for i in range(4) %}
 		<Pieces>{{ P }}_Money{{ i }}</Pieces>
