@@ -2,14 +2,15 @@
   Veeshan Bank windows: the Shape source for BigBankWnd (bank.toml) and
   BankWnd (bank_small.toml), which differ in element prefix and bag counts.
 
-  Two fixed rows on top (money, then buttons) set the narrowest width. Below,
-  the bags reflow as the window is resized: each bag is a TileLayoutBox (its
-  slot between two spacers, then its contents, InvSlots addressed
-  "inventory/Bank <bag>/<slot>"), and a wrapping, scrolling TileLayoutBox
-  tiles the bags. The game hides the slots a bag doesn't have.
+  Two fixed rows on top: money, then buttons. Below, each bag is a column:
+  its slot, then a TileLayoutBox of its contents (InvSlots addressed
+  "inventory/Bank <bag>/<slot>"); the game hides the slots a bag doesn't have.
+  The width is fixed; the height can be dragged to show more of big bags.
 
-  Bags must not go in sub-Screens: InvSlots inside a nested Screen never showed
-  in game (Daybreak never nests InvSlots that way either).
+  Bags can't reflow: InvSlots only showed as direct pieces of the window or
+  of a TileLayoutBox that is one. Inside a nested Screen, or a TileLayoutBox
+  inside another, they never appeared in game (Daybreak never nests them
+  either), so the columns sit at fixed places.
 
   Every Daybreak element keeps its item name and ScreenID.
 -#}
@@ -18,13 +19,14 @@
 {%- set colw = d.bag_columns * d.slot -%}
 {%- set cell_w = colw + 2 -%}
 {%- set contents_y = d.slot + d.gap -%}
-{%- set cell_h = contents_y + d.cell_rows * d.slot -%}
 {%- set cells = d.bank_bags + d.shared_bags -%}
+{%- set pitch = cell_w + d.bag_gap -%}
+{%- set column_h = (d.bag_slots // d.bag_columns) * d.slot -%}
 {%- set header_h = 2 * d.header + d.gap -%}
 {%- set row2 = d.pad + d.header + d.gap -%}
 {%- set bags_y = d.pad + header_h + d.gap -%}
-{%- set inner_w = 2 * d.pad + cells * cell_w + (cells - 1) * d.bag_gap + d.scrollbar -%}
-{%- set row_pitch = cell_h + d.row_gap -%}
+{%- set shared_x = d.pad + d.bank_bags * pitch + d.shared_gap -%}
+{%- set inner_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else d.pad + d.bank_bags * pitch - d.bag_gap) + d.pad -%}
 {%- set chrome = 2 * d.frame + d.title -%}
 {#- Daybreak always gives both MaxHSize and MaxVSize: with only one, the window vanished on resize. -#}
 
@@ -57,40 +59,34 @@
 	</InvSlot>
 {%- endmacro -%}
 
-{#- One bag: a TileLayoutBox whose first line is its slot between two spacers, then its contents. -#}
-{%- macro cell(box, slot_item, slot_type, kind, bag) -%}
-{%- set side = (cell_w - d.slot) // 2 %}
-{{ spacer(box ~ "_PadL", side, d.slot + d.gap) }}
-{{ slot(slot_item, slot_type) }}
-{{ spacer(box ~ "_PadR", cell_w - d.slot - side, d.slot + d.gap) }}
+{#- One bag: its slot, and its contents in a column below. -#}
+{%- macro cell(box, slot_item, slot_type, kind, bag, x) -%}
+{{ slot(slot_item, slot_type, x + (cell_w - d.slot) // 2, bags_y) }}
 {%- for s in range(d.bag_slots) %}
 {{ slot(box ~ "_Slot" ~ s, "inventory/" ~ kind ~ " " ~ bag ~ "/" ~ s) }}
 {%- endfor %}
 	<TileLayoutBox item="{{ box }}">
 		<ScreenID>{{ box }}</ScreenID>
-{{ size(cell_w, cell_h) }}
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>{{ x }}</X>
+			<Y>{{ bags_y + contents_y }}</Y>
+		</Location>
+		<Size>
+			<CX>{{ cell_w }}</CX>
+			<CY>{{ column_h }}</CY>
+		</Size>
 		<Style_Transparent>true</Style_Transparent>
 		<Spacing>0</Spacing>
 		<SecondarySpacing>0</SecondarySpacing>
 		<HorizontalFirst>true</HorizontalFirst>
 		<AnchorToTop>true</AnchorToTop>
 		<AnchorToLeft>true</AnchorToLeft>
-		<FirstPieceTemplate>false</FirstPieceTemplate>
-		<Pieces>{{ box }}_PadL</Pieces>
-		<Pieces>{{ slot_item }}</Pieces>
-		<Pieces>{{ box }}_PadR</Pieces>
+		<FirstPieceTemplate>true</FirstPieceTemplate>
 {%- for s in range(d.bag_slots) %}
 		<Pieces>{{ box }}_Slot{{ s }}</Pieces>
 {%- endfor %}
 	</TileLayoutBox>
-{%- endmacro -%}
-
-{%- macro spacer(item, w, h) -%}
-{{ "\t" }}<Label item="{{ item }}">
-		<ScreenID>{{ item }}</ScreenID>
-{{ size(w, h) }}
-		<Text></Text>
-	</Label>
 {%- endmacro -%}
 
 {%- macro button(item, sid, text, x, y, w, template="BDT_Normal", tooltip=None, decal=false, h=d.header) -%}
@@ -139,36 +135,6 @@
 	</Label>
 {%- endmacro -%}
 
-{%- macro tiles(item, top, bottom, bottom_to_top, spacing, secondary, pieces, scroll=false) -%}
-{{ "\t" }}<TileLayoutBox item="{{ item }}">
-		<ScreenID>{{ item }}</ScreenID>
-		<RelativePosition>true</RelativePosition>
-		<AutoStretch>true</AutoStretch>
-		<LeftAnchorToLeft>true</LeftAnchorToLeft>
-		<TopAnchorToTop>true</TopAnchorToTop>
-		<RightAnchorToLeft>false</RightAnchorToLeft>
-		<BottomAnchorToTop>{{ m.tf(bottom_to_top) }}</BottomAnchorToTop>
-		<LeftAnchorOffset>{{ d.pad }}</LeftAnchorOffset>
-		<TopAnchorOffset>{{ top }}</TopAnchorOffset>
-		<RightAnchorOffset>{{ d.pad }}</RightAnchorOffset>
-		<BottomAnchorOffset>{{ bottom }}</BottomAnchorOffset>
-		<Style_Transparent>true</Style_Transparent>
-{%- if scroll %}
-		<Style_VScroll>true</Style_VScroll>
-		<Style_AutoVScroll>true</Style_AutoVScroll>
-{%- endif %}
-		<Spacing>{{ spacing }}</Spacing>
-		<SecondarySpacing>{{ secondary }}</SecondarySpacing>
-		<HorizontalFirst>true</HorizontalFirst>
-		<AnchorToTop>true</AnchorToTop>
-		<AnchorToLeft>true</AnchorToLeft>
-		<FirstPieceTemplate>false</FirstPieceTemplate>
-{%- for p in pieces %}
-		<Pieces>{{ p }}</Pieces>
-{%- endfor %}
-	</TileLayoutBox>
-{%- endmacro -%}
-
 {%- set coins = ["Platinum", "Gold", "Silver", "Copper"] -%}
 {%- set buttons = [
   (P ~ "_ChangeButton", "ChangeButton", "Change", 60, "BDT_Normal", None),
@@ -179,9 +145,6 @@
   (P ~ "_TradeskillDepot", "TradeskillDepot", "Tradeskill Depot", 116, "BDT_Normal", "Click on this button to open your personal Tradeskill Depot."),
   (P ~ "_DoneButton", "DoneButton", "Done", 60, "BDT_Normal", None),
 ] -%}
-{%- set bag_cells = [] -%}
-{%- for b in range(d.bank_bags) %}{% set _ = bag_cells.append("TileLayoutBox:" ~ P ~ "_Bag" ~ b) %}{% endfor -%}
-{%- for b in range(d.shared_bags) %}{% set _ = bag_cells.append("TileLayoutBox:" ~ P ~ "_SharedBag" ~ b) %}{% endfor -%}
 <?xml version="1.0" encoding="us-ascii"?>
 <XML ID="EQInterfaceDefinitionLanguage">
 	<Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes" />
@@ -213,21 +176,19 @@
 {%- set x.v = x.v + w + d.button_gap %}
 {%- endfor %}
 {%- set buttons_w = x.v - d.button_gap + d.pad %}
-{%- set min_w = [money_w, buttons_w] | max + 2 * d.frame %}
 	<!-- Row widths: money {{ money_w }}, buttons {{ buttons_w }} -->
 
-	<!-- Bags: one cell each, wrapping onto further rows; the area scrolls -->
+	<!-- Bags: a column each, bank then shared bank -->
 {%- for b in range(d.bank_bags) %}
-{{ cell(P ~ "_Bag" ~ b, P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, "Bank", b) }}
+{{ cell(P ~ "_Bag" ~ b, P ~ "_BankSlot" ~ b, "inventory/Bank " ~ b, "Bank", b, d.pad + b * pitch) }}
 {%- endfor %}
 {%- for b in range(d.shared_bags) %}
-{{ cell(P ~ "_SharedBag" ~ b, P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, "SharedBank", b) }}
+{{ cell(P ~ "_SharedBag" ~ b, P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, "SharedBank", b, shared_x + b * pitch) }}
 {%- endfor %}
 {#- Shared slots the window keeps but does not show, as Daybreak's BankWnd does. #}
 {%- for b in range(d.shared_bags, d.shared_slots) %}
 {{ slot(P ~ "_SharedBankSlot" ~ b, "inventory/SharedBank " ~ b, px=0) }}
 {%- endfor %}
-{{ tiles(P ~ "_Bags", bags_y, d.pad, false, d.bag_gap, d.row_gap, bag_cells, scroll=true) }}
 
 	<Screen item="{{ d.window }}">
 		<RelativePosition>false</RelativePosition>
@@ -237,12 +198,12 @@
 		</Location>
 		<Size>
 			<CX>{{ inner_w + 2 * d.frame }}</CX>
-			<CY>{{ chrome + bags_y + cell_h + d.pad }}</CY>
+			<CY>{{ chrome + bags_y + contents_y + d.rows_shown * d.slot + d.pad }}</CY>
 		</Size>
-		<MinHSize>{{ min_w }}</MinHSize>
+		<MinHSize>{{ inner_w + 2 * d.frame }}</MinHSize>
 		<MaxHSize>{{ inner_w + 2 * d.frame }}</MaxHSize>
 		<MinVSize>{{ bags_y + d.slot + d.pad }}</MinVSize>
-		<MaxVSize>{{ bags_y + d.max_rows * row_pitch + d.pad }}</MaxVSize>
+		<MaxVSize>{{ bags_y + contents_y + column_h + d.pad }}</MaxVSize>
 		<Text>Bank</Text>
 		<Style_Transparent>false</Style_Transparent>
 		<DrawTemplate>WDT_Rounded</DrawTemplate>
@@ -261,7 +222,14 @@
 {%- endfor %}
 		<Pieces>{{ P }}_SharedBankLabel</Pieces>
 		<Pieces>{{ P }}_SharedMoney0</Pieces>
-		<Pieces>TileLayoutBox:{{ P }}_Bags</Pieces>
+{%- for b in range(d.bank_bags) %}
+		<Pieces>{{ P }}_BankSlot{{ b }}</Pieces>
+		<Pieces>{{ P }}_Bag{{ b }}</Pieces>
+{%- endfor %}
+{%- for b in range(d.shared_bags) %}
+		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
+		<Pieces>{{ P }}_SharedBag{{ b }}</Pieces>
+{%- endfor %}
 {%- for b in range(d.shared_bags, d.shared_slots) %}
 		<Pieces>{{ P }}_SharedBankSlot{{ b }}</Pieces>
 {%- endfor %}
