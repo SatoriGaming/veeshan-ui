@@ -22,6 +22,10 @@ pad = 4              # page edge to the slots
 slot = 40
 pitch = 42           # slot to slot
 gap = 8              # slots to the stats
+bottom_pad = 10      # under the bottom row of slots, above the coin row's line
+bag_spacing = 3      # Daybreak's gap between the two bag columns
+pet_pad = 8          # Pet page: Daybreak's margin
+pet_column = 175     # Pet page: one stat column
 stats_width = 356    # two 175px columns and Daybreak's 6px between them
 rows = 14            # rows in the main stats box (Daybreak: 14 = 230px)
 row = 16             # one stats row: 14px and Daybreak's 2px spacing
