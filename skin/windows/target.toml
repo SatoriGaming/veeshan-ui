@@ -5,7 +5,7 @@
 #   │ a Ring of Scale sentry ███████████████████  43 │  name drawn in the HP bar
 #   │ Ice Comet ████ mana ███████████████████████ 80 │  casting bar over mana
 #   │ ████████████ endurance ████████████████████ 95 │
-#   │ ◆ Brannoc ████████████████  60 WAR          71 │  target's target
+#   │ ◆ 60 WAR - Brannoc ███████████████████████  71 │  target's target
 #   └ 12%            Brannoc                     88% ┘  aggro
 
 [shape]
@@ -31,6 +31,8 @@ hp_font = 5          # HP percent
 meta_font = 3        # level and class
 bar_font = 4
 tot_font = 3
+tot_level_width = 16 # target's target level, right-aligned
+tot_class_width = 64 # its class, right-aligned against the dash before the name
 name_dy = 3          # text offsets from the top of each bar, to centre it
 hp_dy = 2
 bar_dy = 1

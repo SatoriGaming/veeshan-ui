@@ -1,7 +1,7 @@
 # Player window (M3): every PlayerWindow Variant from one template,
 # skin/windows/player.xml.j2 (ADR-0001). Sizes are client pixels.
 #
-#   ┌ Name ............. 50 SHM/MNK/NEC    00:30 ● ┐  header
+#   ┌ Name ............ ✉ 00:30  50 SHM/MNK/NEC ● ┐  header
 #   │ HP ███████████████████████ 4069 / 4069   100 │  pet HP along the bottom edge
 #   │ Mana ███████████████████ 6385 / 6385     100 │  casting bar over it, mana tick under
 #   │ Endurance ██████████████ 3088 / 3088     100 │  swing timers under
@@ -27,7 +27,10 @@ hp_height = 20
 bar_height = 20      # mana and endurance (same as HP)
 thin_height = 5      # XP and AA
 split = 160          # where the XP bar ends and AA begins
-name_right = 150     # where the name ends and level/class begin
+name_right = 140     # where the name ends
+level_width = 20     # level and class sit right-aligned just left of the combat state dot
+class_width = 76     # room for a three-class title (SHM/MNK/NEC)
+meta_gap = 4         # between the dot, class, level and combat timer
 tag_width = 64       # "HP", "Mana", "Endurance"
 percent_width = 36
 name_font = 3

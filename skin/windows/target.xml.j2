@@ -111,7 +111,13 @@
 {{ m.gauge("Target_Fatigue", "Target_Fatigue", 188, c.endurance, 1, en_t, 1, en_b) }}
 {{ m.label("Target_FatigueLabel", "Target_FatigueLabel", 1013, d.bar_font, c.value, "100", pct, en_t + d.bar_dy, 4, en_b, lt=false, align="right") }}
 
-	<!-- Target's target: indicator, HP with name, level and class, percent. -->
+	<!-- Target's target: indicator, then on its HP bar level, class, a dash and
+	     the name, then the percent. The UI can't measure the name, so level and
+	     class go first; the class is right-aligned so the dash always meets it. -->
+{%- set tt_x = d.tot_height + 3 -%}
+{%- set tl_l = tt_x + 3 -%}{%- set tl_r = tl_l + d.tot_level_width -%}
+{%- set tc_l = tl_r + 4 -%}{%- set tc_r = tc_l + d.tot_class_width -%}
+{%- set td_l = tc_r + 3 -%}{%- set td_r = td_l + 6 -%}
 	<Ui2DAnimation item="TT_Indicator">
 		<Cycle>true</Cycle>
 		<Frames>
@@ -143,9 +149,10 @@
 		</Size>
 		<Animation>TT_Indicator</Animation>
 	</StaticAnimation>
-{{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, d.tot_height + 3, tt_t, 1, tt_b, text_x=3, text_y=d.tot_dy, font=d.tot_font, text_col=c.value) }}
-{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.value, "", 156, tt_t + 2, 132, tt_b, lt=false, align="right") }}
-{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.value, "", 128, tt_t + 2, pct + 4, tt_b, lt=false) }}
+{{ m.gauge("TTargetOfTarget_HP", "TTargetOfTarget_HP", 27, c.tot_hp, tt_x, tt_t, 1, tt_b, text_x=td_r + 4 - tt_x, text_y=d.tot_dy, font=d.tot_font, text_col=c.value) }}
+{{ m.label("ToT_Level", "ToT_Level", 1003, 2, c.value, "", tl_l, tt_t + 2, tl_r, tt_b, rl=true, align="right") }}
+{{ m.label("ToT_Class", "ToT_Class", 1002, 2, c.value, "", tc_l, tt_t + 2, tc_r, tt_b, rl=true, align="right") }}
+{{ m.label("ToT_Dash", "ToT_Dash", 0, d.tot_font, c.value, "-", td_l, tt_t + d.tot_dy, td_r, tt_b, rl=true, align="center") }}
 {{ m.label("TTargetOfTarget_HPLabel", "TTargetOfTarget_HPLabel", 120, d.tot_font, c.value, "", pct, tt_t + d.tot_dy, 4, tt_b, lt=false, align="right") }}
 
 	<!-- Aggro: your share on the left, the next highest on the right. -->
@@ -248,7 +255,7 @@
 {%- for p in ["Target_AggroPctPlayerLabel", "Target_AggroNameSecondaryLabel", "Target_AggroPctSecondaryLabel",
               "Target_HP", "Target_HP_NameOnly", "Target_HPLabel", "Target_HPPercLabel",
               "TTargetOfTarget_HP", "TTargetOfTarget_HPLabel", "TT_Indicator",
-              "Target_Class", "Target_Level", "ToT_Class", "ToT_Level",
+              "Target_Class", "Target_Level", "ToT_Class", "ToT_Level", "ToT_Dash",
               "Target_Mana", "Target_MPNumbers", "Castspell_Gauge", "Castspell_Name",
               "Target_Fatigue", "Target_FatigueLabel"] %}
 		<Pieces>{{ p }}</Pieces>

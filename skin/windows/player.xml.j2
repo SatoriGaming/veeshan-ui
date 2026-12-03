@@ -114,14 +114,18 @@
 	</Ui2DAnimation>
 {%- endfor %}
 
-	<!-- Header: name, level and class, then status icons on the right. -->
+	<!-- Header: name on the left; level and class on the right, just left of the
+	     combat state dot; the combat timer and mail icons left of them. -->
+{%- set class_r = 14 + d.meta_gap -%}{%- set class_l = class_r + d.class_width -%}
+{%- set level_r = class_l + d.meta_gap -%}{%- set level_l = level_r + d.level_width -%}
+{%- set timer_r = level_l + d.meta_gap -%}{%- set timer_l = timer_r + 34 -%}
 {{ m.label("PW_VName", "PW_VName", 1, d.name_font, c.name, "Playername", 3, 0, d.name_right, d.header, rl=true) }}
-{{ m.label("PW_Level", "LevelLabel", 2, d.meta_font, c.meta, "60", d.name_right + 2, 1, d.name_right + 22, d.header, rl=true, align="right") }}
-{{ m.label("PW_Class", "PW_Class", 3, d.meta_font, c.meta, "Shadow Knight", d.name_right + 26, 1, 52, d.header) }}
+{{ m.label("PW_Level", "LevelLabel", 2, d.meta_font, c.meta, "60", level_l, 1, level_r, d.header, align="right", lt=false) }}
+{{ m.label("PW_Class", "PW_Class", 3, d.meta_font, c.meta, "Shadow Knight", class_l, 1, class_r, d.header, align="right", lt=false) }}
 	<Gauge item="Player_CombatTimer">
 		<ScreenID>Player_CombatTimer</ScreenID>
 	</Gauge>
-{{ m.label("Player_CombatTimerLabel", "Player_CombatTimerLabel", 137, 1, c.good, "00:30", 50, 2, 16, d.header - 2, lt=false, align="right") }}
+{{ m.label("Player_CombatTimerLabel", "Player_CombatTimerLabel", 137, 1, c.good, "00:30", timer_l, 2, timer_r, d.header - 2, lt=false, align="right") }}
 	<Button item="PW_CombatStateAnim">
 		<ScreenID>PW_CombatStateAnim</ScreenID>
 		<Style_Transparent>false</Style_Transparent>
@@ -133,9 +137,9 @@
 {{ m.at(14, 1, 1, 14, lt=false) }}
 	</Button>
 {%- for item, tip, anim, l, r in [
-      ("PW_NewMailIcon", "You have unread mail in your inbox.", "A_NewMailIcon", 66, 51),
-      ("PW_ParcelsIcon", "You have parcel deliveries.", "A_ParcelsIcon", 81, 66),
-      ("PW_ParcelsOverLimitIcon", "You are over your parcel limit! Retrieve the excess ones soon or risk losing them!", "A_ParcelsOverLimitIcon", 81, 66)] %}
+      ("PW_NewMailIcon", "You have unread mail in your inbox.", "A_NewMailIcon", timer_l + 15, timer_l),
+      ("PW_ParcelsIcon", "You have parcel deliveries.", "A_ParcelsIcon", timer_l + 30, timer_l + 15),
+      ("PW_ParcelsOverLimitIcon", "You are over your parcel limit! Retrieve the excess ones soon or risk losing them!", "A_ParcelsOverLimitIcon", timer_l + 30, timer_l + 15)] %}
 	<Button item="{{ item }}">
 		<ScreenID>{{ item }}</ScreenID>
 		<Style_Transparent>true</Style_Transparent>
@@ -277,7 +281,7 @@
 {%- for item, l, t, r, b, rl, lt in [
       ("PWDragBox1", 0, sub_t + d.frame, d.name_right + d.frame, sub_t + d.frame + d.header, true, true),
       ("PWDragBox2", 0, sub_t + d.frame + xp_t, 0, sub_t + d.frame + st_b, false, true),
-      ("PWDragBox3", d.name_right + d.frame, sub_t + d.frame, 82 + d.frame, sub_t + d.frame + d.header, false, true)] %}
+      ("PWDragBox3", timer_l + d.frame, sub_t + d.frame, class_r + d.frame, sub_t + d.frame + d.header, false, false)] %}
 	<DragBox item="{{ item }}">
 		<ScreenID>{{ item }}</ScreenID>
 		<BackgroundTextureTint>
