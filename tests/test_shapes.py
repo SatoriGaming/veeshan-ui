@@ -125,8 +125,8 @@ def test_min_height_excludes_the_window_frame():
             xml = shapes.render(SKIN, shape, TOKENS, n)
             for screen in re.findall(r"<Screen item=.*?</Screen>", xml, re.S):
                 min_v = re.search(r"<MinVSize>(\d+)</MinVSize>", screen)
-                if not min_v:
-                    continue
+                if not min_v or "<MaxVSize>" not in screen:
+                    continue  # scrolling windows: any height down to MinVSize
                 cy = int(re.search(r"<Size>\s*<CX>\d+</CX>\s*<CY>(\d+)</CY>", screen).group(1))
                 template = re.search(r"<DrawTemplate>(\w+)</DrawTemplate>", screen).group(1)
                 border = chrome.get(template, transparent if "Transparent" in template else None)

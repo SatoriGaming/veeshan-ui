@@ -1,0 +1,51 @@
+# Extended Target window (M3): skin/windows/xtarget.xml.j2. Daybreak ships one Variant.
+#
+#   ┌────────── Extended Targets ──────────┐
+#   │ ◆  a gnoll pup                       │  role icon, name
+#   │ 12 ██████████████████████████  71 % │  aggro %, HP with its percent
+#   │    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬ │  mana (casting draws over it)
+#   │    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬ │  endurance
+#   │ ...                                  │  23 slots; the window scrolls
+#   └──────────────────────────────────────┘
+
+[shape]
+template = "xtarget.xml.j2"
+file = "EQUI_ExtendedTargetWnd{n}.xml"
+
+[design]
+window = "ExtendedTargetWnd"
+width = 200          # Daybreak: 147
+min_width = 140
+rows = 6             # slots shown at the default height
+frame = 4
+title = 16
+stride = 38          # one slot, top to top (Daybreak: 34)
+left = 26            # bars start after the role icon and aggro column
+name_height = 15
+name_font = 3
+hp_height = 14
+hp_font = 3
+hp_dy = 0
+mana_height = 3
+end_height = 2
+aggro_font = 2
+
+# Daybreak's EQTypes per slot (0-22); slots 20-22 jump to later numbers.
+eq_hp     = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 151, 152, 153]
+eq_mana   = [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 161, 162, 163]
+eq_cast   = [189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211]
+eq_end    = [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 171, 172, 173]
+eq_pct    = [151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 361, 362, 363]
+eq_aggro  = [314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 391, 392, 393]
+
+[colors]
+name = "text.body"
+value = "text.cool"
+aggro = "gauge.aggro"
+hp = "gauge.hp"
+mana = "gauge.mana"
+casting = "gauge.casting"
+endurance = "gauge.endurance"
+
+[variants]
+0 = {}
