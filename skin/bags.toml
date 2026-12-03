@@ -19,6 +19,6 @@ margin = 20              # keep this far from the screen's right and bottom edge
 gap = 6                  # between a window and its bags, and between window and bank
 pitch_x = 100            # one bag column: a 10-slot bag is 96px wide
 pitch_y = 200            # one bag row: a 10-slot bag is 194px tall
-inventory_bags = 10      # BagInv1-10
+inventory_bags = 12      # BagInv1-12: players have up to 12 bag slots
 bank_bags = 24           # BagBank1-24
 bank_columns = 8         # bank bags per row, widened if the rows would not fit

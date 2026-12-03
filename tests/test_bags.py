@@ -2,7 +2,7 @@ from veeshan.bags import layout, place
 
 SPEC = {"layout": {
     "left": 0.05, "top": 0.10, "margin": 20, "gap": 6, "pitch_x": 100, "pitch_y": 200,
-    "inventory_bags": 10, "bank_bags": 24, "bank_columns": 8,
+    "inventory_bags": 12, "bank_bags": 24, "bank_columns": 8,
 }}
 INV, BANK = (509, 495), (287, 390)
 
