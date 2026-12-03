@@ -86,6 +86,10 @@ _Avoid_: tweak, patch, nudge
 Where each inventory and bank bag's window first opens, arranged so that opening every bag gives a tidy grid beside the inventory or bank. It applies only until a character saves positions of its own.
 _Avoid_: bag grid, big bag
 
+**Combat Overlay**:
+A thin strip meant for the middle of the screen during a fight, showing the target's health, the target's cast bar and the player's aggro, so they need not look to the screen's corners. It is the game's Aggro Meter window, redrawn.
+_Avoid_: HUD, aggro meter (the overlay shows more than aggro)
+
 **Control Look**:
 The colors one kind of control (button, symbol, checkbox, scrollbar thumb) takes in each of its states: normal, mouse-over, pressed or checked, and disabled.
 _Avoid_: button theme, control skin
