@@ -178,6 +178,19 @@ def tint(original: Image.Image, color: RGB) -> Image.Image:
     return out
 
 
+def draw_well(original: Image.Image, look: dict) -> Image.Image:
+    """An item slot: Daybreak's clear slot with a 1px rim and an optional pale label
+    ("Head", "Ear"), given a solid fill, our rim color and our label color.
+    """
+    out = Image.new("RGBA", original.size)
+    fill, line, text = (_rgba(look[k]) for k in ("fill", "line", "text"))
+    out.putdata([
+        fill if a == 0 else (text if (r + g + b) / 3 > 128 else line)
+        for r, g, b, a in original.getdata()
+    ])
+    return out
+
+
 def draw_thumb(w: int, h: int, part: str, look: dict) -> Image.Image:
     """One slice of a scrollbar thumb: a bar 2px in from each long side, rounded at its ends."""
     horizontal = part in ("left", "right") or (part == "middle" and w < h)
@@ -328,6 +341,8 @@ def render(src: Source, rule: Rule, looks: dict) -> Image.Image:
         return draw_glyph(src.w, src.h, src.content, rule.shape or "", look["color"])
     if rule.draw == "tint":
         return tint(src.image, look["color"])
+    if rule.draw == "well":
+        return draw_well(src.image, look)
     if rule.draw == "thumb":
         part = (rule.shape or "").lower()
         return draw_thumb(src.w, src.h, part, look)

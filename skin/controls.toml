@@ -15,6 +15,7 @@
 #         slider_thumb  knob (button colors) plus the groove after it
 #         slider_fill   filled part of a slider: gradient from..to in the groove
 #         slider_track  empty groove (slider end caps)
+#         well    item slot: Daybreak's rim and label kept, recolored, on a solid fill
 #
 # Animations are read from EQUI_Animations.xml and from these windows' own files:
 files = ["EQUI_HotButtonWnd.xml"]
@@ -57,6 +58,11 @@ normal        = { fill = "surface.sunken", line = "border.muted",     inner = "b
 flyby         = { fill = "surface.sunken", line = "border.highlight", inner = "border.mid" }
 pressed       = {                          line = "border.highlight", inner = "border.highlight" }
 pressed_flyby = {                          line = "text.heading",     inner = "border.highlight" }
+
+# Item slots (inventory, bags, bank): a dark well with a bronze rim, like the
+# hotbar buttons; the equipment slots' labels in muted parchment.
+[look.well]
+normal = { fill = "surface.sunken", line = "border.muted", text = "text.muted" }
 
 [look.line]
 normal = { color = "border.muted" }
@@ -160,3 +166,10 @@ match = '^A_HotButton\d+(Normal|Flyby|Pressed|PressedFlyby)$'
 draw = "button"
 look = "slot"
 
+
+# Item slots: the plain one (bags, bank, hotbars' items) and the labelled
+# equipment slots of the inventory window.
+[[piece]]
+match = '^A_(RecessedBox|Inv(AboutBody|Ammo|Arms|Charm|Chest|Ear|Face|Feet|Hands|Head|Legs|Neck|PowerSource|Primary|Range|Ring|Secondary|Shoulders|Waist|Wrist))$'
+draw = "well"
+look = "well"

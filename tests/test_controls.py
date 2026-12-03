@@ -123,3 +123,14 @@ def test_animations_in_window_files_are_drawn_and_repointed_without_redeclaring(
     assert list(plan(tmp_path, rules, looks, ("EQUI_Animations.xml", "EQUI_Wnd.xml"))) == ["A_BtnNormal"]
     out = repoint(ANIMS, {"A_BtnNormal": (30, 2)}, (256, 512), declare=False)
     assert f"<Texture>{ATLAS}</Texture>" in out and f'<TextureInfo item="{ATLAS}">' not in out
+
+
+def test_well_fills_the_slot_and_recolors_rim_and_label():
+    from veeshan.controls import draw_well
+
+    original = Image.new("RGBA", (6, 6), (43, 43, 48, 0))
+    original.putpixel((0, 0), (61, 61, 61, 255))      # rim
+    original.putpixel((2, 2), (255, 255, 255, 255))   # label
+    im = draw_well(original, {"fill": FILL, "line": LINE, "text": MARK})
+    assert im.getpixel((0, 0))[:3] == LINE and im.getpixel((2, 2))[:3] == MARK
+    assert im.getpixel((4, 4)) == FILL + (255,)
