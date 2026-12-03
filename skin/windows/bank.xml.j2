@@ -17,6 +17,7 @@
 {%- set inner_w = (shared_x + d.shared_bags * pitch - d.bag_gap if d.shared_bags else bank_end) + d.pad -%}
 {%- set P = d.prefix -%}
 {%- set chrome = 2 * d.frame + d.title -%}
+{#- Daybreak always gives both MaxHSize and MaxVSize: with only one, the window vanished on resize. -#}
 {%- set btn_y = d.pad + 2 -%}
 {%- set btn_b = d.pad + d.header - 2 -%}
 
@@ -159,7 +160,8 @@
 		</Size>
 		<MinHSize>{{ d.min_width }}</MinHSize>
 		<MaxHSize>{{ inner_w + 2 * d.frame }}</MaxHSize>
-		<MinVSize>{{ bags_y }}</MinVSize>
+		<MinVSize>{{ bags_y + d.slot }}</MinVSize>
+		<MaxVSize>{{ bags_y + column_h + d.pad }}</MaxVSize>
 		<Text>Bank</Text>
 		<Style_Transparent>false</Style_Transparent>
 		<DrawTemplate>WDT_Rounded</DrawTemplate>

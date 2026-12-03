@@ -71,7 +71,7 @@ def rearrange(text: str, d: dict) -> str:
     side = max(len(d["left"]), len(d["right"]))
     stats_x = pad + slot + gap
     right_x = stats_x + d["stats_width"] + gap
-    page_w = right_x + slot + pad
+    page_w = right_x + slot + d["right_pad"]
 
     # Stat groups down the middle: Daybreak's three boxes, one under the other.
     row, gg = d["row"], d["group_gap"]

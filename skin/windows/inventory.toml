@@ -19,6 +19,7 @@ files = ["EQUI_InventoryWindow.xml", "EQUI_InventoryWindow1.xml", "EQUI_Inventor
 
 [design]
 pad = 4              # page edge to the slots
+right_pad = 10       # right page edge to the slots: the page frame takes ~6px there
 slot = 40
 pitch = 42           # slot to slot
 gap = 8              # slots to the stats

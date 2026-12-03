@@ -115,6 +115,8 @@ def test_profiles_carry_our_window_sizes():
 def test_min_height_excludes_the_window_frame():
     """MinVSize measures inside the frame and title bar; the client adds them on top.
 
+    So it can be at most the window's height less the frame: a window may open taller than its minimum.
+
     A MinVSize equal to the whole window's height left the casting bar about 24px
     taller than designed in game, with no way to drag it shorter.
     """
@@ -131,4 +133,4 @@ def test_min_height_excludes_the_window_frame():
                 template = re.search(r"<DrawTemplate>(\w+)</DrawTemplate>", screen).group(1)
                 border = chrome.get(template, transparent if "Transparent" in template else None)
                 assert border is not None, f"{shape.name} {n}: unknown frame {template}"
-                assert int(min_v.group(1)) == cy - border, f"{shape.name} Variant {n}"
+                assert int(min_v.group(1)) <= cy - border, f"{shape.name} Variant {n}"

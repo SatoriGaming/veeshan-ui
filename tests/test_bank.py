@@ -31,3 +31,11 @@ def test_each_bag_shows_its_contents_by_slot_address():
             assert f"<EQType>inventory/Bank {b}/59</EQType>" in xml
             assert f"<Pieces>{prefix}_Bag{b}</Pieces>" in xml
         assert f"inventory/Bank {bags}/" not in xml
+
+
+def test_a_sizable_bank_sets_both_maximums():
+    """Daybreak always sets MaxHSize and MaxVSize together; with only MaxHSize the bank vanished on resize."""
+    for name in ["bank", "bank_small"]:
+        shape, xml = _bank(name)
+        screen = re.search(r"<Screen item=.*?</Screen>", xml, re.S).group(0)
+        assert "<MaxHSize>" in screen and "<MaxVSize>" in screen, name
