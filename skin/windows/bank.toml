@@ -1,15 +1,17 @@
-# Big bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its contents
-# at once, Aya-style: the bag slots run across the top and each bag's items
-# hang below it in a short column. The game shows only as many slots as the
-# bag holds, so a 10-slot bag makes a short column and an empty bag slot none.
+# Big bank window (M3): skin/windows/bank.xml.j2. Every bank bag shows its
+# contents at once, Aya-style: each bag is a cell, its slot on top and its
+# items in a short column below. The game shows only as many slots as the bag
+# holds, so a 10-slot bag makes a short column and an empty bag slot none.
 #
-#   ┌──────────────────────────────────── Bank ─────────────────────────────────────┐
-#   │ Banker  ◎pp ◎gp ◎sp ◎cp Change  Auto-Bank  Find Item ... Done    Shared ◎pp     │
-#   │  [0]  [1]  [2]  [3]  ...  [23]                               [S0] ... [S5]     │
-#   │  ▪▪   ▪▪   ▪▪   ▪▪        ▪▪                                  ▪▪       ▪▪      │
-#   │  ▪▪   ▪▪   ▪▪             ▪▪                                  ▪▪               │
-#   │  ...                                                                           │
-#   └────────────────────────────────────────────────────────────────────────────────┘
+#   ┌──────────────────────────────── Bank ─────────────────────────────────┐
+#   │ Banker ◎pp ◎gp ◎sp ◎cp Change Auto-Bank Find Item ... Done Shared ◎pp │
+#   │  [0]  [1]  [2]  [3]  ...  [23]  [S0] ... [S5]                         │
+#   │  ▪▪   ▪▪   ▪▪   ▪▪        ▪▪    ▪▪       ▪▪                           │
+#   │  ▪▪   ▪▪   ▪▪             ▪▪    ▪▪                                    │
+#   └───────────────────────────────────────────────────────────────────────┘
+#
+# Made narrower, the buttons wrap onto a second line and the bags onto more
+# rows; the bag area scrolls when the rows don't fit.
 #
 # Element names and ScreenIDs are Daybreak's, so the game wires them as before.
 # bank_small.toml renders the same template as BankWnd, the bank most bankers open.
@@ -25,20 +27,23 @@ shroud_text = "Shroud Bank"
 frame = 4
 title = 16
 pad = 4
-gap = 4              # between the button row, the bag slots and the columns
+gap = 4              # between the button row and the bags, and under each bag slot
 slot = 30            # one item slot (Daybreak's bank slots: 40)
 bag_columns = 2      # slots across in each bag's column
 bag_slots = 60       # slots defined per bag; the game hides the ones a bag lacks
 bag_gap = 6          # between neighbouring bag columns
-rows_shown = 6       # default height: a 12-slot bag whole; drag taller for bigger bags
-min_width = 400      # drag narrower to hide the right-hand bags
+cell_rows = 10       # rows of items under each bag: a 20-slot bag whole
+max_rows = 3         # rows of bags the window can grow tall enough to show
+row_gap = 8          # between rows of bags when the window is narrow
+scrollbar = 16       # room for the bag area's scrollbar
+header_rows = 2      # the button row can wrap onto a second line
+min_width = 660      # narrowest: the buttons (and shared bank money) still fit on two lines
 bank_bags = 24
 shared_bags = 6      # shown, each with its contents
 shared_slots = 6     # defined; any past shared_bags are kept hidden
-shared_gap = 16      # between the last bank bag and the shared bank
 header = 24          # button row
-name_width = 150     # banker name
-coin_width = 85
+name_width = 110     # banker name
+coin_width = 76
 button_gap = 4
 font = 2             # header buttons and labels
 
