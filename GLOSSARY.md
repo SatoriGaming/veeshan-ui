@@ -37,7 +37,7 @@ One of several numbered alternative layouts of the same Window (e.g. `PlayerWind
 _Avoid_: version, style, alt
 
 **Resolution Profile**:
-A per-resolution layout file that sets Window positions, alpha and Variant choices. Veeshan UI targets 4K (primary), 1440 and 1080.
+A per-resolution layout file that sets Window positions, alpha and Variant choices. Veeshan UI targets 1440 (primary: a 3440×1440 ultrawide uses the same profile as 2560×1440), 4K and 1080.
 _Avoid_: layout ini, resolution
 
 **Shape**:

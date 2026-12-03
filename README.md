@@ -23,7 +23,7 @@ Every release notes the **Baseline** (the Daybreak Game Release) it was built on
 | **M1 — Design Tokens** | The Veeshan palette and a visual preview |
 | **M2 — Global restyle** | Every window takes on the Veeshan look |
 | **M3 — Redesigned Windows** | New layouts for unit frames, buffs, casting, inventory and more |
-| **M4 — Resolution Profiles** | 4K, 1440 and 1080 layouts, and **v1.0.0** |
+| **M4 — Resolution Profiles** | 1440 (incl. ultrawide), 4K and 1080 layouts, and **v1.0.0** |
 
 ## Developing
 
