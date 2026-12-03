@@ -9,7 +9,6 @@ from pathlib import Path
 from . import buffs, shapes
 from .bags import apply_bags
 from .inventory import apply_inventory
-from .mapwnd import apply_map
 from .controls import apply_controls
 from .frames import apply_frames
 from .layout import apply_layout
@@ -63,7 +62,6 @@ def build(repo: Repo, out: Path | None = None) -> Path:
         apply_layout(repo.skin / "layout.toml", out)
     if (repo.skin / "windows" / "inventory.toml").exists():
         apply_inventory(repo.skin / "windows" / "inventory.toml", out)
-    apply_map(out)
     if (repo.skin / "bags.toml").exists():
         apply_bags(repo.skin / "bags.toml", out)
 
