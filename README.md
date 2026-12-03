@@ -2,7 +2,22 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
-> **Status: early development (M0).** The current build is Daybreak's stock `default_modern` skin repackaged under the Veeshan name, which proves the build pipeline works. The Veeshan look arrives in later milestones (see [Roadmap](#roadmap)).
+![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
+
+## What you get
+
+- **One look everywhere.** Every window gets the Veeshan palette, frames, buttons, checkboxes and scrollbars, so windows Veeshan hasn't redesigned still match.
+- **Unit frames.** Player and target windows the same height, built to sit side by side. Big, bold health, mana and endurance numbers; level and class tucked into the header; a target of target row with its level and class.
+- **Group and extended target.** Compact health bars in the same style, with pets in their own color so they read apart from players.
+- **Buffs and songs.** Bigger icons, names beside them, and time left on each icon that turns orange under a minute and red under 15 seconds.
+- **Casting bar.** A wide, clean bar with the spell name.
+- **Inventory.** The equipment page laid out around its edges with every stat group visible at once, so it never scrolls.
+- **Bank.** Your banker, money and buttons in a column, with the bag slots beside them.
+- **Pet window.** Taller health and target bars, with buffs clear of the frame.
+- **Combat Overlay.** Daybreak's Aggro Meter redrawn as a thin strip for the middle of the screen: target health, its cast bar and your aggro.
+- **Easy to read.** Consider colors follow your Options › Interface › Colors settings, and gauge numbers get a drop shadow.
+
+Your windows stay where you put them: Veeshan UI changes how windows look, not where your character keeps them.
 
 ## Install
 
@@ -22,8 +37,10 @@ Every release notes the **Baseline** (the Daybreak Game Release) it was built on
 | **M0 — Scaffold** | Build, check and deploy tooling; Baseline tracking; CI and release zips |
 | **M1 — Design Tokens** | The Veeshan palette and a visual preview |
 | **M2 — Global restyle** | Every window takes on the Veeshan look |
-| **M3 — Redesigned Windows** | New layouts for unit frames, buffs, casting, inventory and more |
-| **M4 — Resolution Profiles** | 1440 (incl. ultrawide), 4K and 1080 layouts, and **v1.0.0** |
+| **M3 — Redesigned Windows** | New layouts for unit frames, buffs, casting, inventory, bank, pet and more |
+| **v1.0.0** | The first full release |
+
+After v1.0.0, each Game Release gets a matching Veeshan release.
 
 ## Developing
 
