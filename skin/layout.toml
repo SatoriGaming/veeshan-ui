@@ -44,3 +44,35 @@ elements = 'CSPW_Spell_\d+_Number'
 tag = "Font"
 from = 1
 to = 2
+
+# Pet window: the buff area sat 2px from the pets' panel, so its icons ran over
+# our 4px frame. Move it 3px further from the panel, keeping its height.
+# Buffs on top (Variant 0): the area is anchored to the panel's bottom.
+[[adjust]]
+files = "EQUI_PetInfoWindow.xml"
+element = "PIW_PetBuffArea"
+tag = "TopAnchorOffset"
+from = 104
+to = 107
+
+[[adjust]]
+files = "EQUI_PetInfoWindow.xml"
+element = "PIW_PetBuffArea"
+tag = "BottomAnchorOffset"
+from = 35
+to = 38
+
+# Buffs on bottom (Variant 1): the area is anchored to the panel's top.
+[[adjust]]
+files = "EQUI_PetInfoWindow1.xml"
+element = "PIW_PetBuffArea"
+tag = "TopAnchorOffset"
+from = 34
+to = 37
+
+[[adjust]]
+files = "EQUI_PetInfoWindow1.xml"
+element = "PIW_PetBuffArea"
+tag = "BottomAnchorOffset"
+from = 103
+to = 106
