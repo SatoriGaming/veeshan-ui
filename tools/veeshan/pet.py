@@ -1,0 +1,86 @@
+"""Pet window: resize the pet status row in Daybreak's own file (see skin/windows/pet.toml).
+
+The client clones the pet panel and lays out the buttons, so the file stays
+Daybreak's. The status row gets taller bars; the status box, buff area, panel
+and window grow by the same amount so the buffs keep their room.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from pathlib import Path
+
+from .inventory import _block, setting, size
+
+OLD_STATUS = 32  # Daybreak's status row: its target bar ends 32px down
+
+
+def _int(text: str, item: str, tag: str) -> int:
+    m = re.search(rf"<{tag}>(-?\d+)</{tag}>", _block(text, item).group(0))
+    if not m:
+        raise SystemExit(f"pet.toml: {item} has no <{tag}>")
+    return int(m.group(1))
+
+
+def _flag(text: str, item: str, tag: str) -> bool:
+    return f"<{tag}>true</{tag}>" in _block(text, item).group(0)
+
+
+def _add(text: str, item: str, tag: str, delta: int) -> str:
+    return setting(text, item, tag, str(_int(text, item, tag) + delta))
+
+
+def _box(text: str, item: str, top: int, height: int) -> str:
+    text = setting(text, item, "TopAnchorOffset", str(top))
+    return setting(text, item, "BottomAnchorOffset", str(top + height))
+
+
+def status_height(d: dict) -> int:
+    return d["top"] + d["hp_height"] + d["row_gap"] + d["target_height"]
+
+
+def rearrange(text: str, d: dict) -> str:
+    hp_t, hp_h = d["top"], d["hp_height"]
+    tg_t, tg_h = hp_t + hp_h + d["row_gap"], d["target_height"]
+    text = _box(text, "PIW_PetRowGauge", hp_t, hp_h)
+    text = _box(text, "PIW_PetCellName", hp_t, hp_h)
+    text = _box(text, "PIW_PetCellPct", hp_t, hp_h)
+    text = _box(text, "PIW_PetControlCheck", hp_t + (hp_h - d["checkbox"]) // 2, d["checkbox"])
+    text = _box(text, "PIW_PetClose", hp_t + (hp_h - d["close"]) // 2, d["close"])
+    text = _box(text, "PIW_PetCellTargetIndicator", tg_t + (tg_h - d["indicator"]) // 2, d["indicator"])
+    text = _box(text, "PIW_PetCellTarget", tg_t, tg_h)
+
+    grow = status_height(d) - OLD_STATUS
+    panel_grow = grow + (d["buff_gap"] if re.search(r'item="PIW_PetBuffArea"', text) else 0)
+    has_buffs = re.search(r'item="PIW_PetBuffArea"', text) is not None
+    if not _flag(text, "PIW_PetStatus", "TopAnchorToTop"):
+        # Buffs on top: the status row is measured up from the panel's bottom, the buffs above it.
+        text = _add(text, "PIW_PetStatus", "TopAnchorOffset", grow)
+        text = _add(text, "PIW_PetBuffArea", "TopAnchorOffset", grow + d["buff_gap"])
+        text = _add(text, "PIW_PetBuffArea", "BottomAnchorOffset", grow + d["buff_gap"])
+    elif has_buffs:
+        # Buffs on bottom: the status row is measured down from the top, the buffs below it.
+        text = _add(text, "PIW_PetStatus", "BottomAnchorOffset", grow)
+        text = _add(text, "PIW_PetBuffArea", "TopAnchorOffset", grow + d["buff_gap"])
+        text = _add(text, "PIW_PetBuffArea", "BottomAnchorOffset", grow + d["buff_gap"])
+    # No buffs: the status row fills the panel, which grows below.
+    if has_buffs:
+        text = setting(text, "PIW_PetBuffArea", "LeftAnchorOffset", str(d["buff_left"]))
+
+    m = re.search(r"<Size>\s*<CX>(\d+)</CX>\s*<CY>(\d+)</CY>", _block(text, "PIW_PetPanel").group(0))
+    text = size(text, "PIW_PetPanel", int(m.group(1)), int(m.group(2)) + panel_grow)
+    m = re.search(r"<Size>\s*<CX>(\d+)</CX>\s*<CY>(\d+)</CY>", _block(text, "PetInfoWindow").group(0))
+    text = size(text, "PetInfoWindow", d["width"], int(m.group(2)) + panel_grow)
+    return _add(text, "PetInfoWindow", "MinVSize", panel_grow)
+
+
+def apply_pet(spec_path: Path, out_dir: Path) -> list[str]:
+    spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
+    done = []
+    for name in spec["rearrange"]["files"]:
+        path = out_dir / name
+        text = path.read_bytes().decode("latin-1")
+        path.write_bytes(rearrange(text, spec["design"]).encode("latin-1"))
+        done.append(name)
+    return done

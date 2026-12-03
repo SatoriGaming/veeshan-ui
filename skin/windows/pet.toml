@@ -1,0 +1,27 @@
+# Pet window (M3): Daybreak's PetInfoWindow, resized in place by
+# tools/veeshan/pet.py. The client clones one pet panel per pet and lays out
+# the command buttons itself, so only sizes inside a pet's status row change,
+# and every height that holds that row grows with it.
+#
+#   ┌ ☐ Pet's name ██████████████████ 100 ┐  pet's health (as the player window's bars)
+#   │ ▸ its target █████████████████████  │  pet's target (as the target of target row)
+#   │ [Attack] [Back] [Taunt] ...         │  command buttons, the client's own layout
+#   └─────────────────────────────────────┘
+#
+# Colors come from the global restyle (pet health is gauge.pet_hp).
+
+[rearrange]
+files = ["EQUI_PetInfoWindow.xml", "EQUI_PetInfoWindow1.xml", "EQUI_PetInfoWindow2.xml"]
+
+[design]
+top = 2              # status row: above the health bar
+hp_height = 18       # pet's health bar (Daybreak: 14)
+row_gap = 2          # between the health bar and its target's
+target_height = 16   # pet's target bar (Daybreak: 13), as the target of target row
+checkbox = 16        # the pet's number, centred on its health bar
+close = 12           # dismiss button
+indicator = 14       # arrow before the target bar
+width = 180          # window width (Daybreak: 140)
+buff_gap = 3         # extra room between the status row and the buffs: at Daybreak's 2px the icons ran over our 4px frame
+buff_left = 0        # buff icons from the panel's left edge: 5px in from the window, clear of the frame
+                     # (Daybreak: 4, 9px in; -4 ran the first icon under the frame)
