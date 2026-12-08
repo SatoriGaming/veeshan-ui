@@ -2,6 +2,8 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
+**Current release: [v1.0.1](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-08).
+
 ![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
 
 ## What you get
@@ -15,6 +17,7 @@ A custom interface skin for **EverQuest Legends**: dark, compact and easy to rea
 - **Bank.** Your banker, money and buttons in a column, with the bag slots beside them.
 - **Pet window.** Taller health and target bars, with buffs clear of the frame.
 - **Combat Overlay.** Daybreak's Aggro Meter redrawn as a thin strip for the middle of the screen: target health, its cast bar and your aggro.
+- **Ready for Rulers of Kunark.** The new Combat Text options (Text, Anchors and Motion tabs), floating text anchors, the pet buff timer and counter options, and Alt + right-click slider entry all load cleanly in the Veeshan look.
 - **Easy to read.** Consider colors follow your Options › Interface › Colors settings, and gauge numbers get a drop shadow.
 
 Your windows stay where you put them: Veeshan UI changes how windows look, not where your character keeps them.
@@ -40,7 +43,12 @@ Every release notes the **Baseline** (the Daybreak Game Release) it was built on
 | **M3 — Redesigned Windows** | New layouts for unit frames, buffs, casting, inventory, bank, pet and more |
 | **v1.0.0** | The first full release |
 
-After v1.0.0, each Game Release gets a matching Veeshan release.
+After v1.0.0, each Game Release gets a matching Veeshan release:
+
+| Release | Game Release | Notes |
+|---|---|---|
+| **v1.0.1** | 2026-12-08, Rulers of Kunark | New Combat Text options and floating text anchors, pet buff options, slider value entry |
+| **v1.0.0** | 2026-12-01 | First full release |
 
 ## Developing
 
