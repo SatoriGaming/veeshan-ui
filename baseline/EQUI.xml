@@ -97,7 +97,9 @@
     <Include>EQUI_ColorPickerWnd.xml</Include>
     <Include>EQUI_VideoModesWindow.xml</Include>
     <Include>EQUI_TextEntryWnd.xml</Include>
+    <Include>EQUI_ValueEntryWnd.xml</Include>
     <Include>EQUI_CompassWindow.xml</Include>
+    <Include>EQUI_FloatingTextAnchorWnd.xml</Include>
     <Include>EQUI_GemsGameWnd.xml</Include>
     <Include>EQUI_PlayerNotesWindow.xml</Include>
     <Include>EQUI_LoadskinWnd.xml</Include>

@@ -1,0 +1,100 @@
+<?xml version = "1.0"?>
+<XML ID = "EQInterfaceDefinitionLanguage">
+	<Schema xmlns = "EverQuestData" xmlns:dt = "EverQuestDataTypes"/>
+
+	<!-- Typed value entry, opened with Alt + right click on a slider or range slider handle.
+	     The code finds the pieces by ScreenID: Entry, Hint, OK and Cancel. The title is set to the slider's name,
+	     and the hint to the range the value can take. EQType closenotclicked closes it when you click elsewhere. -->
+
+	<Editbox item = "VEW_Entry">
+		<ScreenID>Entry</ScreenID>
+		<DrawTemplate>WDT_Inner</DrawTemplate>
+		<RelativePosition>true</RelativePosition>
+		<Style_Border>true</Style_Border>
+		<Location>
+			<X>6</X>
+			<Y>6</Y>
+		</Location>
+		<Size>
+			<CX>168</CX>
+			<CY>22</CY>
+		</Size>
+	</Editbox>
+
+	<Label item = "VEW_Hint">
+		<ScreenID>Hint</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>6</X>
+			<Y>32</Y>
+		</Location>
+		<Size>
+			<CX>168</CX>
+			<CY>16</CY>
+		</Size>
+		<Text></Text>
+		<NoWrap>true</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignRight>false</AlignRight>
+	</Label>
+
+	<Button item = "VEW_OKButton">
+		<ScreenID>OK</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>20</X>
+			<Y>52</Y>
+		</Location>
+		<Size>
+			<CX>60</CX>
+			<CY>22</CY>
+		</Size>
+		<Style_Transparent>false</Style_Transparent>
+		<Style_Checkbox>false</Style_Checkbox>
+		<Text>OK</Text>
+		<Template>BDT_Normal</Template>
+	</Button>
+
+	<Button item = "VEW_CancelButton">
+		<ScreenID>Cancel</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Location>
+			<X>100</X>
+			<Y>52</Y>
+		</Location>
+		<Size>
+			<CX>60</CX>
+			<CY>22</CY>
+		</Size>
+		<Style_Transparent>false</Style_Transparent>
+		<Style_Checkbox>false</Style_Checkbox>
+		<Text>Cancel</Text>
+		<Template>BDT_Normal</Template>
+	</Button>
+
+	<Screen item = "ValueEntryWnd">
+		<RelativePosition>false</RelativePosition>
+		<Location>
+			<X>260</X>
+			<Y>180</Y>
+		</Location>
+		<Size>
+			<CX>190</CX>
+			<CY>106</CY>
+		</Size>
+		<Text>Enter Value</Text>
+		<EQType>closenotclicked</EQType>
+		<Style_Transparent>false</Style_Transparent>
+		<DrawTemplate>WDT_Rounded</DrawTemplate>
+		<Style_Titlebar>true</Style_Titlebar>
+		<Style_Closebox>true</Style_Closebox>
+		<Style_Minimizebox>false</Style_Minimizebox>
+		<Style_Border>true</Style_Border>
+		<Style_Sizable>false</Style_Sizable>
+		<Pieces>VEW_Entry</Pieces>
+		<Pieces>VEW_Hint</Pieces>
+		<Pieces>VEW_OKButton</Pieces>
+		<Pieces>VEW_CancelButton</Pieces>
+	</Screen>
+
+</XML>

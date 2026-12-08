@@ -28,6 +28,35 @@ controls = [
     "MW_AuctionUpdateButton",
 ]
 
+[OptionsWindow]
+controls = [
+    "FCTAnchorsPage",
+    "FCTMotionPage",
+    "FCTTextPage",
+    "FCT_AnchorHint",
+    "FCT_AnchorList",
+    "FCT_AnchorListLabel",
+    "FCT_AngleRange",
+    "FCT_AngleRangeLabel",
+    "FCT_DeleteAnchorButton",
+    "FCT_FanHost",
+    "FCT_FiltersAnchorButton",
+    "FCT_HideTextButton",
+    "FCT_ModeCombobox",
+    "FCT_ModeLabel",
+    "FCT_MotionDefaultsButton",
+    "FCT_MotionHint",
+    "FCT_NewAnchorButton",
+    "FCT_PreviewAnchorButton",
+    "FCT_RenameAnchorButton",
+    "FCT_SpeedRange",
+    "FCT_SpeedRangeLabel",
+    "FCT_TextIntro",
+    "ODP_ShowPetBuffCountersCheckbox",
+    "ODP_ShowPetBuffLimitUseCheckbox",
+    "ODP_ShowPetBuffTimerCheckbox",
+]
+
 [PetInfoWindow]
 controls = [
     "PetPanel",

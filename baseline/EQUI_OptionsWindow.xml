@@ -96,6 +96,83 @@ TEMPLATES FOR ELEMENTS
 		</Combobox>		
 -->
 
+	<!-- Declared here, not in EQUI_Templates.xml, so a skin with its own templates file still loads this window. -->
+	<!-- Range slider pieces. The plain slider art here is fill-style (the thumb image trails a dark bar over the green
+	     background), which cannot show two handles, so the range slider cuts the knob and the bar out on their own. -->
+	<Ui2DAnimation item="A_RangeSliderTrack">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_pieces11a.dds</Texture>
+			<Location>
+				<X>20</X>
+				<Y>175</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>14</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_RangeSliderThumbNormal">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_pieces11a.dds</Texture>
+			<Location>
+				<X>0</X>
+				<Y>175</Y>
+			</Location>
+			<Size>
+				<CX>12</CX>
+				<CY>14</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+	<Ui2DAnimation item="A_RangeSliderThumbActive">
+		<Cycle>true</Cycle>
+		<Frames>
+			<Texture>window_pieces11a.dds</Texture>
+			<Location>
+				<X>0</X>
+				<Y>200</Y>
+			</Location>
+			<Size>
+				<CX>12</CX>
+				<CY>14</CY>
+			</Size>
+			<Hotspot>
+				<X>0</X>
+				<Y>0</Y>
+			</Hotspot>
+			<Duration>1000</Duration>
+		</Frames>
+	</Ui2DAnimation>
+	<!-- Two-handle slider. Both handles use Thumb; add LowThumb / HighThumb (names of ButtonDrawTemplates) to style them apart,
+	     and Span (an animation) for the fill between the handles. Without Span the fill is a tinted bar. -->
+	<RangeSliderDrawTemplate item="RSDT_DefRangeSlider">
+		<Thumb>
+			<Normal>A_RangeSliderThumbNormal</Normal>
+			<Pressed>A_RangeSliderThumbActive</Pressed>
+			<Flyby>A_RangeSliderThumbActive</Flyby>
+			<Disabled>A_RangeSliderThumbActive</Disabled>
+			<PressedFlyby>A_RangeSliderThumbActive</PressedFlyby>
+		</Thumb>
+		<Background>A_RangeSliderTrack</Background>
+		<EndCapRight>A_SliderEndCapRight</EndCapRight>
+		<EndCapLeft>A_SliderEndCapLeft</EndCapLeft>
+		<Span>A_SliderBackground</Span>
+		<SpanDisabled>A_RangeSliderTrack</SpanDisabled>
+	</RangeSliderDrawTemplate>
+
 	<!-- GAMEPLAY - GENERAL (LEFT LAYOUT) - CHECKBOXOES, SLIDERS, COMBOBOXES -->
 	
 		<!-- ANONYMOUS CHECKBOX -->
@@ -2696,6 +2773,84 @@ TEMPLATES FOR ELEMENTS
 			<TextAlignCenter>false</TextAlignCenter>
 			<TextOffsetX>20</TextOffsetX>
 		</Button>
+		<!-- SHOW PET BUFF TIMER CHECKBOX -->
+		<Button item="ODP_ShowPetBuffTimerCheckbox">
+			<ScreenID>ODP_ShowPetBuffTimerCheckbox</ScreenID>
+			<Location>
+				<X>10</X>
+				<Y>382</Y>
+			</Location>
+			<Size>
+				<CX>160</CX>
+				<CY>20</CY>
+			</Size>
+			<Style_Checkbox>true</Style_Checkbox>
+			<Text>Show Pet Buff Timer</Text>
+			<TooltipReference>Determines whether the buff timer is displayed on the buffs in the Pet window.</TooltipReference>
+			<Template>BDT_CheckboxWithText</Template>
+			<DecalSize>
+				<CX>16</CX>
+				<CY>16</CY>
+			</DecalSize>
+			<DecalOffset>
+				<X>0</X>
+				<Y>2</Y>
+			</DecalOffset>				
+			<TextAlignCenter>false</TextAlignCenter>
+			<TextOffsetX>20</TextOffsetX>
+		</Button>
+		<!-- SHOW PET BUFF COUNTERS CHECKBOX -->
+		<Button item="ODP_ShowPetBuffCountersCheckbox">
+			<ScreenID>ODP_ShowPetBuffCountersCheckbox</ScreenID>
+			<Location>
+				<X>10</X>
+				<Y>382</Y>
+			</Location>
+			<Size>
+				<CX>160</CX>
+				<CY>20</CY>
+			</Size>
+			<Style_Checkbox>true</Style_Checkbox>
+			<Text>Show Pet Buff Counters</Text>
+			<TooltipReference>Determines whether the buff counters are displayed on the buffs in the Pet window.</TooltipReference>
+			<Template>BDT_CheckboxWithText</Template>
+			<DecalSize>
+				<CX>16</CX>
+				<CY>16</CY>
+			</DecalSize>
+			<DecalOffset>
+				<X>0</X>
+				<Y>2</Y>
+			</DecalOffset>				
+			<TextAlignCenter>false</TextAlignCenter>
+			<TextOffsetX>20</TextOffsetX>
+		</Button>
+		<!-- SHOW PET BUFF LIMIT USES CHECKBOX -->
+		<Button item="ODP_ShowPetBuffLimitUseCheckbox">
+			<ScreenID>ODP_ShowPetBuffLimitUseCheckbox</ScreenID>
+			<Location>
+				<X>10</X>
+				<Y>382</Y>
+			</Location>
+			<Size>
+				<CX>160</CX>
+				<CY>20</CY>
+			</Size>
+			<Style_Checkbox>true</Style_Checkbox>
+			<Text>Show Pet Buff Limit Uses</Text>
+			<TooltipReference>Determines whether the buff limit uses are displayed on the buffs in the Pet window.</TooltipReference>
+			<Template>BDT_CheckboxWithText</Template>
+			<DecalSize>
+				<CX>16</CX>
+				<CY>16</CY>
+			</DecalSize>
+			<DecalOffset>
+				<X>0</X>
+				<Y>2</Y>
+			</DecalOffset>				
+			<TextAlignCenter>false</TextAlignCenter>
+			<TextOffsetX>20</TextOffsetX>
+		</Button>
 	<!-- SWAP MAPS CTRL RIGHT CLICK CHECKBOX -->
 	<Button item="ODP_SwapMapCtrlRightClickCheckbox">
 		<ScreenID>ODP_SwapMapCtrlRightClickCheckbox</ScreenID>
@@ -2811,6 +2966,9 @@ TEMPLATES FOR ELEMENTS
 		<Pieces>ODP_ShowSongTimerCheckbox</Pieces>
 		<Pieces>ODP_ShowSongCountersCheckbox</Pieces>
 		<Pieces>ODP_ShowSongLimitUseCheckbox</Pieces>
+		<Pieces>ODP_ShowPetBuffTimerCheckbox</Pieces>
+		<Pieces>ODP_ShowPetBuffCountersCheckbox</Pieces>
+		<Pieces>ODP_ShowPetBuffLimitUseCheckbox</Pieces>
 		<Pieces>ODP_SwapMapCtrlRightClickCheckbox</Pieces>
 		<Pieces>ODP_SystemCursor</Pieces>
 		<Pieces>ODP_SpellbookButtonToggle</Pieces>
@@ -3878,35 +4036,24 @@ TEMPLATES FOR ELEMENTS
 		<Pieces>VerticalLayoutBox:OINP_RightLayout</Pieces>	
 	</Page>
 
-	<!-- INTERFACE - COMBAT TEXT (LEFT LAYOUT) - CHECKBOXOES, SLIDERS, COMBOBOXES -->
+	<!-- INTERFACE - COMBAT TEXT (PAGE) -->
+	<!-- Layout: a General strip (master switch, Hidden Text button) over three tabs:
+	     Text (detail and size per kind of hit), Anchors (where text appears), Motion (how bursting text moves). -->
 
 		<!-- SHOW FLOATING COMBAT TEXT CHECKBOX -->
 		<Button item="FCT_Toggle">
 			<ScreenID>FCT_Toggle</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>4</Y>
+			</Location>
 			<Size>
-				<CX>210</CX>
-				<CY>34</CY>
+				<CX>330</CX>
+				<CY>20</CY>
 			</Size>
 			<Style_Checkbox>true</Style_Checkbox>
 			<Text>Show Floating Combat Text</Text>
-			<TooltipReference>Toggles floating combat text.</TooltipReference>
-			<Template>BDT_CheckboxWithTextDouble</Template>
-			<DecalSize>
-				<CX>16</CX>
-				<CY>34</CY>
-			</DecalSize>
-			<TextAlignCenter>false</TextAlignCenter>
-			<TextOffsetX>20</TextOffsetX>
-		</Button>
-		<Button item="FCT_SellToggle">
-			<ScreenID>FCT_SellToggle</ScreenID>
-			<Size>
-				<CX>210</CX>
-				<CY>20</CY>
-			</Size>
-			<Style_Checkbox>true</Style_Checkbox>
-			<Text>Sell Text</Text>
-			<TooltipReference>Toggles floating text for selling items.</TooltipReference>
+			<TooltipReference>Master switch for all floating combat text, over heads and in anchors.</TooltipReference>
 			<Template>BDT_CheckboxWithText</Template>
 			<DecalSize>
 				<CX>16</CX>
@@ -3915,391 +4062,581 @@ TEMPLATES FOR ELEMENTS
 			<DecalOffset>
 				<X>0</X>
 				<Y>2</Y>
-			</DecalOffset>				
+			</DecalOffset>
 			<TextAlignCenter>false</TextAlignCenter>
 			<TextOffsetX>20</TextOffsetX>
 		</Button>
-		<Button item="FCT_LootToggle">
-			<ScreenID>FCT_LootToggle</ScreenID>
+		<!-- HIDDEN TEXT BUTTON: kinds of text that never show, over heads or in anchors, in every mode -->
+		<Button item="FCT_HideTextButton">
+			<ScreenID>FCT_HideTextButton</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>25</Y>
+			</Location>
 			<Size>
-				<CX>210</CX>
-				<CY>20</CY>
+				<CX>120</CX>
+				<CY>22</CY>
 			</Size>
-			<Style_Checkbox>true</Style_Checkbox>
-			<Text>Loot Text</Text>
-			<TooltipReference>Toggles floating text for looting items.</TooltipReference>
-			<Template>BDT_CheckboxWithText</Template>
-			<DecalSize>
-				<CX>16</CX>
-				<CY>16</CY>
-			</DecalSize>
-			<DecalOffset>
-				<X>0</X>
-				<Y>2</Y>
-			</DecalOffset>				
-			<TextAlignCenter>false</TextAlignCenter>
-			<TextOffsetX>20</TextOffsetX>
+			<Text>Hidden Text...</Text>
+			<TooltipReference>Pick kinds of text that never show anywhere, over heads or in anchors, whichever way floating text is shown (for example loot or sell text, or other people's hits).</TooltipReference>
+			<Template>BDT_BigNormal</Template>
 		</Button>
-		<!-- MIN VELOCITY SLIDER -->
-		<Slider item="FCT_MinVelocitySlider">
-			<ScreenID>FCT_MinVelocitySlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>				
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Min Velocity</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>
-		<!-- MAX VELOCITY SLIDER -->
-		<Slider item="FCT_MaxVelocitySlider">
-			<ScreenID>FCT_MaxVelocitySlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>			
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Max Velocity</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>	
-		<!-- MIN ANGLE SLIDER -->
-		<Slider item="FCT_MinAngleSlider">
-			<ScreenID>FCT_MinAngleSlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Min Angle</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>	
-		<!-- MAX ANGLE SLIDER -->
-		<Slider item="FCT_MaxAngleSlider">
-			<ScreenID>FCT_MaxAngleSlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Max Angle</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>	
-		<!-- GRAVITY SLIDER -->
-		<Slider item="FCT_GravitySlider">
-			<ScreenID>FCT_GravitySlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Gravity</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>
 
-	<!-- INTERFACE - COMBAT TEXT (LEFT LAYOUT) VERTICAL LAYOUT BOX -->
-	<VerticalLayoutBox item="OICT_LeftLayout">
-		<DrawTemplate>WDT_Inner</DrawTemplate>
-		<Location>
-			<X>10</X>
-			<Y>10</Y>
-		</Location>
-		<Size>
-			<CX>160</CX>
-			<CY>400</CY>
-		</Size>			
-<!-- 		<AutoStretch>true</AutoStretch>
-		<TopAnchorToTop>true</TopAnchorToTop>
-		<BottomAnchorToTop>false</BottomAnchorToTop>
-		<LeftAnchorToLeft>true</LeftAnchorToLeft>
-		<RightAnchorToLeft>true</RightAnchorToLeft>
-		<BottomAnchorOffset>10</BottomAnchorOffset>
-		<TopAnchorOffset>10</TopAnchorOffset>
-		<LeftAnchorOffset>0</LeftAnchorOffset>
-		<RightAnchorOffset>170</RightAnchorOffset>	 -->
-		<Spacing>0</Spacing>
-		<ResizeLast>false</ResizeLast>
-		<Style_Border>false</Style_Border>
-		<Style_VScroll>false</Style_VScroll>
-		<Style_Transparent>true</Style_Transparent>	
-		<Pieces>FCT_Toggle</Pieces>	
-		<Pieces>FCT_SellToggle</Pieces>
-		<Pieces>FCT_LootToggle</Pieces>
-		<Pieces>FCT_MinVelocitySlider</Pieces>
-		<Pieces>FCT_MaxVelocitySlider</Pieces>		
-		<Pieces>FCT_MinAngleSlider</Pieces>
-		<Pieces>FCT_MaxAngleSlider</Pieces>		
-		<Pieces>FCT_GravitySlider</Pieces>
-	</VerticalLayoutBox>		
+	<!-- COMBAT TEXT - TEXT TAB: detail and size for each kind of hit -->
 
-	<!-- INTERFACE - COMBAT TEXT (PAGE) - CHECKBOXOES, SLIDERS, COMBOBOXES -->
-
-		<!-- YOUR HITS FONT SCALE SLIDER -->
-		<Slider item="FCT_YourFontSlider">
-			<ScreenID>FCT_YourFontSlider</ScreenID>
+		<Label item="FCT_TextIntro">
+			<ScreenID>FCT_TextIntro</ScreenID>
 			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
+				<X>8</X>
+				<Y>6</Y>
+			</Location>
 			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Your Hits Font Scale</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>
-		<!-- YOUR DAMAGE FONT SCALE SLIDER -->
-		<Slider item="FCT_SelfFontSlider">
-			<ScreenID>FCT_SelfFontSlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Your Damage Font Scale</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>
-		<!-- OTHERS DAMAGE FONT SCALE SLIDER -->
-		<Slider item="FCT_OtherFontSlider">
-			<ScreenID>FCT_OtherFontSlider</ScreenID>
-			<Location>
-				<X>0</X>
-				<Y>0</Y>
-			</Location>	
-			<Size>
-				<CX>140</CX>
-				<CY>32</CY>
-			</Size>
-			<Text>Others Damage Font Scale</Text>
-			<SliderArt>SDT_DefSlider</SliderArt>
-			<DrawValue>true</DrawValue>
-		</Slider>
-		<!-- YOUR HITS COMBOBOX -->
-		<Label item="FCT_YourTextLabel">
-			<ScreenID>FCT_YourTextLabel</ScreenID>
-			<Size>
-				<CX>160</CX>
+				<CX>320</CX>
 				<CY>14</CY>
 			</Size>
-			<Text>Your Hits Text</Text>
+			<Text>How much detail to show, and how big, for each kind of hit.</Text>
 			<NoWrap>true</NoWrap>
-			<AlignCenter>True</AlignCenter>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<!-- YOUR ATTACKS -->
+		<Label item="FCT_YourTextLabel">
+			<ScreenID>FCT_YourTextLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>34</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Your attacks</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
 			<AlignRight>false</AlignRight>
 		</Label>
 		<Combobox item="FCT_YourTextCombobox">
 			<ScreenID>FCT_YourTextCombobox</ScreenID>
 			<DrawTemplate>WDT_InnerSolid</DrawTemplate>
+			<Location>
+				<X>8</X>
+				<Y>52</Y>
+			</Location>
 			<Size>
-				<CX>90</CX>
+				<CX>140</CX>
 				<CY>24</CY>
 			</Size>
 			<ListHeight>100</ListHeight>
 			<Button>BDT_Combo</Button>
 			<Style_Border>true</Style_Border>
-			<Choices>None</Choices>
-			<Choices>Full</Choices>
-			<Choices>Abbreviated</Choices>
-			<Choices>DMG Only</Choices>
+			<TooltipReference>What shows when you hit something. Numbers are damage; words are Miss, Parry and the like.</TooltipReference>
+			<Choices>Hidden</Choices>
+			<Choices>Numbers + Words</Choices>
+			<Choices>Numbers + Short Words</Choices>
+			<Choices>Numbers Only</Choices>
 		</Combobox>
-		<!-- YOUR DAMAGE COMBOBOX -->
+		<Slider item="FCT_YourFontSlider">
+			<ScreenID>FCT_YourFontSlider</ScreenID>
+			<Location>
+				<X>158</X>
+				<Y>46</Y>
+			</Location>
+			<Size>
+				<CX>170</CX>
+				<CY>32</CY>
+			</Size>
+			<Text>Size</Text>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<DrawValue>true</DrawValue>
+			<TooltipReference>How big your attacks' text is.</TooltipReference>
+		</Slider>
+		<!-- ATTACKS ON YOU -->
 		<Label item="FCT_SelfTextLabel">
 			<ScreenID>FCT_SelfTextLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>94</Y>
+			</Location>
 			<Size>
-				<CX>160</CX>
+				<CX>320</CX>
 				<CY>14</CY>
 			</Size>
-			<Text>You Were Hit Text</Text>
+			<Text>Attacks on you</Text>
 			<NoWrap>true</NoWrap>
-			<AlignCenter>True</AlignCenter>
+			<AlignCenter>false</AlignCenter>
 			<AlignRight>false</AlignRight>
 		</Label>
 		<Combobox item="FCT_SelfTextCombobox">
 			<ScreenID>FCT_SelfTextCombobox</ScreenID>
 			<DrawTemplate>WDT_InnerSolid</DrawTemplate>
+			<Location>
+				<X>8</X>
+				<Y>112</Y>
+			</Location>
 			<Size>
-				<CX>90</CX>
+				<CX>140</CX>
 				<CY>24</CY>
 			</Size>
 			<ListHeight>100</ListHeight>
 			<Button>BDT_Combo</Button>
 			<Style_Border>true</Style_Border>
-			<Choices>None</Choices>
-			<Choices>Full</Choices>
-			<Choices>Abbreviated</Choices>
-			<Choices>DMG Only</Choices>
+			<TooltipReference>What shows when something hits you.</TooltipReference>
+			<Choices>Hidden</Choices>
+			<Choices>Numbers + Words</Choices>
+			<Choices>Numbers + Short Words</Choices>
+			<Choices>Numbers Only</Choices>
 		</Combobox>
-		<!-- OTHERS HIT COMBOBOX -->
+		<Slider item="FCT_SelfFontSlider">
+			<ScreenID>FCT_SelfFontSlider</ScreenID>
+			<Location>
+				<X>158</X>
+				<Y>106</Y>
+			</Location>
+			<Size>
+				<CX>170</CX>
+				<CY>32</CY>
+			</Size>
+			<Text>Size</Text>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<DrawValue>true</DrawValue>
+			<TooltipReference>How big the text is when you are hit.</TooltipReference>
+		</Slider>
+		<!-- OTHERS' ATTACKS -->
 		<Label item="FCT_OtherTextLabel">
 			<ScreenID>FCT_OtherTextLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>154</Y>
+			</Location>
 			<Size>
-				<CX>160</CX>
+				<CX>320</CX>
 				<CY>14</CY>
 			</Size>
-			<Text>Others Hit Text</Text>
+			<Text>Others' attacks</Text>
 			<NoWrap>true</NoWrap>
-			<AlignCenter>True</AlignCenter>
+			<AlignCenter>false</AlignCenter>
 			<AlignRight>false</AlignRight>
 		</Label>
 		<Combobox item="FCT_OtherTextCombobox">
 			<ScreenID>FCT_OtherTextCombobox</ScreenID>
 			<DrawTemplate>WDT_InnerSolid</DrawTemplate>
+			<Location>
+				<X>8</X>
+				<Y>172</Y>
+			</Location>
 			<Size>
-				<CX>90</CX>
+				<CX>140</CX>
 				<CY>24</CY>
 			</Size>
 			<ListHeight>100</ListHeight>
 			<Button>BDT_Combo</Button>
 			<Style_Border>true</Style_Border>
-			<Choices>None</Choices>
-			<Choices>Full</Choices>
-			<Choices>Abbreviated</Choices>
-			<Choices>DMG Only</Choices>
+			<TooltipReference>What shows when other characters hit things.</TooltipReference>
+			<Choices>Hidden</Choices>
+			<Choices>Numbers + Words</Choices>
+			<Choices>Numbers + Short Words</Choices>
+			<Choices>Numbers Only</Choices>
 		</Combobox>
-		<!-- FLOATING COMBAT TEXT YOU/SELF/OTHER LAYOUT BOX -->
-		<VerticalLayoutBox item="FCT_VerticalYou">
-			<DrawTemplate>WDT_Inner</DrawTemplate>
+		<Slider item="FCT_OtherFontSlider">
+			<ScreenID>FCT_OtherFontSlider</ScreenID>
 			<Location>
-				<X>5</X>
-				<Y>5</Y>
+				<X>158</X>
+				<Y>166</Y>
 			</Location>
 			<Size>
-				<CX>160</CX>
-				<CY>360</CY>
+				<CX>170</CX>
+				<CY>32</CY>
 			</Size>
-			<Spacing>0</Spacing>
-			<ResizeLast>false</ResizeLast>
-			<Style_Border>false</Style_Border>
-			<Style_VScroll>false</Style_VScroll>
-			<Style_Transparent>true</Style_Transparent>
-			<Pieces>FCT_YourFontSlider</Pieces>		
+			<Text>Size</Text>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<DrawValue>true</DrawValue>
+			<TooltipReference>How big other characters' text is.</TooltipReference>
+		</Slider>
+		<Page item="FCTTextPage">
+			<ScreenID>FCTTextPage</ScreenID>
+			<DrawTemplate>WDT_Def</DrawTemplate>
+			<TabText>Text</TabText>
+			<TabTextActiveColor>
+				<R>255</R>
+				<G>255</G>
+				<B>0</B>
+			</TabTextActiveColor>
+			<Style_Sizable>false</Style_Sizable>
+			<Pieces>FCT_TextIntro</Pieces>
 			<Pieces>FCT_YourTextLabel</Pieces>
 			<Pieces>FCT_YourTextCombobox</Pieces>
-		</VerticalLayoutBox>
-		<VerticalLayoutBox item="FCT_VerticalOther">
-			<DrawTemplate>WDT_Inner</DrawTemplate>
-			<Location>
-				<X>5</X>
-				<Y>5</Y>
-			</Location>
-			<Size>
-				<CX>160</CX>
-				<CY>360</CY>
-			</Size>
-			<Spacing>0</Spacing>
-			<ResizeLast>false</ResizeLast>
-			<Style_Border>false</Style_Border>
-			<Style_VScroll>false</Style_VScroll>
-			<Style_Transparent>true</Style_Transparent>
-			<Pieces>FCT_OtherFontSlider</Pieces>		
-			<Pieces>FCT_OtherTextLabel</Pieces>
-			<Pieces>FCT_OtherTextCombobox</Pieces>
-		</VerticalLayoutBox>
-		<VerticalLayoutBox item="FCT_VerticalSelf">
-			<DrawTemplate>WDT_Inner</DrawTemplate>
-			<Location>
-				<X>5</X>
-				<Y>5</Y>
-			</Location>
-			<Size>
-				<CX>160</CX>
-				<CY>360</CY>
-			</Size>
-			<Spacing>0</Spacing>
-			<ResizeLast>false</ResizeLast>
-			<Style_Border>false</Style_Border>
-			<Style_VScroll>false</Style_VScroll>
-			<Style_Transparent>true</Style_Transparent>
-			<Pieces>FCT_SelfFontSlider</Pieces>		
+			<Pieces>FCT_YourFontSlider</Pieces>
 			<Pieces>FCT_SelfTextLabel</Pieces>
 			<Pieces>FCT_SelfTextCombobox</Pieces>
-		</VerticalLayoutBox>
-		<Page item="FCTSelfPage">
-			<ScreenID>FCTSelfPage</ScreenID>
-			<DrawTemplate>WDT_Def</DrawTemplate>
-			<TabText>Self</TabText>
-			<TabTextActiveColor>
-				<R>255</R>
-				<G>255</G>
-				<B>0</B>
-			</TabTextActiveColor>
-			<Style_Sizable>false</Style_Sizable>
-			<Pieces>VerticalLayoutBox:FCT_VerticalSelf</Pieces>
+			<Pieces>FCT_SelfFontSlider</Pieces>
+			<Pieces>FCT_OtherTextLabel</Pieces>
+			<Pieces>FCT_OtherTextCombobox</Pieces>
+			<Pieces>FCT_OtherFontSlider</Pieces>
 		</Page>
-		<Page item="FCTYouPage">
-			<ScreenID>FCTYouPage</ScreenID>
-			<DrawTemplate>WDT_Def</DrawTemplate>
-			<TabText>You</TabText>
-			<TabTextActiveColor>
-				<R>255</R>
-				<G>255</G>
-				<B>0</B>
-			</TabTextActiveColor>
-			<Style_Sizable>false</Style_Sizable>
-			<Pieces>VerticalLayoutBox:FCT_VerticalYou</Pieces>
-		</Page>
-		<Page item="FCTOtherPage">
-			<ScreenID>FCTOtherPage</ScreenID>
-			<DrawTemplate>WDT_Def</DrawTemplate>
-			<TabText>Other</TabText>
-			<TabTextActiveColor>
-				<R>255</R>
-				<G>255</G>
-				<B>0</B>
-			</TabTextActiveColor>
-			<Style_Sizable>false</Style_Sizable>
-			<Pieces>VerticalLayoutBox:FCT_VerticalOther</Pieces>
-		</Page>
-		<TabBox item="FCT_Tabs">
-		<ScreenID>FCT_Tabs</ScreenID>
-		<Location>
-			<X>215</X>
-			<Y>10</Y>
-		</Location>
-		<Size>
-			<CX>175</CX>
-			<CY>200</CY>
-		</Size>
-<!-- 		<AutoStretch>true</AutoStretch>
-		<TopAnchorToTop>true</TopAnchorToTop>
-		<BottomAnchorToTop>false</BottomAnchorToTop>
-		<LeftAnchorToLeft>true</LeftAnchorToLeft>
-		<RightAnchorToLeft>true</RightAnchorToLeft>
-		<BottomAnchorOffset>200</BottomAnchorOffset>
-		<TopAnchorOffset>10</TopAnchorOffset>
-		<LeftAnchorOffset>190</LeftAnchorOffset>
-		<RightAnchorOffset>370</RightAnchorOffset>	 -->			
-		<TabBorderTemplate>FT_DefTabBorder</TabBorderTemplate>
-		<PageBorderTemplate>FT_DefPageBorder</PageBorderTemplate>
-		<Pages>Page:FCTYouPage</Pages>
-		<Pages>Page:FCTSelfPage</Pages>
-		<Pages>Page:FCTOtherPage</Pages>
-	</TabBox>		
 
-	<!-- INTERFACE - COMBAT TEXT (PAGE) -->
+	<!-- COMBAT TEXT - ANCHORS TAB: where text appears -->
+
+		<Label item="FCT_ModeLabel">
+			<ScreenID>FCT_ModeLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>4</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Show floating text:</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<Combobox item="FCT_ModeCombobox">
+			<ScreenID>FCT_ModeCombobox</ScreenID>
+			<DrawTemplate>WDT_InnerSolid</DrawTemplate>
+			<Location>
+				<X>8</X>
+				<Y>20</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>24</CY>
+			</Size>
+			<ListHeight>80</ListHeight>
+			<Button>BDT_Combo</Button>
+			<Style_Border>true</Style_Border>
+			<TooltipReference>Over heads: text floats over whoever was hit, as it always has. In anchors only: text only shows in the anchors below. In anchors, the rest over heads: anything no anchor shows still floats over heads.</TooltipReference>
+			<Choices>Over heads (classic)</Choices>
+			<Choices>In anchors only</Choices>
+			<Choices>In anchors, the rest over heads</Choices>
+		</Combobox>
+		<Label item="FCT_AnchorListLabel">
+			<ScreenID>FCT_AnchorListLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>50</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Your anchors, and what each one shows:</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<Listbox item="FCT_AnchorList">
+			<ScreenID>FCT_AnchorList</ScreenID>
+			<DrawTemplate>WDT_Inner</DrawTemplate>
+			<Location>
+				<X>8</X>
+				<Y>66</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>184</CY>
+			</Size>
+			<Style_Border>true</Style_Border>
+			<Style_VScroll>true</Style_VScroll>
+			<TooltipReference>Each anchor is a screen area floating text can come out of, with a summary of what it shows. The Over heads row is text no anchor shows, which floats over heads. The Hidden row is text that never shows; select it and press Filters to change it. Hover a row for the full list. Anchors show on screen while this page is open: drag to move, drag the edges to resize.</TooltipReference>
+			<Columns>
+				<Width>86</Width>
+				<Heading></Heading>
+			</Columns>
+			<Columns>
+				<Width>214</Width>
+				<Heading></Heading>
+			</Columns>
+		</Listbox>
+		<Button item="FCT_NewAnchorButton">
+			<ScreenID>FCT_NewAnchorButton</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>256</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>New</Text>
+			<TooltipReference>Adds a screen area that floating text can come out of.</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>
+		<Button item="FCT_RenameAnchorButton">
+			<ScreenID>FCT_RenameAnchorButton</ScreenID>
+			<Location>
+				<X>72</X>
+				<Y>256</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>Rename</Text>
+			<TooltipReference>Renames the selected anchor.</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>
+		<Button item="FCT_DeleteAnchorButton">
+			<ScreenID>FCT_DeleteAnchorButton</ScreenID>
+			<Location>
+				<X>136</X>
+				<Y>256</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>Delete</Text>
+			<TooltipReference>Deletes the selected anchor. Text it showed goes back over heads.</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>
+		<Button item="FCT_FiltersAnchorButton">
+			<ScreenID>FCT_FiltersAnchorButton</ScreenID>
+			<Location>
+				<X>200</X>
+				<Y>256</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>Filters</Text>
+			<TooltipReference>Choose exactly which kinds of text the selected anchor shows. This is the same menu as right-clicking the anchor, then Show Here.</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>
+		<Button item="FCT_PreviewAnchorButton">
+			<ScreenID>FCT_PreviewAnchorButton</ScreenID>
+			<Location>
+				<X>264</X>
+				<Y>256</Y>
+			</Location>
+			<Size>
+				<CX>60</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>Preview</Text>
+			<TooltipReference>Sends sample text out of the selected anchor (or all of them if none is selected).</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>				<Label item="FCT_AnchorHint">
+			<ScreenID>FCT_AnchorHint</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>284</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Right-click an anchor on screen to pick exact kinds of text.</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<Page item="FCTAnchorsPage">
+			<ScreenID>FCTAnchorsPage</ScreenID>
+			<DrawTemplate>WDT_Def</DrawTemplate>
+			<TabText>Anchors</TabText>
+			<TabTextActiveColor>
+				<R>255</R>
+				<G>255</G>
+				<B>0</B>
+			</TabTextActiveColor>
+			<Style_Sizable>false</Style_Sizable>
+			<Pieces>FCT_ModeLabel</Pieces>
+			<Pieces>FCT_ModeCombobox</Pieces>
+			<Pieces>FCT_AnchorListLabel</Pieces>
+			<Pieces>FCT_AnchorList</Pieces>
+			<Pieces>FCT_NewAnchorButton</Pieces>
+			<Pieces>FCT_RenameAnchorButton</Pieces>
+			<Pieces>FCT_DeleteAnchorButton</Pieces>
+			<Pieces>FCT_FiltersAnchorButton</Pieces>
+			<Pieces>FCT_PreviewAnchorButton</Pieces>
+			<Pieces>FCT_AnchorHint</Pieces>
+		</Page>
+
+	<!-- COMBAT TEXT - MOTION TAB: how bursting text moves. The two range sliders are RangeSlider controls; the fan
+	     preview is created in code on top of the placeholder label FCT_FanHost. -->
+
+		<Label item="FCT_MotionHint">
+			<ScreenID>FCT_MotionHint</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>6</Y>
+			</Location>
+			<Size>
+				<CX>320</CX>
+				<CY>30</CY>
+			</Size>
+			<Text>Applies to text over heads and to anchors set to Burst. Scrolling anchors ignore these.</Text>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<Label item="FCT_AngleRangeLabel">
+			<ScreenID>FCT_AngleRangeLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>44</Y>
+			</Location>
+			<Size>
+				<CX>200</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Spread (direction, in degrees)</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<RangeSlider item="FCT_AngleRange">
+			<ScreenID>FCT_AngleRange</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>62</Y>
+			</Location>
+			<Size>
+				<CX>210</CX>
+				<CY>34</CY>
+			</Size>
+			<RangeSliderArt>RSDT_DefRangeSlider</RangeSliderArt>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<Min>-179</Min>
+			<Max>180</Max>
+			<Step>1</Step>
+			<LowValue>-90</LowValue>
+			<HighValue>90</HighValue>
+			<Decimals>0</Decimals>
+			<DrawValue>true</DrawValue>
+			<ValuePosition>Above</ValuePosition>
+			<AllowSpanDrag>true</AllowSpanDrag>
+			<TooltipReference>The range of directions text flies out in, in degrees: 0 is straight up, 90 right, -90 left, 180 straight down. The left handle is the left edge of the fan. Drag the bar between the handles to turn the whole fan.</TooltipReference>
+		</RangeSlider>
+		<!-- Where the Spread fan draws (leave the label out for no fan). TextColor: the spread, SpecialTextColor: its
+			 two edges; the ring and cross are a dimmed TextColor. -->
+		<Label item="FCT_FanHost">
+			<ScreenID>FCT_FanHost</ScreenID>
+			<Location>
+				<X>238</X>
+				<Y>44</Y>
+			</Location>
+			<Size>
+				<CX>90</CX>
+				<CY>90</CY>
+			</Size>
+			<Text></Text>
+			<TextColor>
+				<R>205</R>
+				<G>165</G>
+				<B>50</B>
+			</TextColor>
+			<SpecialTextColor>
+				<R>255</R>
+				<G>255</G>
+				<B>0</B>
+			</SpecialTextColor>
+		</Label>
+		<Label item="FCT_SpeedRangeLabel">
+			<ScreenID>FCT_SpeedRangeLabel</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>106</Y>
+			</Location>
+			<Size>
+				<CX>200</CX>
+				<CY>14</CY>
+			</Size>
+			<Text>Speed</Text>
+			<NoWrap>true</NoWrap>
+			<AlignCenter>false</AlignCenter>
+			<AlignRight>false</AlignRight>
+		</Label>
+		<RangeSlider item="FCT_SpeedRange">
+			<ScreenID>FCT_SpeedRange</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>124</Y>
+			</Location>
+			<Size>
+				<CX>210</CX>
+				<CY>34</CY>
+			</Size>
+			<RangeSliderArt>RSDT_DefRangeSlider</RangeSliderArt>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<Min>0</Min>
+			<Max>50</Max>
+			<Step>0.5</Step>
+			<LowValue>5</LowValue>
+			<HighValue>20</HighValue>
+			<Decimals>1</Decimals>
+			<DrawValue>true</DrawValue>
+			<ValuePosition>Above</ValuePosition>
+			<AllowSpanDrag>true</AllowSpanDrag>
+			<TooltipReference>How fast text flies out: each line gets a random speed between the two handles.</TooltipReference>
+		</RangeSlider>
+		<Slider item="FCT_GravitySlider">
+			<ScreenID>FCT_GravitySlider</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>166</Y>
+			</Location>
+			<Size>
+				<CX>210</CX>
+				<CY>32</CY>
+			</Size>
+			<Text>Gravity</Text>
+			<SliderArt>SDT_DefSlider</SliderArt>
+			<DrawValue>true</DrawValue>
+			<TooltipReference>How quickly bursting text falls back down.</TooltipReference>
+		</Slider>
+		<Button item="FCT_MotionDefaultsButton">
+			<ScreenID>FCT_MotionDefaultsButton</ScreenID>
+			<Location>
+				<X>8</X>
+				<Y>210</Y>
+			</Location>
+			<Size>
+				<CX>160</CX>
+				<CY>22</CY>
+			</Size>
+			<Text>Restore Motion Defaults</Text>
+			<TooltipReference>Puts spread, speed and gravity back to their usual values.</TooltipReference>
+			<Template>BDT_BigNormal</Template>
+		</Button>
+		<Page item="FCTMotionPage">
+			<ScreenID>FCTMotionPage</ScreenID>
+			<DrawTemplate>WDT_Def</DrawTemplate>
+			<TabText>Motion</TabText>
+			<TabTextActiveColor>
+				<R>255</R>
+				<G>255</G>
+				<B>0</B>
+			</TabTextActiveColor>
+			<Style_Sizable>false</Style_Sizable>
+			<Pieces>FCT_MotionHint</Pieces>
+			<Pieces>FCT_AngleRangeLabel</Pieces>
+			<Pieces>FCT_AngleRange</Pieces>
+			<Pieces>FCT_FanHost</Pieces>
+			<Pieces>FCT_SpeedRangeLabel</Pieces>
+			<Pieces>FCT_SpeedRange</Pieces>
+			<Pieces>FCT_GravitySlider</Pieces>
+			<Pieces>FCT_MotionDefaultsButton</Pieces>
+		</Page>
+
+		<TabBox item="FCT_Tabs">
+			<ScreenID>FCT_Tabs</ScreenID>
+			<Location>
+				<X>5</X>
+				<Y>52</Y>
+			</Location>
+			<Size>
+				<CX>340</CX>
+				<CY>346</CY>
+			</Size>
+			<TabBorderTemplate>FT_DefTabBorder</TabBorderTemplate>
+			<PageBorderTemplate>FT_DefPageBorder</PageBorderTemplate>
+			<Pages>Page:FCTTextPage</Pages>
+			<Pages>Page:FCTAnchorsPage</Pages>
+			<Pages>Page:FCTMotionPage</Pages>
+		</TabBox>
+
 	<Page item="OptionsCombatTextPage">
 		<ScreenID>OptionsCombatTextPage</ScreenID>
 		<DrawTemplate>WDT_Def</DrawTemplate>
@@ -4307,28 +4644,20 @@ TEMPLATES FOR ELEMENTS
 		<Location>
 			<X>10</X>
 			<Y>22</Y>
-		</Location>		
+		</Location>
 		<Size>
 			<CX>350</CX>
 			<CY>400</CY>
-		</Size>			
+		</Size>
 		<TabTextActiveColor>
 			<R>255</R>
 			<G>255</G>
 			<B>0</B>
 		</TabTextActiveColor>
-<!-- 		<AutoStretch>true</AutoStretch>
-		<TopAnchorToTop>true</TopAnchorToTop>
-		<BottomAnchorToTop>false</BottomAnchorToTop>
-		<LeftAnchorToLeft>true</LeftAnchorToLeft>
-		<RightAnchorToLeft>false</RightAnchorToLeft>
-		<BottomAnchorOffset>10</BottomAnchorOffset>
-		<TopAnchorOffset>20</TopAnchorOffset>
-		<LeftAnchorOffset>10</LeftAnchorOffset>
-		<RightAnchorOffset>10</RightAnchorOffset> -->
-		<Style_VScroll>true</Style_VScroll>
+		<Style_VScroll>false</Style_VScroll>
+		<Pieces>FCT_Toggle</Pieces>
+		<Pieces>FCT_HideTextButton</Pieces>
 		<Pieces>TabBox:FCT_Tabs</Pieces>
-		<Pieces>VerticalLayoutBox:OICT_LeftLayout</Pieces>		
 	</Page>
 
 	<!-- INTERFACE - CHAT (PAGE) - CHECKBOXOES, SLIDERS, COMBOBOXES -->

@@ -519,7 +519,7 @@
 		<Style_Checkbox>true</Style_Checkbox>
 		<Text>Auto-collect</Text>
 		<Font>2</Font>
-		<TooltipReference>Toggles whether items are auto-looted into their empty Collections slot. Items tagged Auto Merge are merged into an already collected item.</TooltipReference>
+		<TooltipReference>Items that can go into a Collections slot will be auto looted to either merge with an existing item or placed in an empty Collections slot.</TooltipReference>
 		<Template>BDT_CheckboxWithText</Template>
 		<DecalSize>
 			<CX>16</CX>
