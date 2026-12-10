@@ -8,7 +8,8 @@
 #   │ [Attack] [Back] [Taunt] ...         │  command buttons, the client's own layout
 #   └─────────────────────────────────────┘
 #
-# Colors come from the global restyle (pet health is gauge.pet_hp).
+# Colors come from the global restyle (pet health is gauge.pet_hp), except the
+# command buttons below.
 
 [rearrange]
 files = ["EQUI_PetInfoWindow.xml", "EQUI_PetInfoWindow1.xml", "EQUI_PetInfoWindow2.xml"]
@@ -25,3 +26,7 @@ width = 180          # window width (Daybreak: 140)
 buff_gap = 3         # extra room between the status row and the buffs: at Daybreak's 2px the icons ran over our 4px frame
 buff_left = 0        # buff icons from the panel's left edge: 5px in from the window, clear of the frame
                      # (Daybreak: 4, 9px in; -4 ran the first icon under the frame)
+
+[buttons]
+template = "BDT_VeeshanToggle"   # raised 3D face, gold-lit when on (skin/controls.toml look.toggle)
+on_text = "text.heading"         # gold text on the command in effect, like an active tab

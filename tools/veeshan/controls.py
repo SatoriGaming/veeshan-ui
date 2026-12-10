@@ -112,14 +112,27 @@ def _down(im: Image.Image, w: int, h: int) -> Image.Image:
 
 
 def draw_button(w: int, h: int, look: dict) -> Image.Image:
-    """A flat face with a 1px line, an optional inner line and a top sheen.
+    """A face with a 1px line, an optional inner line, a top sheen and a bottom shade.
 
-    Without a fill the face is clear: a frame drawn over whatever is beneath.
+    ``glow`` shades the face from that colour at the top down to ``fill``.
+
+    Sheen over shade reads as a raised, lit face. Without a fill the face is
+    clear: a frame drawn over whatever is beneath.
     """
     im = Image.new("RGBA", (w, h), _rgba(look.get("fill")) or (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
+    if look.get("glow") and look.get("fill"):  # face lit from above: glow at the top fading to fill
+        for y in range(h):
+            k = y / max(h - 1, 1)
+            c = tuple(round(a + (b - a) * k) for a, b in zip(look["glow"], look["fill"]))
+            d.line((0, y, w - 1, y), fill=_rgba(c))
     if look.get("sheen") and h > 4:
         d.line((1, 1, w - 2, 1), fill=_rgba(look["sheen"]))
+    if look.get("shade") and h > 4:
+        d.line((1, h - 2, w - 2, h - 2), fill=_rgba(look["shade"]))
+        if look.get("fill"):  # a softer second row: halfway from the face to the shade
+            half = tuple((a + b) // 2 for a, b in zip(look["fill"], look["shade"]))
+            d.line((1, h - 3, w - 2, h - 3), fill=_rgba(half))
     d.rectangle((0, 0, w - 1, h - 1), outline=_rgba(look["line"]))
     if look.get("inner") and w > 4 and h > 4:
         d.rectangle((1, 1, w - 2, h - 2), outline=_rgba(look["inner"]))
@@ -427,9 +440,52 @@ def repoint(
     return out
 
 
+TEMPLATES = "EQUI_Templates.xml"
+TEMPLATE_STATES = ("Normal", "Flyby", "Pressed", "PressedFlyby", "Disabled")
+
+
+def declare_templates(animations_xml: str, templates_xml: str, specs: list[dict]) -> tuple[str, str]:
+    """New button styles of our own: an animation per state, and the ButtonDrawTemplate using them.
+
+    Each spec is ``{name = "Toggle", size = [w, h]}``: animations ``A_Veeshan<name><State>``
+    and template ``BDT_Veeshan<name>``. The animations start as blank atlas spots; a
+    ``[[piece]]`` rule then draws them like any of Daybreak's.
+    """
+    nl = "\r\n" if "\r\n" in animations_xml else "\n"
+    anims, bdts = [], []
+    for t in specs:
+        w, h = t["size"]
+        base = f"A_Veeshan{t['name']}"
+        for state in TEMPLATE_STATES:
+            anims.append(
+                f'\t<Ui2DAnimation item="{base}{state}">{nl}\t\t<Cycle>true</Cycle>{nl}\t\t<Frames>{nl}'
+                f"\t\t\t<Texture>{ATLAS}</Texture>{nl}\t\t\t<Location>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}"
+                f"\t\t\t</Location>{nl}\t\t\t<Size>{nl}\t\t\t\t<CX>{w}</CX>{nl}\t\t\t\t<CY>{h}</CY>{nl}\t\t\t</Size>{nl}"
+                f"\t\t\t<Hotspot>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}\t\t\t</Hotspot>{nl}"
+                f"\t\t\t<Duration>1000</Duration>{nl}\t\t</Frames>{nl}\t</Ui2DAnimation>{nl}"
+            )
+        parts = "".join(f"\t\t<{s}>{base}{s}</{s}>{nl}" for s in TEMPLATE_STATES)
+        bdts.append(f'\t<ButtonDrawTemplate item="BDT_Veeshan{t["name"]}">{nl}{parts}\t</ButtonDrawTemplate>{nl}')
+
+    def before_end(xml: str, add: list[str]) -> str:
+        i = xml.rfind("</XML>")
+        if i < 0:
+            raise SystemExit("controls.toml: a file to add templates to has no </XML>")
+        return xml[:i] + "".join(add) + xml[i:]
+
+    return before_end(animations_xml, anims), before_end(templates_xml, bdts)
+
+
 def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     looks = _look_table(spec, tokens)
+    if spec.get("template"):
+        a, t = (out_dir / ANIMATIONS), (out_dir / TEMPLATES)
+        new_a, new_t = declare_templates(
+            a.read_bytes().decode("latin-1"), t.read_bytes().decode("latin-1"), spec["template"]
+        )
+        a.write_bytes(new_a.encode("latin-1"))
+        t.write_bytes(new_t.encode("latin-1"))
     # EQUI_Animations.xml first: it declares the atlas, and the client loads it before any window.
     files = (ANIMATIONS, *(f for f in spec.get("files", []) if f != ANIMATIONS))
     images = plan(out_dir, load_rules(spec, looks), looks, files)

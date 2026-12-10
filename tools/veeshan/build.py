@@ -64,7 +64,7 @@ def build(repo: Repo, out: Path | None = None) -> Path:
     if (repo.skin / "windows" / "inventory.toml").exists():
         apply_inventory(repo.skin / "windows" / "inventory.toml", out)
     if (repo.skin / "windows" / "pet.toml").exists():
-        apply_pet(repo.skin / "windows" / "pet.toml", out)
+        apply_pet(repo.skin / "windows" / "pet.toml", out, tokens if tokens_path.exists() else None)
     if (repo.skin / "bags.toml").exists():
         apply_bags(repo.skin / "bags.toml", out)
 

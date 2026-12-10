@@ -134,3 +134,21 @@ def test_well_fills_the_slot_and_recolors_rim_and_label():
     im = draw_well(original, {"fill": FILL, "line": LINE, "text": MARK})
     assert im.getpixel((0, 0))[:3] == LINE and im.getpixel((2, 2))[:3] == MARK
     assert im.getpixel((4, 4)) == FILL + (255,)
+
+
+def test_a_shaded_button_is_lit_at_the_top_and_dark_at_the_bottom():
+    top, bottom = (120, 80, 40), (20, 10, 5)
+    im = draw_button(48, 24, {"glow": top, "fill": bottom, "line": LINE, "shade": (0, 0, 0)})
+    assert im.getpixel((24, 3))[0] > im.getpixel((24, 18))[0]
+    assert im.getpixel((24, 22))[:3] == (0, 0, 0)
+
+
+def test_a_new_button_style_declares_an_animation_per_state_and_its_template():
+    from veeshan.controls import TEMPLATE_STATES, declare_templates
+
+    anims, templates = declare_templates(ANIMS, "<XML>\r\n</XML>\r\n", [{"name": "Toggle", "size": [48, 24]}])
+    for state in TEMPLATE_STATES:
+        assert f'<Ui2DAnimation item="A_VeeshanToggle{state}">' in anims
+        assert f"<{state}>A_VeeshanToggle{state}</{state}>" in templates
+    assert '<ButtonDrawTemplate item="BDT_VeeshanToggle">' in templates
+    assert anims.rstrip().endswith("</XML>") and templates.rstrip().endswith("</XML>")

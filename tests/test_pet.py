@@ -67,3 +67,17 @@ def test_backing_stays_inside_the_window():
         _, after = _variant(name)
         for tag in ("LeftAnchorOffset", "RightAnchorOffset", "BottomAnchorOffset"):
             assert _v(after, "PetInfoBacking", tag) == 0, (name, tag)
+
+
+def test_command_buttons_use_the_toggle_style_with_gold_text_when_on():
+    from veeshan.pet import style_commands
+
+    button = (
+        '\t<Button item="PIW_Pet3_Button">\r\n\t\t<Style_Checkbox>true</Style_Checkbox>\r\n'
+        "\t\t<PressedColor>\r\n\t\t\t<R>1</R>\r\n\t\t\t<G>2</G>\r\n\t\t\t<B>3</B>\r\n\t\t</PressedColor>\r\n"
+        "\t\t<Template>BDT_SmallNormal</Template>\r\n\t</Button>\r\n"
+    )
+    out = style_commands(button, "BDT_VeeshanToggle", (248, 214, 140))
+    assert "<Template>BDT_VeeshanToggle</Template>" in out
+    assert "<R>248</R>" in out and "<G>214</G>" in out and "<B>140</B>" in out
+    assert "\t\t<FontShadow>true</FontShadow>\r\n\t\t<Template>" in out
