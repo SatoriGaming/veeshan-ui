@@ -20,7 +20,7 @@
 		<RightAnchorOffset>{{ r }}</RightAnchorOffset>
 		<BottomAnchorOffset>{{ b }}</BottomAnchorOffset>
 {%- endmacro -%}
-{%- macro label(item, sid, eqtype, font, col, text, l, t, r, b, rl=false, align="left", lt=true, stat=false) -%}
+{%- macro label(item, sid, eqtype, font, col, text, l, t, r, b, rl=false, align="left", lt=true) -%}
 {{ "\t" }}<Label item="{{ item }}">
 		<ScreenID>{{ sid }}</ScreenID>
 {%- if eqtype %}
@@ -29,12 +29,6 @@
 		<Font>{{ font }}</Font>
 		<Text>{{ text }}</Text>
 {{ rgb("TextColor", col) }}
-{%- if stat %}
-{#- The client paints these green (positive), red (negative) or grey (neutral),
-    whatever TextColor says. Testing whether DisabledColor sets the grey. #}
-{{ rgb("DisabledColor", col) }}
-		<FontShadowOffset>2</FontShadowOffset>
-{%- endif %}
 		<NoWrap>true</NoWrap>
 		<AlignCenter>{{ tf(align == "center") }}</AlignCenter>
 		<AlignRight>{{ tf(align == "right") }}</AlignRight>

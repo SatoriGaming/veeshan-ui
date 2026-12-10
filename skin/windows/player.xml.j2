@@ -168,7 +168,7 @@
 {{ m.gauge("PW_Rune_Overlay", "PW_Rune_Overlay", 304, c.rune, 1, hp_t, 1, hp_b, background=false, text_y=15) }}
 {{ m.gauge("Pet_HP", "PetHP", 16, c.pet_hp, 1, hp_b - 2, 1, hp_b, background=false) }}
 {{ m.label("PW_VHPTag", "PW_VHPTag", None, d.tag_font, c.tag, "HP", 5, hp_t + d.tag_dy, tag_r, hp_b, rl=true) }}
-{{ m.label("PW_HPNumbers", "PW_HPNumbers", 70, d.hp_font, c.value, "0", tag_r, hp_t + d.hp_dy, pct + 6, hp_b, align="right", stat=true) }}
+{{ m.label("PW_HPNumbers", "PW_HPNumbers", 70, d.hp_font, c.value, "0", tag_r, hp_t + d.hp_dy, pct + 6, hp_b, align="right") }}
 {{ m.label("Player_HPLabel", "HPLabel", 19, d.hp_font, c.value, "100", pct, hp_t + d.hp_dy, 4, hp_b, lt=false, align="right") }}
 {{ m.empty("Label", "Player_HPPercLabel", "HPPerLabel") }}
 
@@ -178,7 +178,7 @@
 {{ m.gauge("Server_Tick", "Server_Tick", 183, c.timer, 1, mp_b - 2, 1, mp_b, background=false) }}
 {{ m.label("PW_VManaTag", "PW_VManaTag", None, d.tag_font, c.tag, "Mana", 5, mp_t + d.tag_dy, tag_r, mp_b, rl=true) }}
 {{ m.label("PW_Castspell_Name", "PW_Castspell_Name", 134, d.bar_font, c.value, "", tag_r, mp_t + d.bar_dy, 120, mp_b) }}
-{{ m.label("PW_MPNumbers", "PW_MPNumbers", 1006, d.bar_font, c.value, "0", tag_r, mp_t + d.bar_dy, pct + 6, mp_b, align="right", stat=true) }}
+{{ m.label("PW_MPNumbers", "PW_MPNumbers", 1006, d.bar_font, c.value, "0", tag_r, mp_t + d.bar_dy, pct + 6, mp_b, align="right") }}
 {{ m.label("Player_ManaLabel", "ManaLabel", 20, d.bar_font, c.value, "100", pct, mp_t + d.bar_dy, 4, mp_b, lt=false, align="right") }}
 {{ m.empty("Label", "Player_ManaPercLabel", "ManPercLabel") }}
 
@@ -187,7 +187,7 @@
 {{ m.gauge("Mainhand_Timer", "Mainhand_Timer", 184, c.timer, 1, en_b - 2, 1, en_b - 1, background=false) }}
 {{ m.gauge("Offhand_Timer", "Offhand_Timer", 185, c.timer, 1, en_b - 1, 1, en_b, background=false) }}
 {{ m.label("PW_VEndTag", "PW_VEndTag", None, d.tag_font, c.tag, "Endurance", 5, en_t + d.tag_dy, tag_r, en_b, rl=true) }}
-{{ m.label("PW_ENNumbers", "PW_ENNumbers", 129, d.bar_font, c.value, "0", tag_r, en_t + d.bar_dy, pct + 6, en_b, align="right", stat=true) }}
+{{ m.label("PW_ENNumbers", "PW_ENNumbers", 129, d.bar_font, c.value, "0", tag_r, en_t + d.bar_dy, pct + 6, en_b, align="right") }}
 {{ m.label("Player_FatigueLabel", "FatigueLabel", 21, d.bar_font, c.value, "100", pct, en_t + d.bar_dy, 4, en_b, lt=false, align="right") }}
 {{ m.empty("Label", "Player_FatiguePercLabel", "FatiguePercLabel") }}
 
