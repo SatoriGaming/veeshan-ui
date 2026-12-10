@@ -41,8 +41,8 @@ buff_icon = 21
 buff_height = 70
 
 [colors]
-name = "text.body"
-meta = "text.muted"
+name = "text.cool"   # white: easiest to read (the client never tints these by con)
+meta = "text.cool"
 value = "text.cool"
 hp = "gauge.hp"
 mana = "gauge.mana"

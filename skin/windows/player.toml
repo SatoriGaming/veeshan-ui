@@ -45,8 +45,8 @@ buff_icon = 21       # buffs strip: Daybreak's size, 3 rows
 buff_height = 70
 
 [colors]
-name = "text.heading"
-meta = "text.muted"
+name = "text.cool"   # white text throughout, for readability
+meta = "text.cool"
 tag = "text.cool"
 value = "text.cool"
 good = "state.good"
