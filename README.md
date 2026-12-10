@@ -2,7 +2,7 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
-**Current release: [v1.0.1](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-08).
+**Current release: [v1.0.2](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-08).
 
 ![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
 
@@ -47,6 +47,7 @@ After v1.0.0, each Game Release gets a matching Veeshan release:
 
 | Release | Game Release | Notes |
 |---|---|---|
+| **v1.0.2** | 2026-12-08, Rulers of Kunark | White player and target text, % on XP and AA, highlighted active pet commands, clearer casting and endurance bars |
 | **v1.0.1** | 2026-12-08, Rulers of Kunark | New Combat Text options and floating text anchors, pet buff options, slider value entry |
 | **v1.0.0** | 2026-12-01 | First full release |
 

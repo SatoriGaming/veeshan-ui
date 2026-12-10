@@ -195,9 +195,11 @@
 {{ m.gauge("PW_ExpGauge", "ExpGauge", 4, c.xp, 1, xp_t, half, xp_b, lines=true, rl=true) }}
 {{ m.gauge("PW_AltAdvGauge", "AltAdvGauge", 5, c.aa, half + 4, xp_t, 1, xp_b, lines=true) }}
 {{ m.label("PW_VXPTag", "PW_VXPTag", None, 1, c.meta, "XP", 3, xl_t, 30, xl_b, rl=true) }}
-{{ m.label("PW_ExpLabel", "ExpLabel", 26, 1, c.meta, "100", 20, xl_t, half, xl_b, rl=true, align="right") }}
+{{ m.label("PW_ExpLabel", "ExpLabel", 26, 1, c.meta, "100", 20, xl_t, half - 10, xl_b, rl=true, align="right") }}
+{{ m.label("PW_VXPPct", "PW_VXPPct", None, 1, c.meta, "%", half - 10, xl_t, half, xl_b, rl=true, align="right") }}
 {{ m.label("PW_VAATag", "PW_VAATag", None, 1, c.meta, "AA", half + 6, xl_t, half + 36, xl_b, rl=true) }}
-{{ m.label("PW_AltAdvLabel", "AltAdvLabel", 27, 1, c.meta, "", half + 24, xl_t, 3, xl_b, align="right") }}
+{{ m.label("PW_AltAdvLabel", "AltAdvLabel", 27, 1, c.meta, "", half + 24, xl_t, 13, xl_b, align="right") }}
+{{ m.label("PW_VAAPct", "PW_VAAPct", None, 1, c.meta, "%", 13, xl_t, 3, xl_b, lt=false, align="right") }}
 
 	<!-- Stance on the left; invocation or arte on the right. -->
 {{ m.label("PW_StanceInfo", "PW_StanceInfo", 1026, 2, c.meta, "", 3, st_t, half, st_b, rl=true) }}
@@ -317,7 +319,7 @@
               "PW_GroupRoleTank", "PW_GroupRoleAssist", "PW_GroupRolePuller", "PW_GroupRoleMarkNPC",
               "PW_AggroPctPlayerLabel", "PW_AggroNameSecondaryLabel", "PW_AggroPctSecondaryLabel",
               "PW_StanceInfo", "PW_InvocationInfo", "PW_ArteInfo",
-              "PW_ExpGauge", "PW_VXPTag", "PW_ExpLabel", "PW_AltAdvGauge", "PW_VAATag", "PW_AltAdvLabel",
+              "PW_ExpGauge", "PW_VXPTag", "PW_ExpLabel", "PW_VXPPct", "PW_AltAdvGauge", "PW_VAATag", "PW_AltAdvLabel", "PW_VAAPct",
               "PW_VName", "PW_Level", "PW_Class", "PW_HPNumbers", "PW_ENNumbers", "PW_Castspell_Name", "Player_ManaLabel"] %}
 		<Pieces>{{ p }}</Pieces>
 {%- endfor %}
