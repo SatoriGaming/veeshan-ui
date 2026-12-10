@@ -9,7 +9,7 @@
 #   └─────────────────────────────────────┘
 #
 # Colors come from the global restyle (pet health is gauge.pet_hp), except the
-# command buttons below.
+# command buttons' text below.
 
 [rearrange]
 files = ["EQUI_PetInfoWindow.xml", "EQUI_PetInfoWindow1.xml", "EQUI_PetInfoWindow2.xml"]
@@ -28,5 +28,4 @@ buff_left = 0        # buff icons from the panel's left edge: 5px in from the wi
                      # (Daybreak: 4, 9px in; -4 ran the first icon under the frame)
 
 [buttons]
-template = "BDT_VeeshanToggle"   # raised 3D face, gold-lit when on (skin/controls.toml look.toggle)
-on_text = "text.heading"         # gold text on the command in effect, like an active tab
+on_text = "text.heading"   # gold text on the command in effect, like an active tab

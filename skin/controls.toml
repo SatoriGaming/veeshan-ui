@@ -27,15 +27,6 @@ pressed       = { fill = "surface.sunken", line = "border.edge",      inner = "b
 pressed_flyby = { fill = "surface.sunken", line = "border.highlight", inner = "border.muted" }
 disabled      = { fill = "surface.base",   line = "border.mid" }
 
-# Toggle buttons (pet commands): raised, lit from above and shadowed below;
-# when on, a gold rim on a warm, brighter face so the active ones stand out.
-[look.toggle]
-normal        = { glow = "border.mid",   fill = "surface.base",   line = "border.muted",     sheen = "border.muted",     shade = "surface.sunken" }
-flyby         = { glow = "border.muted", fill = "surface.hover",  line = "border.edge",      sheen = "border.edge",      shade = "surface.sunken" }
-pressed       = { glow = "border.muted", fill = "border.mid",     line = "border.highlight", sheen = "text.heading",     shade = "border.outer" }
-pressed_flyby = { glow = "border.muted", fill = "border.mid",     line = "text.heading",     sheen = "text.heading",     shade = "border.outer" }
-disabled      = { fill = "surface.base", line = "border.mid" }
-
 [look.glyph]
 normal        = { color = "text.muted" }
 flyby         = { color = "text.heading" }
@@ -75,16 +66,6 @@ normal = { fill = "surface.sunken", line = "border.muted", text = "text.muted" }
 
 [look.line]
 normal = { color = "border.muted" }
-
-# Button styles of our own (BDT_Veeshan<name>), drawn by a [[piece]] rule below.
-[[template]]
-name = "Toggle"      # the pet window's command buttons
-size = [48, 24]      # the small button's size, so it stretches the same
-
-[[piece]]
-match = '^A_VeeshanToggle'
-draw = "button"
-look = "toggle"
 
 # Push buttons: regular, small, big, square, small square.
 [[piece]]

@@ -84,25 +84,21 @@ def rearrange(text: str, d: dict) -> str:
 _COMMAND = re.compile(r'<Button item="PIW_Pet\d+_Button">.*?</Button>', re.S)
 
 
-def style_commands(text: str, template: str, on: tuple[int, int, int]) -> str:
-    """The command buttons (Attack, Back, ...): our toggle art, gold text when on, a text shadow.
+def color_commands(text: str, on: tuple[int, int, int]) -> str:
+    """The command buttons (Attack, Back, ...): the active one's text in ``on``.
 
-    The client turns a button "on" (checked) for the command in effect, so the
-    pressed colour is what makes the active one stand out.
+    The client checks the button of the command in effect, and a checked
+    button draws its text in the pressed colour (the restyle adds one).
     """
     r, g, b = on
 
     def one(m: re.Match[str]) -> str:
-        body = m.group(0)
-        body = re.sub(r"<Template>[^<]*</Template>", f"<Template>{template}</Template>", body, count=1)
         body, n = re.subn(
             r"(<PressedColor>\s*<R>)\d+(</R>\s*<G>)\d+(</G>\s*<B>)\d+(</B>)",
-            rf"\g<1>{r}\g<2>{g}\g<3>{b}\g<4>", body, count=1,
+            rf"\g<1>{r}\g<2>{g}\g<3>{b}\g<4>", m.group(0), count=1,
         )
         if not n:
             raise SystemExit("pet.toml: a pet command button has no <PressedColor> (the restyle adds it)")
-        if "<FontShadow>" not in body:
-            body = re.sub(r"(\r?\n)([ \t]*)(<Template>)", r"\1\2<FontShadow>true</FontShadow>\1\2\3", body, count=1)
         return body
 
     new, n = _COMMAND.subn(one, text)
@@ -113,13 +109,13 @@ def style_commands(text: str, template: str, on: tuple[int, int, int]) -> str:
 
 def apply_pet(spec_path: Path, out_dir: Path, tokens: Tokens | None = None) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
-    buttons = spec.get("buttons")
+    on = spec.get("buttons", {}).get("on_text")
     done = []
     for name in spec["rearrange"]["files"]:
         path = out_dir / name
         text = rearrange(path.read_bytes().decode("latin-1"), spec["design"])
-        if buttons and tokens:
-            text = style_commands(text, buttons["template"], tokens.color(buttons["on_text"]))
+        if on and tokens:
+            text = color_commands(text, tokens.color(on))
         path.write_bytes(text.encode("latin-1"))
         done.append(name)
     return done
