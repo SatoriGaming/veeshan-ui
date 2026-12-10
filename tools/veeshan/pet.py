@@ -84,18 +84,22 @@ def rearrange(text: str, d: dict) -> str:
 _COMMAND = re.compile(r'<Button item="PIW_Pet\d+_Button">.*?</Button>', re.S)
 
 
-def color_commands(text: str, on: tuple[int, int, int]) -> str:
-    """The command buttons (Attack, Back, ...): the active one's text in ``on``.
+def style_commands(text: str, on: tuple[int, int, int], template: str | None = None) -> str:
+    """The command buttons (Attack, Back, ...): the active one's text in ``on``, and its art from ``template``.
 
-    The client checks the button of the command in effect, and a checked
-    button draws its text in the pressed colour (the restyle adds one).
+    The client checks the button of the command in effect; a checked button
+    draws its text in the pressed colour (the restyle adds one) and its
+    template's Pressed art.
     """
     r, g, b = on
 
     def one(m: re.Match[str]) -> str:
+        body = m.group(0)
+        if template:
+            body = re.sub(r"<Template>[^<]*</Template>", f"<Template>{template}</Template>", body, count=1)
         body, n = re.subn(
             r"(<PressedColor>\s*<R>)\d+(</R>\s*<G>)\d+(</G>\s*<B>)\d+(</B>)",
-            rf"\g<1>{r}\g<2>{g}\g<3>{b}\g<4>", m.group(0), count=1,
+            rf"\g<1>{r}\g<2>{g}\g<3>{b}\g<4>", body, count=1,
         )
         if not n:
             raise SystemExit("pet.toml: a pet command button has no <PressedColor> (the restyle adds it)")
@@ -109,13 +113,14 @@ def color_commands(text: str, on: tuple[int, int, int]) -> str:
 
 def apply_pet(spec_path: Path, out_dir: Path, tokens: Tokens | None = None) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
-    on = spec.get("buttons", {}).get("on_text")
+    buttons = spec.get("buttons", {})
+    on = buttons.get("on_text")
     done = []
     for name in spec["rearrange"]["files"]:
         path = out_dir / name
         text = rearrange(path.read_bytes().decode("latin-1"), spec["design"])
         if on and tokens:
-            text = color_commands(text, tokens.color(on))
+            text = style_commands(text, tokens.color(on), buttons.get("template"))
         path.write_bytes(text.encode("latin-1"))
         done.append(name)
     return done

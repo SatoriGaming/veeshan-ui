@@ -134,3 +134,22 @@ def test_well_fills_the_slot_and_recolors_rim_and_label():
     im = draw_well(original, {"fill": FILL, "line": LINE, "text": MARK})
     assert im.getpixel((0, 0))[:3] == LINE and im.getpixel((2, 2))[:3] == MARK
     assert im.getpixel((4, 4)) == FILL + (255,)
+
+
+def test_a_new_button_style_draws_some_states_and_borrows_the_rest():
+    from veeshan.controls import declare_templates
+
+    spec = [{"name": "Held", "size": [48, 24], "draw": ["Pressed", "PressedFlyby"], "borrow": "A_SmallBtn"}]
+    anims, templates = declare_templates(ANIMS, "<XML>\r\n</XML>\r\n", spec)
+    assert '<Ui2DAnimation item="A_VeeshanHeldPressed">' in anims
+    assert '<Ui2DAnimation item="A_VeeshanHeldNormal">' not in anims
+    assert '<ButtonDrawTemplate item="BDT_VeeshanHeld">' in templates
+    assert "<Pressed>A_VeeshanHeldPressed</Pressed>" in templates
+    assert "<Normal>A_SmallBtnNormal</Normal>" in templates
+    assert templates.rstrip().endswith("</XML>")
+
+
+def test_a_shadowbox_is_darkest_along_its_top_and_left():
+    im = draw_button(48, 24, {"fill": FILL, "line": MARK, "inset": (0, 0, 0)})
+    assert sum(im.getpixel((1, 12))[:3]) < sum(im.getpixel((24, 12))[:3])
+    assert sum(im.getpixel((24, 1))[:3]) < sum(im.getpixel((24, 20))[:3])

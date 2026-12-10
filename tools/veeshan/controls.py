@@ -123,6 +123,13 @@ def draw_button(w: int, h: int, look: dict) -> Image.Image:
     d.rectangle((0, 0, w - 1, h - 1), outline=_rgba(look["line"]))
     if look.get("inner") and w > 4 and h > 4:
         d.rectangle((1, 1, w - 2, h - 2), outline=_rgba(look["inner"]))
+    if look.get("inset") and look.get("fill") and w > 8 and h > 8:
+        # Shadowbox: the face sunk under the rim, darkest along its top and left edges.
+        x0 = y0 = 2 if look.get("inner") else 1
+        for i, k in enumerate((0.75, 0.45, 0.2)):
+            c = tuple(round(f + (s - f) * k) for f, s in zip(look["fill"], look["inset"]))
+            d.line((x0 + i, y0 + i, w - 1 - x0, y0 + i), fill=_rgba(c))
+            d.line((x0 + i, y0 + i, x0 + i, h - 1 - y0), fill=_rgba(c))
     return im
 
 
@@ -427,9 +434,58 @@ def repoint(
     return out
 
 
+TEMPLATES = "EQUI_Templates.xml"
+TEMPLATE_STATES = ("Normal", "Flyby", "Pressed", "PressedFlyby", "Disabled")
+
+
+def declare_templates(animations_xml: str, templates_xml: str, specs: list[dict]) -> tuple[str, str]:
+    """Button styles of our own: ``BDT_Veeshan<name>``.
+
+    Each spec is ``{name, size = [w, h], draw = [states], borrow = "A_SmallBtn"}``.
+    States in ``draw`` get new animations, ``A_Veeshan<name><State>``, as blank
+    atlas spots that a ``[[piece]]`` rule then draws; the rest borrow the
+    existing ``<borrow><State>`` animations.
+    """
+    nl = "\r\n" if "\r\n" in animations_xml else "\n"
+    anims, bdts = [], []
+    for t in specs:
+        w, h = t["size"]
+        base = f"A_Veeshan{t['name']}"
+        drawn = set(t.get("draw", TEMPLATE_STATES))
+        for state in TEMPLATE_STATES:
+            if state not in drawn:
+                continue
+            anims.append(
+                f'\t<Ui2DAnimation item="{base}{state}">{nl}\t\t<Cycle>true</Cycle>{nl}\t\t<Frames>{nl}'
+                f"\t\t\t<Texture>{ATLAS}</Texture>{nl}\t\t\t<Location>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}"
+                f"\t\t\t</Location>{nl}\t\t\t<Size>{nl}\t\t\t\t<CX>{w}</CX>{nl}\t\t\t\t<CY>{h}</CY>{nl}\t\t\t</Size>{nl}"
+                f"\t\t\t<Hotspot>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}\t\t\t</Hotspot>{nl}"
+                f"\t\t\t<Duration>1000</Duration>{nl}\t\t</Frames>{nl}\t</Ui2DAnimation>{nl}"
+            )
+        parts = "".join(
+            f"\t\t<{s}>{base if s in drawn else t['borrow']}{s}</{s}>{nl}" for s in TEMPLATE_STATES
+        )
+        bdts.append(f'\t<ButtonDrawTemplate item="BDT_Veeshan{t["name"]}">{nl}{parts}\t</ButtonDrawTemplate>{nl}')
+
+    def before_end(xml: str, add: list[str]) -> str:
+        i = xml.rfind("</XML>")
+        if i < 0:
+            raise SystemExit("controls.toml: a file to add templates to has no </XML>")
+        return xml[:i] + "".join(add) + xml[i:]
+
+    return before_end(animations_xml, anims), before_end(templates_xml, bdts)
+
+
 def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     looks = _look_table(spec, tokens)
+    if spec.get("template"):
+        a, t = (out_dir / ANIMATIONS), (out_dir / TEMPLATES)
+        new_a, new_t = declare_templates(
+            a.read_bytes().decode("latin-1"), t.read_bytes().decode("latin-1"), spec["template"]
+        )
+        a.write_bytes(new_a.encode("latin-1"))
+        t.write_bytes(new_t.encode("latin-1"))
     # EQUI_Animations.xml first: it declares the atlas, and the client loads it before any window.
     files = (ANIMATIONS, *(f for f in spec.get("files", []) if f != ANIMATIONS))
     images = plan(out_dir, load_rules(spec, looks), looks, files)

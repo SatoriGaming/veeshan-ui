@@ -27,6 +27,12 @@ pressed       = { fill = "surface.sunken", line = "border.edge",      inner = "b
 pressed_flyby = { fill = "surface.sunken", line = "border.highlight", inner = "border.muted" }
 disabled      = { fill = "surface.base",   line = "border.mid" }
 
+# Held toggles (the pet's active commands): a gold shadowbox, the face sunk
+# under a bright rim. Only the held states are drawn; the rest are the small button's.
+[look.held]
+normal        = { fill = "surface.raised", line = "text.heading",     inner = "border.highlight", inset = "surface.sunken" }
+pressed_flyby = { fill = "surface.hover",  line = "text.heading",     inner = "text.heading",     inset = "surface.sunken" }
+
 [look.glyph]
 normal        = { color = "text.muted" }
 flyby         = { color = "text.heading" }
@@ -66,6 +72,18 @@ normal = { fill = "surface.sunken", line = "border.muted", text = "text.muted" }
 
 [look.line]
 normal = { color = "border.muted" }
+
+# Button styles of our own (BDT_Veeshan<name>), drawn by a [[piece]] rule below.
+[[template]]
+name = "Held"                    # the pet window's command buttons
+size = [48, 24]                  # the small button's size, so it stretches the same
+draw = ["Pressed", "PressedFlyby"]
+borrow = "A_SmallBtn"            # the other states: the plain small button
+
+[[piece]]
+match = '^A_VeeshanHeld'
+draw = "button"
+look = "held"
 
 # Push buttons: regular, small, big, square, small square.
 [[piece]]
