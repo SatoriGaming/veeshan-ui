@@ -84,13 +84,14 @@
 		<ScreenID>A_TargetBoxStaticAnimFill</ScreenID>
 	</StaticAnimation>
 
-	<!-- Header: level and class. -->
-{{ m.label("Target_Level", "Target_Level", 1001, d.meta_font, c.meta, "", 3, 1, 26, d.header, rl=true) }}
-{{ m.label("Target_Class", "Target_Class", 1000, d.meta_font, c.meta, "", 30, 1, 4, d.header) }}
+	<!-- Header: level and class. No TextColor on these or the name: testing
+	     whether the client tints them with the target's con colour. -->
+{{ m.label("Target_Level", "Target_Level", 1001, d.meta_font, None, "", 3, 1, 26, d.header, rl=true) }}
+{{ m.label("Target_Class", "Target_Class", 1000, d.meta_font, None, "", 30, 1, 4, d.header) }}
 
 	<!-- HP with the target's name in it. -->
 {{ m.gauge("Target_HP", "TargetHP", 6, c.hp, 1, hp_t, 1, hp_b, text_x=-1000, text_y=-1000, font=d.name_font, text_col=c.name) }}
-{{ m.gauge("Target_HP_NameOnly", "TargetHP", 6, c.hp, 2, hp_t, pct + 6, hp_b, offset_y=-1000, text_x=4, text_y=d.name_dy, font=d.name_font, text_col=c.name, draw=false) }}
+{{ m.gauge("Target_HP_NameOnly", "TargetHP", 6, c.hp, 2, hp_t, pct + 6, hp_b, offset_y=-1000, text_x=4, text_y=d.name_dy, font=d.name_font, draw=false) }}
 {{ m.label("Target_HPLabel", "HPLabel", 29, d.hp_font, c.value, "100", pct, hp_t + d.hp_dy, 4, hp_b, lt=false, align="right") }}
 {{ m.empty("Label", "Target_HPPercLabel", "HPPercLabel") }}
 

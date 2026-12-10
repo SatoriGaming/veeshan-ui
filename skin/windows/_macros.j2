@@ -28,7 +28,9 @@
 {%- endif %}
 		<Font>{{ font }}</Font>
 		<Text>{{ text }}</Text>
+{%- if col %}
 {{ rgb("TextColor", col) }}
+{%- endif %}
 		<NoWrap>true</NoWrap>
 		<AlignCenter>{{ tf(align == "center") }}</AlignCenter>
 		<AlignRight>{{ tf(align == "right") }}</AlignRight>
