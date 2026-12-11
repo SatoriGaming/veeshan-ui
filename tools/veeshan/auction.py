@@ -84,6 +84,17 @@ def set_columns(text: str, widths: list[int]) -> str:
     return _edit(text, "BZR_ItemList", fn)
 
 
+def head_column(text: str, index: int, words: str) -> str:
+    """Put a heading on a result column Daybreak leaves blank."""
+    def fn(body: str) -> str:
+        col = list(re.finditer(r"<Columns>.*?</Columns>", body, re.S))[index]
+        new, n = re.subn(r"<Heading></Heading>", f"<Heading>{words}</Heading>", col.group(0))
+        if n != 1:
+            raise SystemExit(f"auction.toml: Daybreak's result column {index} is no longer blank; review it.")
+        return body[: col.start()] + new + body[col.end():]
+    return _edit(text, "BZR_ItemList", fn)
+
+
 def rearrange(text: str, d: dict, tokens: Tokens) -> str:
     # Every control Daybreak shows must have a place here, or a new one would land on top of ours.
     pieces = re.findall(r"<Pieces>([^<]+)</Pieces>", _block(text, WINDOW).group(0))
@@ -101,10 +112,16 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
     text, n = re.subn(r"<Header>Header_PlatCoin</Header>", f"<Heading>{d['price_heading']}</Heading>", text)
     if n != 1:
         raise SystemExit("auction.toml: Daybreak's price column no longer has the platinum coin heading; review it.")
+    text = head_column(text, 7, d["buy_heading"])
     for item in d["boxes"]:
-        if item.endswith(("Combobox", "Input")):
+        combo = item.endswith("Combobox")
+        if combo or item.endswith("Input"):
+            frame = d["combo_template" if combo else "field_template"]
             text = _edit(text, item, lambda b: re.sub(
-                r"<DrawTemplate>[^<]*</DrawTemplate>", f"<DrawTemplate>{d['field_template']}</DrawTemplate>", b, count=1))
+                r"<DrawTemplate>[^<]*</DrawTemplate>", f"<DrawTemplate>{frame}</DrawTemplate>", b, count=1))
+        if combo:
+            text = _edit(text, item, lambda b: re.sub(
+                r"<Button>[^<]*</Button>", f"<Button>{d['combo_button']}</Button>", b, count=1))
     for item, height in d["list_height"].items():
         text = dropdown(text, item, height)
     for item in d["buttons"]["items"]:

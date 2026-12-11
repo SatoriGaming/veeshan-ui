@@ -15,6 +15,7 @@
 #         slider_thumb  knob (button colors) plus the groove after it
 #         slider_fill   filled part of a slider: gradient from..to in the groove
 #         slider_track  empty groove (slider end caps)
+#         arrow_cell    a dropdown's down arrow on a face, with a line at its left
 #         well    item slot: Daybreak's rim and label kept, recolored, on a solid fill
 #
 # Animations are read from EQUI_Animations.xml and from these windows' own files:
@@ -39,6 +40,13 @@ normal        = { fill = "border.mid",     line = "border.highlight", sheen = "b
 flyby         = { fill = "border.muted",   line = "text.heading",     sheen = "border.highlight" }
 pressed       = { fill = "border.outer",   line = "border.highlight", inner = "border.mid" }
 disabled      = { fill = "surface.base",   line = "border.mid" }
+
+# A dropdown's arrow.
+[look.arrow]
+normal        = { fill = "surface.raised", line = "border.mid", color = "text.heading" }
+flyby         = { fill = "surface.hover",  line = "border.mid", color = "text.heading" }
+pressed       = { fill = "surface.sunken", line = "border.mid", color = "border.highlight" }
+disabled      = { fill = "surface.base",   line = "border.mid", color = "text.disabled" }
 
 [look.glyph]
 normal        = { color = "text.muted" }
@@ -101,6 +109,15 @@ size = [100, 24]                 # the regular button's size
 match = '^A_VeeshanPrimary'
 draw = "button"
 look = "primary"
+
+[[template]]
+name = "Arrow"                   # the Auction House's dropdowns
+size = [12, 22]                  # Daybreak's dropdown arrow's size
+
+[[piece]]
+match = '^A_VeeshanArrow'
+draw = "arrow_cell"
+look = "arrow"
 
 # Push buttons: regular, small, big, square, small square.
 [[piece]]

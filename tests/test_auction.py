@@ -66,11 +66,17 @@ def test_every_dropdown_stretches_and_every_box_has_padding():
     edits = re.findall(r"<Editbox item=.*?</Editbox>", out, re.S)
     assert len(combos) == len(D["list_height"])
     assert all(c.count("<AutoStretchList>true<") == 1 for c in combos)
-    assert all(f"<DrawTemplate>{D['field_template']}<" in x for x in combos + edits)
+    assert all(f"<DrawTemplate>{D['field_template']}<" in x for x in edits)
+    assert all(f"<DrawTemplate>{D['combo_template']}<" in x and f"<Button>{D['combo_button']}<" in x for x in combos)
 
 
-def test_price_has_a_word_for_its_heading_and_columns_keep_their_order():
+def test_price_and_buy_have_a_word_for_its_heading_and_columns_keep_their_order():
     out = rearrange(BASE, D, TOKENS)
     cols = re.findall(r"<Columns>.*?</Columns>", re.search(r'<Listbox item="BZR_ItemList">.*?</Listbox>', out, re.S).group(0), re.S)
     heads = [re.search(r"<Heading>([^<]*)<", c).group(1) for c in cols]
-    assert heads == ["", "Item Name", "Exalt", "Qty", "Price", "", "Seller", "", "Stat"]
+    assert heads == ["", "Item Name", "Exalt", "Qty", "Price", "", "Seller", D["buy_heading"], "Stat"]
+
+
+def test_the_buy_button_fills_its_column():
+    width = D["columns"][7]
+    assert width - 4 <= D["boxes"]["BZR_BuyButton"][2] <= width

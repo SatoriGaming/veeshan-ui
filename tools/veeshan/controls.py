@@ -170,6 +170,21 @@ def draw_glyph(w: int, h: int, box: tuple[int, int, int, int], shape: str, color
     return _down(im, w, h)
 
 
+def draw_arrow_cell(w: int, h: int, look: dict) -> Image.Image:
+    """A dropdown's arrow in a cell of its own, for a combobox with a 2px border.
+
+    The client ends the open list 12px in from the box's outer edge, which is
+    this 12px piece's second column: the cell's line goes there to meet it.
+    """
+    im = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(im)
+    d.rectangle((2, 0, w - 1, h - 1), fill=_rgba(look["fill"]))
+    d.line((1, 0, 1, h - 1), fill=_rgba(look["line"]))
+    mid = (2 + w) // 2
+    im.alpha_composite(draw_glyph(w, h, (mid - 3, h // 2 - 3, mid + 4, h // 2 + 3), "down", look["color"]))
+    return im
+
+
 def tint(original: Image.Image, color: RGB) -> Image.Image:
     """The original's shape in one color: keeps its alpha and shading, swaps its hue."""
     gray = original.convert("L")
@@ -346,6 +361,8 @@ def render(src: Source, rule: Rule, looks: dict) -> Image.Image:
         return draw_button(src.w, src.h, look)
     if rule.draw == "glyph":
         return draw_glyph(src.w, src.h, src.content, rule.shape or "", look["color"])
+    if rule.draw == "arrow_cell":
+        return draw_arrow_cell(src.w, src.h, look)
     if rule.draw == "tint":
         return tint(src.image, look["color"])
     if rule.draw == "well":

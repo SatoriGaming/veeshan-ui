@@ -19,12 +19,15 @@ min_size = [760, 480]
 label_color = "text.muted"
 heading_color = "text.heading"
 line_color = "border.mid"
-field_template = "WDT_VeeshanField"   # boxes and dropdowns: padding before the text (skin/frames.toml)
+field_template = "WDT_VeeshanField"   # text boxes: padding before the text (skin/frames.toml)
+combo_template = "WDT_VeeshanCombo"   # dropdowns: less padding, so the open list lines up
+combo_button = "BDT_VeeshanArrow"
 # The game fills the result columns in Daybreak's order: change widths only.
 # icon, name, exalt, qty, price, gap, seller, buy, stat
 # The gap is an empty column; 0 hides it, as Daybreak hides columns elsewhere.
-columns = [20, 262, 44, 40, 80, 0, 100, 46, 80]
+columns = [20, 240, 44, 40, 80, 0, 90, 81, 64]
 price_heading = "Price"    # replaces the platinum coin
+buy_heading = "         Buy         "   # Daybreak's has none; headings start at the left, so spaces center it
 
 [list_height]              # how far each dropdown opens (Daybreak: 80)
 BZR_ClassSlotCombobox = 280
@@ -42,24 +45,24 @@ BZR_SellerNameInput = [-338, 8, -204, 32]
 BZR_QueryButton = [-196, 8, -86, 32]
 BZR_Default = [-78, 8, -10, 32]
 # Filters
-BZR_ClassSlotCombobox = [74, 72, 210, 97]
-BZR_RaceSlotCombobox = [74, 100, 210, 125]
-BZR_MinLevelInput = [74, 128, 136, 152]
-BZR_MaxLevelInput = [148, 128, 210, 152]
-BZR_ItemSlotCombobox = [74, 184, 210, 209]
-BZR_ItemTypeCombobox = [74, 212, 210, 237]
-BZR_StatSlotCombobox = [74, 240, 210, 265]
-BZR_ItemPrestigeCombobox = [74, 268, 210, 293]
-BZR_ItemAugmentCombobox = [74, 296, 210, 321]
-BZR_MinPriceInput = [74, 352, 136, 376]
-BZR_MaxPriceInput = [148, 352, 210, 376]
-BZR_MaxResultsPerTraderInput = [148, 380, 210, 404]
-BZR_WelcomeButton = [10, -30, 210, -6]
+BZR_ClassSlotCombobox = [74, 72, 222, 97]
+BZR_RaceSlotCombobox = [74, 100, 222, 125]
+BZR_MinLevelInput = [74, 128, 142, 152]
+BZR_MaxLevelInput = [154, 128, 222, 152]
+BZR_ItemSlotCombobox = [74, 184, 222, 209]
+BZR_ItemTypeCombobox = [74, 212, 222, 237]
+BZR_StatSlotCombobox = [74, 240, 222, 265]
+BZR_ItemPrestigeCombobox = [74, 268, 222, 293]
+BZR_ItemAugmentCombobox = [74, 296, 222, 321]
+BZR_MinPriceInput = [74, 352, 142, 376]
+BZR_MaxPriceInput = [154, 352, 222, 376]
+BZR_MaxResultsPerTraderInput = [154, 380, 222, 404]
+BZR_WelcomeButton = [10, -30, 222, -6]
 # Results
-BZR_ItemList = [228, 50, -10, -36]
+BZR_ItemList = [240, 50, -10, -36]
 BZR_RequestItemButton = [-186, -30, -102, -6]
 BZR_RequestPreviewButton = [-94, -30, -10, -6]
-BZR_BuyButton = [0, 0, 44, 20]          # the template the game copies into each row
+BZR_BuyButton = [0, 0, 80, 20]          # as wide as its column, so it sits centered; the template the game copies into each row
 
 [labels]                                 # box, then the new text ("" keeps Daybreak's)
 BZR_ItemNameLabel = [[10, 12, 76, 30], "Item Name"]
@@ -67,25 +70,25 @@ BZR_SellerNameLabel = [[-382, 12, -340, 30], "Seller"]
 BZR_ClassSlotLabel = [[10, 77, 72, 95], "Class"]
 BZR_RaceSlotLabel = [[10, 105, 72, 123], "Race"]
 BZR_MinLevelLabel = [[10, 132, 72, 150], "Level"]
-BZR_MaxLevelLabel = [[139, 132, 147, 150], "-"]
+BZR_MaxLevelLabel = [[145, 132, 153, 150], "-"]
 BZR_ItemSlotLabel = [[10, 189, 72, 207], "Slot"]
 BZR_ItemTypeLabel = [[10, 217, 72, 235], "Type"]
 BZR_StatSlotLabel = [[10, 245, 72, 263], "Stat"]
 BZR_ItemPrestigeLabel = [[10, 273, 72, 291], "Prestige"]
 BZR_ItemAugmentLabel = [[10, 301, 72, 319], "Augment"]
 BZR_MinPriceLabel = [[10, 356, 72, 374], "Range"]
-BZR_MaxPriceLabel = [[139, 356, 147, 374], "-"]
+BZR_MaxPriceLabel = [[145, 356, 153, 374], "-"]
 BZR_MaxResultsPerTraderLabel = [[10, 384, 146, 402], "Max per seller"]
-BZR_SearchResultLabel = [[230, -26, -200, -8], ""]
+BZR_SearchResultLabel = [[242, -26, -200, -8], ""]
 
 [headings]                               # new labels of ours
-BZR_VWho = [[10, 50, 210, 68], "Who can use it"]
-BZR_VWhat = [[10, 162, 210, 180], "What it is"]
-BZR_VPrice = [[10, 330, 210, 348], "Price"]
+BZR_VWho = [[10, 50, 222, 68], "Who can use it"]
+BZR_VWhat = [[10, 162, 222, 180], "What it is"]
+BZR_VPrice = [[10, 330, 222, 348], "Price"]
 
 [lines]                                  # 1px dividers
 BZR_VLineTop = [0, 41, 0, 42]            # right 0: the window's right edge
-BZR_VLineSide = [218, 42, 219, 0]        # bottom 0: its bottom edge
+BZR_VLineSide = [230, 42, 231, 0]        # bottom 0: its bottom edge
 
 [buttons]                                # art and text color for the buttons that matter most
 template = "BDT_VeeshanPrimary"
