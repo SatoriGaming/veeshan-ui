@@ -26,11 +26,12 @@ def test_arrows_tile_and_point_left():
     assert first(16) < first(5)
 
 
-def test_scales_tile_with_bright_rims_and_dim_faces():
-    im = draw_scales({"rows": 8, "around": 8, "overlap": 1.6, "rim": 0.16, "face": 70}).convert("L")
-    assert im.size == (SIZE, SIZE)
-    assert im.crop((0, 0, 64, 32)).tobytes() == im.crop((192, 224, 256, 256)).tobytes()
+def test_scales_tile_with_lit_faces_and_dark_gaps():
+    im = draw_scales({"rows": 8, "around": 8, "overlap": 1.7, "gap": 0.2, "face": 60}).convert("L")
+    w, h = im.width // 4, im.height // 8  # two rows by one scale
+    assert im.crop((0, 0, w, h)).tobytes() == im.crop((w * 3, h * 7, w * 4, h * 8)).tobytes()
     # alternate rows are the same row shifted half a scale
-    assert im.crop((0, 0, 32, 16)).tobytes() != im.crop((32, 0, 64, 16)).tobytes()
-    assert im.crop((0, 0, 32, 16)).tobytes() == im.crop((32, 16, 64, 32)).tobytes()
-    assert im.getextrema()[1] == 255
+    half_w, half_h = w // 2, h // 2
+    assert im.crop((0, 0, half_w, half_h)).tobytes() == im.crop((half_w, half_h, w, h)).tobytes()
+    lo, hi = im.getextrema()
+    assert lo == 0 and hi > 220

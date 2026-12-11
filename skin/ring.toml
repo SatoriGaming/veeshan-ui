@@ -8,12 +8,12 @@ pattern = "scales"        # "scales" (dragon scales) or "arrows"; each has its s
 texture = "VeeshanRing"   # drawn below; left to right is outward, top to bottom wraps around
 texture_scale = 0.5       # how much of the texture's width shows at once (Daybreak's rune rings: 0.5)
 
-[scales]                  # spacings must divide 256, and rows be even, so it tiles
-rows = 8                  # rows of scales, one behind another
-around = 8                # scales side by side
-overlap = 1.6             # how long a scale is, in rows
-rim = 0.16                # bright edge, as a share of the scale
-face = 70                 # brightness inside the rim, 0-255
+[scales]                  # the texture wraps once around the ring, and half its rows show
+rows = 16                 # rows of scales, one behind another (even, so it tiles)
+around = 32               # scales side by side, all the way round
+overlap = 1.4             # how long a scale is, in rows
+gap = 0.2                 # dark edge around each scale, as a share of it
+face = 60                 # brightness at a scale's root, 0-255; its edge is full bright
 
 [arrows]                  # pixels in a 256px texture; the spacings must divide 256 so it tiles
 rows = 4                  # arrows one behind another

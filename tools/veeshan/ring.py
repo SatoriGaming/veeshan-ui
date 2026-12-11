@@ -11,6 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 INI = "TargetIndicator.ini"
 SIZE = 256
+SCALES_SIZE = 512  # finer: the texture wraps just once around the ring
 SS = 4  # supersampling
 
 
@@ -45,37 +46,37 @@ def draw_arrows(d: dict) -> Image.Image:
 
 
 def draw_scales(d: dict) -> Image.Image:
-    """Overlapping dragon scales, tips to the left (toward the target), tiling both ways."""
+    """Overlapping dragon scales, points toward the target, tiling both ways.
+
+    Lit faces with dark gaps: bright outlines alone read as a spider
+    web in game, and points outward read as a flower.
+    """
     rows, around = d["rows"], d["around"]
-    if SIZE % rows or SIZE % around or rows % 2:
-        raise SystemExit(f"ring.toml: scale rows and around must divide {SIZE}, and rows be even, so the texture tiles")
-    step_x, step_y = SIZE // rows, SIZE // around
-    long, half = d["overlap"] * step_x, step_y * 0.58  # a little wider than its place, so neighbours meet
+    if rows % 2:
+        raise SystemExit("ring.toml: scale rows must be even so the texture tiles")
 
     def light(x: float, y: float) -> int:
-        # The outermost scale covering this spot lies on top. Each is half an ellipse,
-        # rounded toward the target; every other row is shifted half a scale.
-        for row in range(math.ceil((x + long) / step_x), math.floor(x / step_x) - 1, -1):
-            cx = row * step_x
-            if x > cx:
-                continue
+        # In scale widths. The lowest row covering this spot lies on top; every
+        # other row is shifted half a scale.
+        for row in range(math.floor(x - d["overlap"]), math.floor(x) + 1):
             shift = 0.5 * (row % 2)
-            col = round(y / step_y - 0.5 - shift)
-            cy = (col + 0.5 + shift) * step_y
-            r = math.hypot((x - cx) / long, (y - cy) / half)
+            side = abs((y - shift) % 1 - 0.5) / 0.56  # a little wider than its place, so neighbours meet
+            out = (x - row) / d["overlap"]
+            r = out**2 + side**1.5 if out >= 0 else 2
             if r <= 1:
-                return 255 if r > 1 - d["rim"] else round(d["face"] * (0.25 + 0.75 * (r / (1 - d["rim"])) ** 3))
+                k = r / (1 - d["gap"])
+                return 0 if k > 1 else round(d["face"] + (255 - d["face"]) * k**2)
         return 0
 
-    w, h = step_x * 2, step_y  # the smallest piece that repeats
-    big = Image.new("L", (w * SS, h * SS))
-    big.putdata([light((i + 0.5) / SS, (j + 0.5) / SS) for j in range(h * SS) for i in range(w * SS)])
-    cell = big.resize((w, h), Image.Resampling.BOX)
-    out = Image.new("L", (SIZE, SIZE))
-    for x in range(0, SIZE, w):
-        for y in range(0, SIZE, h):
-            out.paste(cell, (x, y))
-    return out.convert("RGB")
+    n = 64  # pixels per scale while drawing; two rows are the smallest piece that repeats
+    cell = Image.new("L", (n * 2, n))
+    cell.putdata([light((i + 0.5) / n, (j + 0.5) / n) for j in range(n) for i in range(n * 2)])
+    big = Image.new("L", (n * rows, n * around))
+    for x in range(0, big.width, cell.width):
+        for y in range(0, big.height, cell.height):
+            big.paste(cell, (x, y))
+    big = big.resize((SCALES_SIZE, SCALES_SIZE), Image.Resampling.BOX)
+    return big.transpose(Image.Transpose.FLIP_LEFT_RIGHT).convert("RGB")  # drawn pointing right
 
 
 PATTERNS = {"arrows": draw_arrows, "scales": draw_scales}
