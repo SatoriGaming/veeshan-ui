@@ -83,6 +83,17 @@ def draw_scales(d: dict) -> Image.Image:
 PATTERNS = {"arrows": draw_arrows, "scales": draw_scales}
 
 
+REACH = ("OpaqueStart", "OpaqueEnd", "FadeStart", "FadeEnd")  # the ring's four circles, inner to outer
+
+
+def scale_value(ini: str, section: str, key: str, by: float) -> str:
+    """Multiply the number at ``key`` in one ``[section]``."""
+    m = re.search(rf"^\[{re.escape(section)}\][^\[]*?^{re.escape(key)}=([\d.]+)", ini, re.M)
+    if not m:
+        raise SystemExit(f"ring.toml: {INI} has no {key} in [{section}]")
+    return set_value(ini, section, key, f"{float(m.group(1)) * by:g}")
+
+
 def set_value(ini: str, section: str, key: str, value: str) -> str:
     """Set ``key`` in one ``[section]``; both must be there already."""
     pat = rf"(^\[{re.escape(section)}\][^\[]*?^{re.escape(key)}=)[^\r\n]*"
@@ -107,4 +118,6 @@ def apply_ring(spec_path: Path, out_dir: Path) -> None:
         ini = set_value(ini, section, "Texture", texture)
         ini = set_value(ini, section, "TextureScale", str(spec["texture_scale"]))
         ini = set_value(ini, section, "TextureSpeed", f"{speed:.5f}")
+        for key in REACH:
+            ini = scale_value(ini, section, key, spec["size"])
     path.write_bytes(ini.encode("latin-1"))

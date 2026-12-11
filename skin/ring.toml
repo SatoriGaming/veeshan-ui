@@ -7,6 +7,7 @@
 pattern = "scales"        # "scales" (dragon scales) or "arrows"; each has its settings below
 texture = "VeeshanRing"   # drawn below; left to right is outward, top to bottom wraps around
 texture_scale = 0.5       # how much of the texture's width shows at once (Daybreak's rune rings: 0.5)
+size = 0.75               # share of Daybreak's reach out from the target; the game adds the mob's own size
 
 [scales]                  # the texture wraps once around the ring, and half its rows show
 rows = 16                 # rows of scales, one behind another (even, so it tiles)

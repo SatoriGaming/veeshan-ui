@@ -1,4 +1,4 @@
-from veeshan.ring import SIZE, draw_arrows, draw_scales, set_value
+from veeshan.ring import SIZE, draw_arrows, draw_scales, scale_value, set_value
 
 ARROWS = {"rows": 4, "around": 8, "reach": 22, "spread": 12, "stroke": 9, "glow": 4}
 INI = "[Easy]\r\nTexture=A\r\nTextureSpeed=1\r\n\r\n[Deadly]\r\nTexture=A\r\nTextureSpeed=1\r\n"
@@ -35,3 +35,8 @@ def test_scales_tile_with_lit_faces_and_dark_gaps():
     assert im.crop((0, 0, half_w, half_h)).tobytes() == im.crop((half_w, half_h, w, h)).tobytes()
     lo, hi = im.getextrema()
     assert lo == 0 and hi > 220
+
+
+def test_a_distance_scales_in_its_own_section_only():
+    ini = "[Easy]\r\nFadeEnd=20\r\n[Deadly]\r\nFadeEnd=20\r\n"
+    assert scale_value(ini, "Deadly", "FadeEnd", 0.75) == "[Easy]\r\nFadeEnd=20\r\n[Deadly]\r\nFadeEnd=15\r\n"
