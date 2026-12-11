@@ -1,11 +1,19 @@
-# The 3D target ring: arrows marching in on the target, faster the tougher it is.
+# The 3D target ring: a pattern flowing in on the target, faster the tougher it is.
 # Daybreak's TargetIndicator.ini with these values changed; its own [instructions]
 # section explains every setting. Colors are left alone: since Game Release
 # 2026-12-08 the ring uses the player's consider colors.
 # Tweaks to the deployed file load in game with /indicator off, /indicator on.
 
+pattern = "scales"        # "scales" (dragon scales) or "arrows"; each has its settings below
 texture = "VeeshanRing"   # drawn below; left to right is outward, top to bottom wraps around
 texture_scale = 0.5       # how much of the texture's width shows at once (Daybreak's rune rings: 0.5)
+
+[scales]                  # spacings must divide 256, and rows be even, so it tiles
+rows = 8                  # rows of scales, one behind another
+around = 8                # scales side by side
+overlap = 1.6             # how long a scale is, in rows
+rim = 0.16                # bright edge, as a share of the scale
+face = 70                 # brightness inside the rim, 0-255
 
 [arrows]                  # pixels in a 256px texture; the spacings must divide 256 so it tiles
 rows = 4                  # arrows one behind another
@@ -21,5 +29,5 @@ VeryEasy = 0.00075        # green
 Easy = 0.001              # light blue (Daybreak's speed for every level)
 FairlyEasy = 0.00125      # blue
 FairMatch = 0.0015        # white
-Difficult = 0.002         # yellow
-Deadly = 0.003            # red
+Difficult = 0.0015        # yellow: as white; faster was too fast in game
+Deadly = 0.0015           # red

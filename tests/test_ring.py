@@ -1,4 +1,4 @@
-from veeshan.ring import SIZE, draw_arrows, set_value
+from veeshan.ring import SIZE, draw_arrows, draw_scales, set_value
 
 ARROWS = {"rows": 4, "around": 8, "reach": 22, "spread": 12, "stroke": 9, "glow": 4}
 INI = "[Easy]\r\nTexture=A\r\nTextureSpeed=1\r\n\r\n[Deadly]\r\nTexture=A\r\nTextureSpeed=1\r\n"
@@ -24,3 +24,13 @@ def test_arrows_tile_and_point_left():
     def first(y):
         return next(x for x in range(64) if im.getpixel((x, y)) > 200)
     assert first(16) < first(5)
+
+
+def test_scales_tile_with_bright_rims_and_dim_faces():
+    im = draw_scales({"rows": 8, "around": 8, "overlap": 1.6, "rim": 0.16, "face": 70}).convert("L")
+    assert im.size == (SIZE, SIZE)
+    assert im.crop((0, 0, 64, 32)).tobytes() == im.crop((192, 224, 256, 256)).tobytes()
+    # alternate rows are the same row shifted half a scale
+    assert im.crop((0, 0, 32, 16)).tobytes() != im.crop((32, 0, 64, 16)).tobytes()
+    assert im.crop((0, 0, 32, 16)).tobytes() == im.crop((32, 16, 64, 32)).tobytes()
+    assert im.getextrema()[1] == 255
