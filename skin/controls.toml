@@ -58,11 +58,12 @@ disabled      = { fill = "surface.base",   line = "border.mid",                 
 normal = { from = "border.mid", to = "border.highlight", track = "surface.sunken", track_line = "border.mid" }
 
 # Hotbar buttons: a dark well with a bronze rim under the icon; gold rim on
-# mouse-over, a gold ring over the icon while pressed.
+# mouse-over, brighter while clicked. The client draws empty slots pressed, so
+# pressed has the normal rim (and no fill: it is drawn over the icon).
 [look.slot]
 normal        = { fill = "surface.sunken", line = "border.muted",     inner = "border.fade" }
 flyby         = { fill = "surface.sunken", line = "border.highlight", inner = "border.mid" }
-pressed       = {                          line = "border.highlight", inner = "border.highlight" }
+pressed       = {                          line = "border.muted",     inner = "border.fade" }
 pressed_flyby = {                          line = "text.heading",     inner = "border.highlight" }
 
 # Item slots (inventory, bags, bank): a dark well with a bronze rim, like the
