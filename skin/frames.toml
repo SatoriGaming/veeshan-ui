@@ -22,7 +22,7 @@ layers = ["border.mid", "surface.sunken", "surface.sunken", "surface.sunken"]   
 radius = 0
 
 [style.combo]                  # dropdowns: thinner, because the list that opens is inset by the border too
-layers = ["border.mid", "surface.sunken"]
+layers = ["border.mid"]
 radius = 0
 
 [copies]                       # new templates of ours, each starting as a Baseline one

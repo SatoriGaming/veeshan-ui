@@ -114,6 +114,14 @@ look = "primary"
 name = "Arrow"                   # the Auction House's dropdowns
 size = [12, 22]                  # Daybreak's dropdown arrow's size
 
+[[template]]
+name = "ArrowSlim"               # test: does a slimmer arrow make the open list wider?
+size = [7, 22]
+
+[[template]]
+name = "ArrowWide"               # test: for a dropdown whose right end is cut off (auction.toml's clipped)
+size = [24, 22]
+
 [[piece]]
 match = '^A_VeeshanArrow'
 draw = "arrow_cell"

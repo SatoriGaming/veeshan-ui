@@ -171,17 +171,19 @@ def draw_glyph(w: int, h: int, box: tuple[int, int, int, int], shape: str, color
 
 
 def draw_arrow_cell(w: int, h: int, look: dict) -> Image.Image:
-    """A dropdown's arrow in a cell of its own, for a combobox with a 2px border.
+    """A dropdown's arrow in a cell of its own, for a combobox with a 1px border.
 
-    The client ends the open list 12px in from the box's outer edge, which is
-    this 12px piece's second column: the cell's line goes there to meet it.
+    The client ends the open list 12px in from the box's outer edge, which is a
+    12px piece's first column: the cell's line goes there to meet it. The cell is
+    at most 12px wide; any more of the piece stays clear (see ``clipped`` in auction.py).
     """
     im = Image.new("RGBA", (w, h))
     d = ImageDraw.Draw(im)
-    d.rectangle((2, 0, w - 1, h - 1), fill=_rgba(look["fill"]))
-    d.line((1, 0, 1, h - 1), fill=_rgba(look["line"]))
-    mid = (2 + w) // 2
-    im.alpha_composite(draw_glyph(w, h, (mid - 3, h // 2 - 3, mid + 4, h // 2 + 3), "down", look["color"]))
+    cell = min(w, 12)
+    d.rectangle((1, 0, cell - 1, h - 1), fill=_rgba(look["fill"]))
+    d.line((0, 0, 0, h - 1), fill=_rgba(look["line"]))
+    mid, half = (cell + 1) // 2, 3 if cell >= 10 else 2
+    im.alpha_composite(draw_glyph(w, h, (mid - half, h // 2 - 3, mid + half + 1, h // 2 + 3), "down", look["color"]))
     return im
 
 

@@ -22,6 +22,11 @@ line_color = "border.mid"
 field_template = "WDT_VeeshanField"   # text boxes: padding before the text (skin/frames.toml)
 combo_template = "WDT_VeeshanCombo"   # dropdowns: less padding, so the open list lines up
 combo_button = "BDT_VeeshanArrow"
+# In-game test: the open list always stops 12px short of the box's right edge.
+# slim: a narrower arrow, in case the 12 is the arrow's width.
+# clipped: the dropdown runs 12px past a box that cuts it off, in case the 12 is fixed.
+slim = ["BZR_ClassSlotCombobox"]
+clipped = ["BZR_RaceSlotCombobox"]
 # The game fills the result columns in Daybreak's order: change widths only.
 # icon, name, exalt, qty, price, gap, seller, buy, stat
 # The gap is an empty column; 0 hides it, as Daybreak hides columns elsewhere.
@@ -62,7 +67,7 @@ BZR_WelcomeButton = [10, -30, 222, -6]
 BZR_ItemList = [240, 50, -10, -36]
 BZR_RequestItemButton = [-186, -30, -102, -6]
 BZR_RequestPreviewButton = [-94, -30, -10, -6]
-BZR_BuyButton = [0, 0, 80, 20]          # as wide as its column, so it sits centered; the template the game copies into each row
+BZR_BuyButton = [0, 0, 74, 20]          # nearly as wide as its column, so the stat after it has room; the template the game copies into each row
 
 [labels]                                 # box, then the new text ("" keeps Daybreak's)
 BZR_ItemNameLabel = [[10, 12, 76, 30], "Item Name"]

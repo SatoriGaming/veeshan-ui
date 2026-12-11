@@ -84,6 +84,31 @@ def set_columns(text: str, widths: list[int]) -> str:
     return _edit(text, "BZR_ItemList", fn)
 
 
+def clip(text: str, item: str, box: list[int], frame: str) -> tuple[str, str]:
+    """Put a dropdown inside a bordered box that cuts off its border and its last 12px.
+
+    Its open list then ends at the box's right edge. Returns the box's XML too;
+    it must come after the dropdown's and take its place in the window.
+    """
+    left, top, right, bottom = box
+
+    def fn(body: str) -> str:
+        spot = (
+            "\r\n\t\t<RelativePosition>true</RelativePosition>"
+            "\r\n\t\t<Location>\r\n\t\t\t<X>-1</X>\r\n\t\t\t<Y>-1</Y>\r\n\t\t</Location>"
+            f"\r\n\t\t<Size>\r\n\t\t\t<CX>{right - left + 12}</CX>\r\n\t\t\t<CY>{bottom - top}</CY>\r\n\t\t</Size>"
+        )
+        return re.sub(r"(<ScreenID>[^<]*</ScreenID>)", lambda m: m.group(1) + spot, _PLACE.sub("", body), count=1)
+
+    screen = (
+        f'\t<Screen item="{item}_Box">\r\n\t\t<ScreenID>{item}_Box</ScreenID>{anchors(box)}'
+        f"\r\n\t\t<DrawTemplate>{frame}</DrawTemplate>\r\n\t\t<Style_Transparent>false</Style_Transparent>"
+        "\r\n\t\t<Style_Titlebar>false</Style_Titlebar>\r\n\t\t<Style_Closebox>false</Style_Closebox>\r\n\t\t<Style_Minimizebox>false</Style_Minimizebox>"
+        f"\r\n\t\t<Style_Border>true</Style_Border>\r\n\t\t<Pieces>{item}</Pieces>\r\n\t</Screen>\r\n"
+    )
+    return _edit(text, item, fn), screen
+
+
 def head_column(text: str, index: int, words: str) -> str:
     """Put a heading on a result column Daybreak leaves blank."""
     def fn(body: str) -> str:
@@ -120,8 +145,9 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
             text = _edit(text, item, lambda b: re.sub(
                 r"<DrawTemplate>[^<]*</DrawTemplate>", f"<DrawTemplate>{frame}</DrawTemplate>", b, count=1))
         if combo:
+            button = d["combo_button"] + ("Slim" if item in d["slim"] else "Wide" if item in d["clipped"] else "")
             text = _edit(text, item, lambda b: re.sub(
-                r"<Button>[^<]*</Button>", f"<Button>{d['combo_button']}</Button>", b, count=1))
+                r"<Button>[^<]*</Button>", f"<Button>{button}</Button>", b, count=1))
     for item, height in d["list_height"].items():
         text = dropdown(text, item, height)
     for item in d["buttons"]["items"]:
@@ -147,6 +173,10 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
             f"\r\n\t\t<Animation>A_{LINE}</Animation>\r\n\t</StaticAnimation>\r\n"
         )
 
+    for item in d["clipped"]:
+        text, box = clip(text, item, d["boxes"][item], d["combo_template"])
+        ours += box
+
     def window(body: str) -> str:
         for (w, h), x, y in ((d["min_size"], "MinHSize", "MinVSize"),):
             body = re.sub(rf"<{x}>\d+<", f"<{x}>{w}<", re.sub(rf"<{y}>\d+<", f"<{y}>{h}<", body))
@@ -155,6 +185,8 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
         extra = "".join(f"\t\t<Pieces>{p}</Pieces>\r\n" for p in [*d["lines"], *d["headings"]])
         i = body.index("<Pieces>")
         i = body.rindex("\n", 0, i) + 1
+        for item in d["clipped"]:
+            body = body.replace(f"<Pieces>{item}</Pieces>", f"<Pieces>{item}_Box</Pieces>")
         return body[:i] + extra + body[i:]
 
     text = _edit(text, WINDOW, window)

@@ -37,7 +37,7 @@ def test_every_control_and_tooltip_survives():
     out = rearrange(BASE, D, TOKENS)
     xml.dom.minidom.parseString(out.encode("latin-1"))
     pieces = lambda t: set(re.findall(r"<Pieces>([^<]+)<", t))
-    assert pieces(out) == pieces(BASE) | set(D["headings"]) | set(D["lines"])
+    assert pieces(out) == pieces(BASE) | set(D["headings"]) | set(D["lines"]) | {f"{c}_Box" for c in D["clipped"]}
     assert re.findall(r"<TooltipReference>[^<]*<", out) == re.findall(r"<TooltipReference>[^<]*<", BASE)
     for p in pieces(out):
         assert out.count(f'item="{p}"') == 1, p
@@ -67,7 +67,7 @@ def test_every_dropdown_stretches_and_every_box_has_padding():
     assert len(combos) == len(D["list_height"])
     assert all(c.count("<AutoStretchList>true<") == 1 for c in combos)
     assert all(f"<DrawTemplate>{D['field_template']}<" in x for x in edits)
-    assert all(f"<DrawTemplate>{D['combo_template']}<" in x and f"<Button>{D['combo_button']}<" in x for x in combos)
+    assert all(f"<DrawTemplate>{D['combo_template']}<" in x and f"<Button>{D['combo_button']}" in x for x in combos)
 
 
 def test_price_and_buy_have_a_word_for_its_heading_and_columns_keep_their_order():
@@ -79,4 +79,4 @@ def test_price_and_buy_have_a_word_for_its_heading_and_columns_keep_their_order(
 
 def test_the_buy_button_fills_its_column():
     width = D["columns"][7]
-    assert width - 4 <= D["boxes"]["BZR_BuyButton"][2] <= width
+    assert width - 8 <= D["boxes"]["BZR_BuyButton"][2] <= width
