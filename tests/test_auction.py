@@ -58,3 +58,12 @@ def test_negative_numbers_hang_from_the_far_edge():
     a = anchors([-78, 8, -10, 32])
     assert "<LeftAnchorToLeft>false<" in a and "<RightAnchorToLeft>false<" in a and "<LeftAnchorOffset>78<" in a
     assert "<BottomAnchorToTop>false<" in anchors([183, 42, 184, 0])
+
+
+def test_every_dropdown_stretches_and_every_box_has_padding():
+    out = rearrange(BASE, D, TOKENS)
+    combos = re.findall(r"<Combobox item=.*?</Combobox>", out, re.S)
+    edits = re.findall(r"<Editbox item=.*?</Editbox>", out, re.S)
+    assert len(combos) == len(D["list_height"])
+    assert all(c.count("<AutoStretchList>true<") == 1 for c in combos)
+    assert all(f"<DrawTemplate>{D['field_template']}<" in x for x in combos + edits)

@@ -187,6 +187,18 @@ def point_templates(templates_xml: str, assignments: dict[str, str], styles: dic
     return templates_xml, missing
 
 
+def copy_templates(templates_xml: str, copies: dict[str, str]) -> str:
+    """Add new WindowDrawTemplates, each a copy of a Baseline one placed right after it."""
+    for new, source in copies.items():
+        m = re.search(rf'<WindowDrawTemplate item="{re.escape(source)}">.*?</WindowDrawTemplate>', templates_xml, re.S)
+        if not m:
+            raise SystemExit(f"frames.toml: {new} copies {source}, which is not in the Baseline")
+        nl = "\r\n" if "\r\n" in templates_xml else "\n"
+        block = m.group(0).replace(f'item="{source}"', f'item="{new}"', 1)
+        templates_xml = f"{templates_xml[: m.end()]}{nl}\t{block}{templates_xml[m.end():]}"
+    return templates_xml
+
+
 def apply_frames(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     styles = load_styles(spec, tokens)
@@ -213,7 +225,8 @@ def apply_frames(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
         equi.write_bytes(text.encode("latin-1"))
 
     templates = out_dir / "EQUI_Templates.xml"
-    new, missing = point_templates(templates.read_bytes().decode("latin-1"), assignments, styles)
+    text = copy_templates(templates.read_bytes().decode("latin-1"), spec.get("copies", {}))
+    new, missing = point_templates(text, assignments, styles)
     if missing:
         raise SystemExit(f"frames.toml: templates not in the Baseline: {', '.join(missing)}")
     templates.write_bytes(new.encode("latin-1"))

@@ -17,7 +17,15 @@ title = { fill = "surface.raised", rule = "border.outer", height = 20 }
 layers = ["border.outer"]
 radius = 0
 
+[style.field]                  # boxes with text in them: the same line, brighter, then padding.
+layers = ["border.mid", "surface.sunken", "surface.sunken", "surface.sunken"]   # the game starts text at the border's inner edge
+radius = 0
+
+[copies]                       # new templates of ours, each starting as a Baseline one
+WDT_VeeshanField = "WDT_InnerSolid"
+
 [templates]
+WDT_VeeshanField = "field"     # the Auction House's boxes and dropdowns
 # The WDT_*Transparent* templates are left alone on purpose: the player, target
 # and buff windows use them to look frameless.
 WDT_Rounded = "window"         # 160 windows

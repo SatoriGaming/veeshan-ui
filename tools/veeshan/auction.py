@@ -61,6 +61,19 @@ def retext(text: str, item: str, new: str) -> str:
     return _edit(text, item, lambda b: re.sub(r"<Text>[^<]*</Text>", f"<Text>{new}</Text>", b, count=1))
 
 
+def dropdown(text: str, item: str, height: int) -> str:
+    """How far a combobox opens; its list stretches to fit the box, as Daybreak's newer ones do."""
+    def fn(body: str) -> str:
+        body = re.sub(r"\r?\n[ \t]*<AutoStretchList>[^<]*</AutoStretchList>", "", body)
+        new, n = re.subn(
+            r"<ListHeight>\d+</ListHeight>",
+            f"<ListHeight>{height}</ListHeight>\r\n\t\t<AutoStretchList>true</AutoStretchList>", body, count=1)
+        if not n:
+            raise SystemExit(f"auction.toml: {item} has no <ListHeight>")
+        return new
+    return _edit(text, item, fn)
+
+
 def set_columns(text: str, widths: list[int]) -> str:
     def fn(body: str) -> str:
         found = len(re.findall(r"<Width>\d+</Width>", body))
@@ -85,7 +98,12 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
         if words:
             text = retext(text, item, words)
     text = set_columns(text, d["columns"])
-    text = re.sub(r"<ListHeight>\d+</ListHeight>", f"<ListHeight>{d['list_height']}</ListHeight>", text)
+    for item in d["boxes"]:
+        if item.endswith(("Combobox", "Input")):
+            text = _edit(text, item, lambda b: re.sub(
+                r"<DrawTemplate>[^<]*</DrawTemplate>", f"<DrawTemplate>{d['field_template']}</DrawTemplate>", b, count=1))
+    for item, height in d["list_height"].items():
+        text = dropdown(text, item, height)
     for item in d["buttons"]["items"]:
         text = recolor(text, item, tokens.color(d["heading_color"]))
         text = _edit(text, item, lambda b: re.sub(
