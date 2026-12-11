@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 import tomllib
+import zlib
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -96,11 +97,14 @@ def apply_ring(spec_path: Path, out_dir: Path) -> None:
     pattern = spec["pattern"]
     if pattern not in PATTERNS:
         raise SystemExit(f"ring.toml: unknown pattern {pattern!r}; use one of {sorted(PATTERNS)}")
-    PATTERNS[pattern](spec[pattern]).save(out_dir / f"{spec['texture']}.tga", format="TGA")
+    art = PATTERNS[pattern](spec[pattern])
+    # The game keeps ring textures in memory by name, so new art needs a new name.
+    texture = f"{spec['texture']}{zlib.crc32(art.tobytes()):08x}"
+    art.save(out_dir / f"{texture}.tga", format="TGA")
     path = out_dir / INI
     ini = path.read_bytes().decode("latin-1")
     for section, speed in spec["speed"].items():
-        ini = set_value(ini, section, "Texture", spec["texture"])
+        ini = set_value(ini, section, "Texture", texture)
         ini = set_value(ini, section, "TextureScale", str(spec["texture_scale"]))
         ini = set_value(ini, section, "TextureSpeed", f"{speed:.5f}")
     path.write_bytes(ini.encode("latin-1"))

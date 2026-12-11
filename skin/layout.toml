@@ -67,3 +67,12 @@ element = "CW_ChatOutput"
 tag = "BottomAnchorOffset"
 from = 15
 to = 21
+
+# Options: Daybreak fixes its size, so long tabs always scroll. Let its top and
+# bottom edges be dragged; the tabs inside already stretch with the window.
+[[adjust]]
+files = "EQUI_OptionsWindow.xml"
+element = "OptionsWindow"
+tag = "Style_Sizable"
+from = "false"
+to = "true"
