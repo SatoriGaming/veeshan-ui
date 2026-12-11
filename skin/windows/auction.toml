@@ -2,11 +2,12 @@
 # tools/veeshan/auction.py, so every control and tooltip stays Daybreak's.
 #
 #   ┌───────────────────── Auction House ─────────────────────┐
-#   │ Item Name [_______________] Seller [____] [Find] [Reset] │  search bar
+#   │ Item Name [_______________] Seller [________] [Find] │  search bar
 #   ├────────────────┬─────────────────────────────────────────┤
 #   │ Who can use it │ Item Name   Exalt Qty Price Seller  Stat │
 #   │ What it is     │ ...                                      │
 #   │ Price          │                                          │
+#   │ [Reset]        │                                          │
 #   │ [Welcome]      │ Search Results      [Inspect] [Preview]  │
 #   └────────────────┴─────────────────────────────────────────┘
 #
@@ -15,7 +16,7 @@
 
 file = "EQUI_BazaarSearchWnd.xml"
 size = [940, 620]
-min_size = [760, 480]
+min_size = [760, 510]
 label_color = "text.muted"
 heading_color = "text.heading"
 line_color = "border.mid"
@@ -43,10 +44,9 @@ BZR_ItemAugmentCombobox = 200
 
 [boxes]
 # Search bar. The item box takes whatever width is left.
-BZR_ItemNameInput = [80, 8, -392, 32]
-BZR_SellerNameInput = [-338, 8, -204, 32]
-BZR_QueryButton = [-196, 8, -86, 32]
-BZR_Default = [-78, 8, -10, 32]
+BZR_ItemNameInput = [80, 8, -316, 32]
+BZR_SellerNameInput = [-262, 8, -128, 32]
+BZR_QueryButton = [-120, 8, -10, 32]
 # Filters
 BZR_ClassSlotCombobox = [74, 72, 222, 97]
 BZR_RaceSlotCombobox = [74, 100, 222, 125]
@@ -60,6 +60,7 @@ BZR_ItemAugmentCombobox = [74, 296, 222, 321]
 BZR_MinPriceInput = [74, 352, 126, 376]
 BZR_MaxPriceInput = [138, 352, 222, 376]
 BZR_MaxResultsPerTraderInput = [154, 380, 222, 404]
+BZR_Default = [10, -60, 222, -36]       # Reset
 BZR_WelcomeButton = [10, -30, 222, -6]
 # Results
 BZR_ItemList = [240, 50, -10, -36]
@@ -69,7 +70,7 @@ BZR_BuyButton = [0, 0, 74, 20]          # nearly as wide as its column, so the s
 
 [labels]                                 # box, then the new text ("" keeps Daybreak's)
 BZR_ItemNameLabel = [[10, 12, 76, 30], "Item Name"]
-BZR_SellerNameLabel = [[-382, 12, -340, 30], "Seller"]
+BZR_SellerNameLabel = [[-306, 12, -264, 30], "Seller"]
 BZR_ClassSlotLabel = [[10, 77, 72, 95], "Class"]
 BZR_RaceSlotLabel = [[10, 105, 72, 123], "Race"]
 BZR_MinLevelLabel = [[10, 132, 72, 150], "Level"]
