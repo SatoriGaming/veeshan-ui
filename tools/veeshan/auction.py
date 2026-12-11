@@ -145,7 +145,7 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
             text = _edit(text, item, lambda b: re.sub(
                 r"<DrawTemplate>[^<]*</DrawTemplate>", f"<DrawTemplate>{frame}</DrawTemplate>", b, count=1))
         if combo:
-            button = d["combo_button"] + ("Slim" if item in d["slim"] else "Wide" if item in d["clipped"] else "")
+            button = d["combo_button"] + ("Wide" if item in d["clipped"] else "")
             text = _edit(text, item, lambda b: re.sub(
                 r"<Button>[^<]*</Button>", f"<Button>{button}</Button>", b, count=1))
     for item, height in d["list_height"].items():

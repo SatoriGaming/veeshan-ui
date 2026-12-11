@@ -23,9 +23,7 @@ field_template = "WDT_VeeshanField"   # text boxes: padding before the text (ski
 combo_template = "WDT_VeeshanCombo"   # dropdowns: less padding, so the open list lines up
 combo_button = "BDT_VeeshanArrow"
 # In-game test: the open list always stops 12px short of the box's right edge.
-# slim: a narrower arrow, in case the 12 is the arrow's width.
 # clipped: the dropdown runs 12px past a box that cuts it off, in case the 12 is fixed.
-slim = ["BZR_ClassSlotCombobox"]
 clipped = ["BZR_RaceSlotCombobox"]
 # The game fills the result columns in Daybreak's order: change widths only.
 # icon, name, exalt, qty, price, gap, seller, buy, stat
@@ -59,8 +57,8 @@ BZR_ItemTypeCombobox = [74, 212, 222, 237]
 BZR_StatSlotCombobox = [74, 240, 222, 265]
 BZR_ItemPrestigeCombobox = [74, 268, 222, 293]
 BZR_ItemAugmentCombobox = [74, 296, 222, 321]
-BZR_MinPriceInput = [74, 352, 142, 376]
-BZR_MaxPriceInput = [154, 352, 222, 376]
+BZR_MinPriceInput = [74, 352, 126, 376]
+BZR_MaxPriceInput = [138, 352, 222, 376]
 BZR_MaxResultsPerTraderInput = [154, 380, 222, 404]
 BZR_WelcomeButton = [10, -30, 222, -6]
 # Results
@@ -82,7 +80,7 @@ BZR_StatSlotLabel = [[10, 245, 72, 263], "Stat"]
 BZR_ItemPrestigeLabel = [[10, 273, 72, 291], "Prestige"]
 BZR_ItemAugmentLabel = [[10, 301, 72, 319], "Augment"]
 BZR_MinPriceLabel = [[10, 356, 72, 374], "Range"]
-BZR_MaxPriceLabel = [[145, 356, 153, 374], "-"]
+BZR_MaxPriceLabel = [[129, 356, 137, 374], "-"]
 BZR_MaxResultsPerTraderLabel = [[10, 384, 146, 402], "Max per seller"]
 BZR_SearchResultLabel = [[242, -26, -200, -8], ""]
 
