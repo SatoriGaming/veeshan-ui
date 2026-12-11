@@ -76,3 +76,34 @@ element = "OptionsWindow"
 tag = "Style_Sizable"
 from = "false"
 to = "true"
+
+# Task Overlay (the small quest tracker): Daybreak's 200px step text wraps onto a
+# second line that its 16px row cuts off, and the pieces inside don't stretch, so
+# dragging the window wider doesn't help. Widen the window and everything in it by 150px.
+[[adjust]]
+files = "EQUI_TaskOverlayWnd.xml"
+element = "TaskOverlayWnd"
+tag = "Size/CX"
+from = 270
+to = 420
+
+[[adjust]]
+files = "EQUI_TaskOverlayWnd.xml"
+elements = "TO_TaskStepTemplate|TO_TaskSteps|TO_TaskInfo|TO_TaskTemplate|TO_TaskList"
+tag = "Size/CX"
+from = 260
+to = 410
+
+[[adjust]]
+files = "EQUI_TaskOverlayWnd.xml"
+elements = "TO_TaskStepTitle|TO_TaskTitle"
+tag = "Size/CX"
+from = 200
+to = 350
+
+[[adjust]]
+files = "EQUI_TaskOverlayWnd.xml"
+element = "TO_TaskStepStatus"
+tag = "Location/X"
+from = 225
+to = 375

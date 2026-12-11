@@ -42,7 +42,7 @@ def adjust(text: str, rule: LayoutRule) -> tuple[str, int]:
     ``tag`` may name a value inside a parent tag, as "DecalSize/CX".
     """
     name = f"(?:{rule.element})" if rule.pattern else re.escape(rule.element)
-    block_re = re.compile(rf'<(?P<t>\w+) item="{name}">.*?</(?P=t)>', re.S)
+    block_re = re.compile(rf'<(?P<t>\w+) item\s*=\s*"{name}">.*?</(?P=t)>', re.S)
     parent, _, tag = rule.tag.rpartition("/")
     value_re = re.compile(rf"(<{tag}>\s*){re.escape(rule.old)}(\s*</{tag}>)")
     changed = 0
