@@ -1,6 +1,6 @@
 [project]
 name = "veeshan-ui"
-version = "1.1.0"
+version = "1.1.1"
 description = "Build and maintenance tooling for the Veeshan UI EverQuest Legends skin"
 readme = "README.md"
 license = "MIT"
