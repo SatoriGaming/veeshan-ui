@@ -98,6 +98,9 @@ def rearrange(text: str, d: dict, tokens: Tokens) -> str:
         if words:
             text = retext(text, item, words)
     text = set_columns(text, d["columns"])
+    text, n = re.subn(r"<Header>Header_PlatCoin</Header>", f"<Heading>{d['price_heading']}</Heading>", text)
+    if n != 1:
+        raise SystemExit("auction.toml: Daybreak's price column no longer has the platinum coin heading; review it.")
     for item in d["boxes"]:
         if item.endswith(("Combobox", "Input")):
             text = _edit(text, item, lambda b: re.sub(

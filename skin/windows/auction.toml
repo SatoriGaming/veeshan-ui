@@ -22,12 +22,14 @@ line_color = "border.mid"
 field_template = "WDT_VeeshanField"   # boxes and dropdowns: padding before the text (skin/frames.toml)
 # The game fills the result columns in Daybreak's order: change widths only.
 # icon, name, exalt, qty, price, gap, seller, buy, stat
-columns = [20, 250, 44, 44, 90, 8, 110, 46, 60]
+# The gap is an empty column; 0 hides it, as Daybreak hides columns elsewhere.
+columns = [20, 262, 44, 40, 80, 0, 100, 46, 80]
+price_heading = "Price"    # replaces the platinum coin
 
 [list_height]              # how far each dropdown opens (Daybreak: 80)
 BZR_ClassSlotCombobox = 280
 BZR_RaceSlotCombobox = 280
-BZR_ItemSlotCombobox = 260
+BZR_ItemSlotCombobox = 365
 BZR_ItemTypeCombobox = 260
 BZR_StatSlotCombobox = 240
 BZR_ItemPrestigeCombobox = 80

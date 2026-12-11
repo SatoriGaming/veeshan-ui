@@ -67,3 +67,10 @@ def test_every_dropdown_stretches_and_every_box_has_padding():
     assert len(combos) == len(D["list_height"])
     assert all(c.count("<AutoStretchList>true<") == 1 for c in combos)
     assert all(f"<DrawTemplate>{D['field_template']}<" in x for x in combos + edits)
+
+
+def test_price_has_a_word_for_its_heading_and_columns_keep_their_order():
+    out = rearrange(BASE, D, TOKENS)
+    cols = re.findall(r"<Columns>.*?</Columns>", re.search(r'<Listbox item="BZR_ItemList">.*?</Listbox>', out, re.S).group(0), re.S)
+    heads = [re.search(r"<Heading>([^<]*)<", c).group(1) for c in cols]
+    assert heads == ["", "Item Name", "Exalt", "Qty", "Price", "", "Seller", "", "Stat"]
