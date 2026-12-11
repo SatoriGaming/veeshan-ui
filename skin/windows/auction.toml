@@ -1,0 +1,81 @@
+# Auction House (BazaarSearchWnd): Daybreak's window, rearranged in place by
+# tools/veeshan/auction.py, so every control and tooltip stays Daybreak's.
+#
+#   ┌───────────────────── Auction House ─────────────────────┐
+#   │ Item [____________________] Seller [____] [Find] [Reset] │  search bar
+#   ├────────────────┬─────────────────────────────────────────┤
+#   │ Who can use it │ Item Name   Exalt Qty Price Seller  Stat │
+#   │ What it is     │ ...                                      │
+#   │ Price          │                                          │
+#   │ [Welcome]      │ Search Results      [Inspect] [Preview]  │
+#   └────────────────┴─────────────────────────────────────────┘
+#
+# Boxes are [left, top, right, bottom] in pixels inside the window. A negative
+# number is measured from the right or bottom edge, so those follow a resize.
+
+file = "EQUI_BazaarSearchWnd.xml"
+size = [904, 620]
+min_size = [720, 480]
+label_color = "text.muted"
+heading_color = "text.heading"
+line_color = "border.mid"
+list_height = 200          # how far a dropdown opens (Daybreak: 80)
+# The game fills the result columns in Daybreak's order: change widths only.
+# icon, name, exalt, qty, price, gap, seller, buy, stat
+columns = [20, 250, 44, 44, 90, 8, 110, 46, 60]
+
+[boxes]
+# Search bar. The item box takes whatever width is left.
+BZR_ItemNameInput = [46, 8, -392, 32]
+BZR_SellerNameInput = [-338, 8, -204, 32]
+BZR_QueryButton = [-196, 8, -86, 32]
+BZR_Default = [-78, 8, -10, 32]
+# Filters
+BZR_ClassSlotCombobox = [60, 72, 174, 97]
+BZR_RaceSlotCombobox = [60, 100, 174, 125]
+BZR_MinLevelInput = [60, 128, 110, 150]
+BZR_MaxLevelInput = [124, 128, 174, 150]
+BZR_ItemSlotCombobox = [60, 182, 174, 207]
+BZR_ItemTypeCombobox = [60, 210, 174, 235]
+BZR_StatSlotCombobox = [60, 238, 174, 263]
+BZR_ItemPrestigeCombobox = [60, 266, 174, 291]
+BZR_ItemAugmentCombobox = [60, 294, 174, 319]
+BZR_MinPriceInput = [60, 350, 110, 372]
+BZR_MaxPriceInput = [124, 350, 174, 372]
+BZR_MaxResultsPerTraderInput = [134, 376, 174, 398]
+BZR_WelcomeButton = [10, -30, 174, -6]
+# Results
+BZR_ItemList = [192, 50, -10, -36]
+BZR_RequestItemButton = [-186, -30, -102, -6]
+BZR_RequestPreviewButton = [-94, -30, -10, -6]
+BZR_BuyButton = [0, 0, 44, 20]          # the template the game copies into each row
+
+[labels]                                 # box, then the new text ("" keeps Daybreak's)
+BZR_ItemNameLabel = [[10, 12, 44, 30], "Item"]
+BZR_SellerNameLabel = [[-382, 12, -340, 30], "Seller"]
+BZR_ClassSlotLabel = [[10, 77, 58, 95], "Class"]
+BZR_RaceSlotLabel = [[10, 105, 58, 123], "Race"]
+BZR_MinLevelLabel = [[10, 131, 58, 149], "Level"]
+BZR_MaxLevelLabel = [[113, 131, 123, 149], "-"]
+BZR_ItemSlotLabel = [[10, 187, 58, 205], "Slot"]
+BZR_ItemTypeLabel = [[10, 215, 58, 233], "Type"]
+BZR_StatSlotLabel = [[10, 243, 58, 261], "Stat"]
+BZR_ItemPrestigeLabel = [[10, 271, 58, 289], "Prestige"]
+BZR_ItemAugmentLabel = [[10, 299, 58, 317], "Augment"]
+BZR_MinPriceLabel = [[10, 353, 58, 371], "Range"]
+BZR_MaxPriceLabel = [[113, 353, 123, 371], "-"]
+BZR_MaxResultsPerTraderLabel = [[10, 379, 132, 397], "Max per seller"]
+BZR_SearchResultLabel = [[194, -26, -200, -8], ""]
+
+[headings]                               # new labels of ours
+BZR_VWho = [[10, 50, 174, 68], "Who can use it"]
+BZR_VWhat = [[10, 160, 174, 178], "What it is"]
+BZR_VPrice = [[10, 328, 174, 346], "Price"]
+
+[lines]                                  # 1px dividers
+BZR_VLineTop = [0, 41, 0, 42]            # right 0: the window's right edge
+BZR_VLineSide = [183, 42, 184, 0]        # bottom 0: its bottom edge
+
+[buttons]                                # art and text color for the buttons that matter most
+template = "BDT_VeeshanPrimary"
+items = ["BZR_QueryButton", "BZR_BuyButton"]

@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from . import buffs, shapes
+from .auction import apply_auction
 from .bags import apply_bags
 from .inventory import apply_inventory
 from .pet import apply_pet
@@ -66,6 +67,8 @@ def build(repo: Repo, out: Path | None = None) -> Path:
         apply_inventory(repo.skin / "windows" / "inventory.toml", out)
     if (repo.skin / "windows" / "pet.toml").exists():
         apply_pet(repo.skin / "windows" / "pet.toml", out, tokens if tokens_path.exists() else None)
+    if tokens_path.exists() and (repo.skin / "windows" / "auction.toml").exists():
+        apply_auction(repo.skin / "windows" / "auction.toml", out, tokens)
     if (repo.skin / "bags.toml").exists():
         apply_bags(repo.skin / "bags.toml", out)
 

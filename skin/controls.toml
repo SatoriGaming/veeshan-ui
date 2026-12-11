@@ -33,6 +33,13 @@ disabled      = { fill = "surface.base",   line = "border.mid" }
 normal        = { fill = "surface.raised", line = "text.heading",     inner = "border.highlight", inset = "surface.sunken" }
 pressed_flyby = { fill = "surface.hover",  line = "text.heading",     inner = "text.heading",     inset = "surface.sunken" }
 
+# Primary buttons: a warm face with a gold rim.
+[look.primary]
+normal        = { fill = "border.mid",     line = "border.highlight", sheen = "border.edge" }
+flyby         = { fill = "border.muted",   line = "text.heading",     sheen = "border.highlight" }
+pressed       = { fill = "border.outer",   line = "border.highlight", inner = "border.mid" }
+disabled      = { fill = "surface.base",   line = "border.mid" }
+
 [look.glyph]
 normal        = { color = "text.muted" }
 flyby         = { color = "text.heading" }
@@ -85,6 +92,15 @@ borrow = "A_SmallBtn"            # the other states: the plain small button
 match = '^A_VeeshanHeld'
 draw = "button"
 look = "held"
+
+[[template]]
+name = "Primary"                 # the button that matters most: the Auction House's Find Items and Buy
+size = [100, 24]                 # the regular button's size
+
+[[piece]]
+match = '^A_VeeshanPrimary'
+draw = "button"
+look = "primary"
 
 # Push buttons: regular, small, big, square, small square.
 [[piece]]
