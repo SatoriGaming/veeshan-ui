@@ -23,11 +23,11 @@ spread = 9                # half its width
 stroke = 7
 glow = 3                  # blur radius of the soft edge
 
-[speed]                   # by consider level, toward the target
-Trivial = 0.0005          # gray
-VeryEasy = 0.00075        # green
-Easy = 0.001              # light blue (Daybreak's speed for every level)
-FairlyEasy = 0.00125      # blue
-FairMatch = 0.0015        # white
-Difficult = 0.0015        # yellow: as white; faster was too fast in game
-Deadly = 0.0015           # red
+[speed]                   # by consider level, toward the target. More rows look faster at the same speed.
+Trivial = 0.00015         # gray
+VeryEasy = 0.00025        # green
+Easy = 0.0003             # light blue
+FairlyEasy = 0.0004       # blue
+FairMatch = 0.0005        # white
+Difficult = 0.0005        # yellow: as white; faster was too fast in game
+Deadly = 0.0005           # red
