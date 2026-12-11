@@ -165,6 +165,8 @@ def restyle_dir(skin_dir: Path, rules: Rules) -> int:
     """Apply the rules in place to every XML and Resolution Profile in ``skin_dir``."""
     changed = 0
     for path in sorted(skin_dir.glob("*.xml")) + sorted(skin_dir.glob("*.ini")):
+        if path.name.endswith("Indicator.ini"):
+            continue  # target ring and ground effects: their Alpha is not a window's opacity
         raw = path.read_bytes()
         text = raw.decode("latin-1")  # byte-preserving round trip
         new = restyle_xml(text, rules) if path.suffix == ".xml" else restyle_ini(text, rules)

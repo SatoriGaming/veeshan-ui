@@ -10,6 +10,7 @@ from . import buffs, shapes
 from .bags import apply_bags
 from .inventory import apply_inventory
 from .pet import apply_pet
+from .ring import apply_ring
 from .controls import apply_controls
 from .frames import apply_frames
 from .layout import apply_layout
@@ -67,6 +68,9 @@ def build(repo: Repo, out: Path | None = None) -> Path:
         apply_pet(repo.skin / "windows" / "pet.toml", out, tokens if tokens_path.exists() else None)
     if (repo.skin / "bags.toml").exists():
         apply_bags(repo.skin / "bags.toml", out)
+
+    if (repo.skin / "ring.toml").exists():
+        apply_ring(repo.skin / "ring.toml", out)
 
     # Owned Files last: a hand-made file always wins over a generated or restyled one.
     for rel in owned_files(repo):
