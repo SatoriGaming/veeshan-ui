@@ -9,7 +9,7 @@
 #   └──────────────────────────────────────┘
 #
 # Slots flow left to right and wrap to the window's width as it is resized, like
-# bag slots; the window scrolls for the rest. It opens three across, as wide as
+# bag slots; the window scrolls for the rest. It opens four across, as wide as
 # the player and target windows side by side. (See xtarget.xml.j2 for how.)
 
 [shape]
@@ -18,8 +18,8 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 
 [design]
 window = "ExtendedTargetWnd"
-slot_width = 224     # one slot (Daybreak's whole window: 147): three fit under the player and target windows with room to spare
-columns = 3          # slots across at the default width
+slot_width = 184     # one slot (Daybreak's whole window: 147): four fit under the player and target windows side by side
+columns = 4          # slots across at the default width
 rows = 3             # slots down at the default height
 spacing = 2          # between slots
 scrollbar = 16
