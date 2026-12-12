@@ -20,6 +20,9 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 window = "ExtendedTargetWnd"
 slot_width = 184     # one slot (Daybreak's whole window: 147): four fit under the player and target windows side by side
 columns = 4          # slots across at the default width
+shown = 20           # slots in the grid: the client hides slots a character doesn't have,
+                     # but the grid still kept room for them. Characters have 20; the rest
+                     # sit in a hidden box, as the Final Extended Target mod does.
 rows = 3             # slots down at the default height
 spacing = 2          # between slots
 scrollbar = 16

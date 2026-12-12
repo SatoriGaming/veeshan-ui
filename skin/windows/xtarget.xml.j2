@@ -8,7 +8,7 @@
   (SnapToChildren); the window scrolls when they run past its bottom. This
   follows the "Final Extended Target" mod from eqinterface.com. Our first try
   (anchored pieces, slots with Style_TransparentControl, a box that scrolled
-  itself) lost every slot.
+  itself) lost every slot. Slots past `shown` sit in a hidden, zero-size box.
 
   Each slot's HP gauge draws the target's name as its text and its bar
   GaugeOffsetY below that, as in Daybreak's and our group window. The cast
@@ -135,10 +135,23 @@
 		<AnchorToLeft>true</AnchorToLeft>
 		<FirstPieceTemplate>true</FirstPieceTemplate>
 		<SnapToChildren>true</SnapToChildren>
-{%- for i in range(d.eq_hp | length) %}
+{%- for i in range(d.shown) %}
 		<Pieces>Screen:ETW_Slot{{ i }}</Pieces>
 {%- endfor %}
 	</TileLayoutBox>
+	<Screen item="ETW_Unused">
+		<ScreenID>ETW_Unused</ScreenID>
+		<RelativePosition>true</RelativePosition>
+		<Size>
+			<CX>0</CX>
+			<CY>0</CY>
+		</Size>
+		<Style_Transparent>true</Style_Transparent>
+		<Style_Border>false</Style_Border>
+{%- for i in range(d.shown, d.eq_hp | length) %}
+		<Pieces>Screen:ETW_Slot{{ i }}</Pieces>
+{%- endfor %}
+	</Screen>
 
 	<Screen item="ExtendedTargetWnd">
 		<RelativePosition>false</RelativePosition>
@@ -170,5 +183,6 @@
 			<Y>-3</Y>
 		</KeepOnScreenOffset>
 		<Pieces>TileLayoutBox:ETW_Slots</Pieces>
+		<Pieces>Screen:ETW_Unused</Pieces>
 	</Screen>
 </XML>
