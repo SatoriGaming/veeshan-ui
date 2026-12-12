@@ -25,8 +25,9 @@ radius = 0
 layers = ["border.mid"]
 radius = 0
 
-[style.slot]                   # a box among item slots: the slots' bronze rim (controls.toml look.well)
+[style.slot]                   # a box among item slots: the slots' bronze rim and dark fill (controls.toml look.well)
 layers = ["border.muted"]
+fill = "surface.sunken"        # a flat background in place of the template's rock texture
 radius = 0
 
 [copies]                       # new templates of ours, each starting as a Baseline one

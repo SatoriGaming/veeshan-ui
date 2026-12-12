@@ -40,6 +40,11 @@ class FrameStyle:
     title_fill: RGB | None = None
     title_rule: RGB | None = None
     title_height: int = 16
+    fill: RGB | None = None          # a flat background in place of the template's texture
+
+    @property
+    def fill_texture(self) -> str:
+        return f"veeshan_fill_{self.name}.tga"
 
     @property
     def thickness(self) -> int:
@@ -63,6 +68,7 @@ def load_styles(spec: dict, tokens: Tokens) -> dict[str, FrameStyle]:
             tokens.color(title["fill"]) if title else None,
             tokens.color(title["rule"]) if title else None,
             int(title.get("height", 16)) if title else 16,
+            tokens.color(s["fill"]) if s.get("fill") else None,
         )
     return styles
 
@@ -135,7 +141,10 @@ def pack(styles: dict[str, FrameStyle]) -> tuple[Image.Image, list[Piece]]:
     return pack_images(named, ATLAS_SIZE, ATLAS, height=ATLAS_SIZE)
 
 
-def animations_xml(pieces: list[Piece]) -> str:
+FILL_SIZE = 8
+
+
+def animations_xml(pieces: list[Piece], fills: tuple[str, ...] = ()) -> str:
     nl = "\r\n"
     out = [
         '<?xml version="1.0" encoding="us-ascii" ?>',
@@ -146,6 +155,12 @@ def animations_xml(pieces: list[Piece]) -> str:
         f"\t\t<Size>{nl}\t\t\t<CX>{ATLAS_SIZE}</CX>{nl}\t\t\t<CY>{ATLAS_SIZE}</CY>{nl}\t\t</Size>",
         "\t</TextureInfo>",
     ]
+    for tex in fills:
+        out += [
+            f'\t<TextureInfo item="{tex}">',
+            f"\t\t<Size>{nl}\t\t\t<CX>{FILL_SIZE}</CX>{nl}\t\t\t<CY>{FILL_SIZE}</CY>{nl}\t\t</Size>",
+            "\t</TextureInfo>",
+        ]
     for p in pieces:
         out += [
             f'\t<Ui2DAnimation item="{p.name}">',
@@ -181,6 +196,10 @@ def point_templates(templates_xml: str, assignments: dict[str, str], styles: dic
             continue
         block = m.group(0)
         block = re.sub(r"<Border>.*?</Border>", lambda b: _replace_slots(b.group(0), style.name, BORDER_SLOTS, ""), block, flags=re.S)
+        if style.fill is not None:
+            block, n = re.subn(r"<Background>[^<]*</Background>", f"<Background>{style.fill_texture}</Background>", block, count=1)
+            if not n:
+                raise SystemExit(f"frames.toml: {template} has no <Background> for style {style.name}'s fill")
         if style.title_fill is not None:
             block = re.sub(r"<Titlebar>.*?</Titlebar>", lambda t: _replace_slots(t.group(0), style.name, TITLE_SLOTS, "Title"), block, flags=re.S)
         templates_xml = templates_xml[: m.start()] + block + templates_xml[m.end():]
@@ -209,7 +228,10 @@ def apply_frames(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
 
     atlas, pieces = pack(styles)
     atlas.save(out_dir / ATLAS, format="TGA")
-    (out_dir / XML_FILE).write_bytes(animations_xml(pieces).encode("ascii"))
+    filled = [s for s in styles.values() if s.fill is not None]
+    for s in filled:
+        Image.new("RGB", (FILL_SIZE, FILL_SIZE), s.fill).save(out_dir / s.fill_texture, format="TGA")
+    (out_dir / XML_FILE).write_bytes(animations_xml(pieces, tuple(s.fill_texture for s in filled)).encode("ascii"))
 
     equi = out_dir / "EQUI.xml"
     text = equi.read_bytes().decode("latin-1")
