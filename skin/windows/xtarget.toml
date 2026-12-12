@@ -8,11 +8,9 @@
 #   │ ...                                  │  23 slots; the window scrolls
 #   └──────────────────────────────────────┘
 #
-# Slots sit in a grid, left to right then down. The client finds each slot's
-# controls only directly in the window (in boxes of their own they vanished), so
-# a grid can't rewrap as the window is resized. Instead each Variant is a column
-# count, picked from the window's menu as Daybreak's Player and Map layouts are.
-# Three across (the default) is as wide as the player and target windows side by side.
+# Slots flow left to right and wrap to the window's width as it is resized, like
+# bag slots; the window scrolls for the rest. It opens three across, as wide as
+# the player and target windows side by side. (See xtarget.xml.j2 for how.)
 
 [shape]
 template = "xtarget.xml.j2"
@@ -21,6 +19,7 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 [design]
 window = "ExtendedTargetWnd"
 slot_width = 256     # one slot (Daybreak's whole window: 147)
+columns = 3          # slots across at the default width
 rows = 2             # slots down at the default height
 spacing = 2          # between slots
 scrollbar = 16
@@ -55,7 +54,4 @@ casting = "gauge.casting"
 endurance = "gauge.endurance"
 
 [variants]
-0 = { menu = "Three Columns", columns = 3 }
-1 = { menu = "One Column",    columns = 1 }
-2 = { menu = "Two Columns",   columns = 2 }
-3 = { menu = "Four Columns",  columns = 4 }
+0 = {}
