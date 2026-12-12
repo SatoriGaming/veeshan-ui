@@ -83,3 +83,19 @@ def test_windows_stay_under_1024px_tall(spec):
             xml = _render(spec, window.name, v.number)
             screen = re.search(rf'<Screen item="{window.name}">.*?</Screen>', xml, re.S).group(0)
             assert int(re.search(r"<Size>\s*<CX>\d+</CX>\s*<CY>(\d+)</CY>", screen).group(1)) <= 1024, (window.name, v.number)
+
+
+def test_resizable_variants_grow_to_our_icon_and_keep_every_row(spec):
+    d = spec.design
+    for w in spec.windows:
+        for n in d.resizable:
+            base = (REPO / "baseline" / w.file.format(n=n)).read_bytes().decode("latin-1")
+            out = buffs.enlarge_resizable(base, d, w)
+            etree.fromstring(out.encode("latin-1"))
+            button = re.search(rf'item\s*=\s*"{w.prefix}_Player_Buff_Template">.*?</Button>', out, re.S).group(0)
+            assert re.search(rf"<DecalSize>\s*<CX>{d.icon}</CX>\s*<CY>{d.icon}</CY>", button), (w.name, n)
+            rows = re.findall(rf'item\s*=\s*"{w.prefix}_Buff\d+_LabelScreen">.*?<CY>(\d+)</CY>', out, re.S)
+            assert len(rows) == w.rows and set(rows) == {str(d.pitch)}, (w.name, n)
+            # icon column + names = one column, so the three tile boxes stay in step
+            spacing = int(re.search(rf'item\s*=\s*"{w.prefix}_Buttons">.*?<SecondarySpacing>(\d+)<', out, re.S).group(1))
+            assert spacing + d.icon + 4 == d.resizable_column, (w.name, n)

@@ -4,7 +4,9 @@
 # One design, generated into every static-list Variant number Daybreak ships:
 #   0-2  icon on the RIGHT,  12-14  icon on the LEFT,
 #   each with partial (1, 5, 10, ...), no, or full slot numbering.
-# The resizable (3-5, 15-17) and Legacy icon-grid (6-11) Variants stay Daybreak's.
+# The resizable Variants (3-5, 15-17) keep Daybreak's files, enlarged in place to
+# the same icon and fonts (columns of `resizable_column` px). The Legacy icon-grid
+# Variants (6-11) stay Daybreak's.
 #
 # Sizes are client pixels, the same at every Resolution Profile.
 
@@ -22,6 +24,8 @@ number_width = 16
 number_height = 12
 name_color = "text.body"
 number_color = "text.muted"
+resizable_column = 200   # resizable Variants: one column, icon and name (Daybreak: 150)
+resizable = [3, 4, 5, 15, 16, 17]
 timer_font = 3       # time left on the icon (Daybreak: 2)
 timer_align = "center"   # time left on the icon: left, center or right
 

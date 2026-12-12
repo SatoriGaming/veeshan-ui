@@ -32,6 +32,8 @@ class Design:
     name_color: RGB
     number_color: RGB
     timer_font: int = 2
+    resizable_column: int = 150
+    resizable: tuple[int, ...] = ()
     timer_align: str = "center"   # left, center or right, along the bottom of the icon
 
     TIMER_ALIGNS = ("left", "center", "right")
@@ -88,6 +90,7 @@ def load(path: Path, tokens: Tokens) -> Spec:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     d = dict(data["design"])
     default_variant = int(d.pop("default_variant"))
+    d["resizable"] = tuple(d.get("resizable", ()))
     for key in ("name_color", "number_color"):
         d[key] = tokens.color(d[key])
     design = Design(**d)
@@ -283,6 +286,58 @@ def set_default_variant(ini_text: str, windows: tuple[Window, ...], number: int)
     return head + sep + section + tail
 
 
+# --- resizable Variants: Daybreak's files, enlarged in place --------------------
+
+def _el(text: str, item: str, fn) -> str:
+    m = re.search(rf'<(\w+) item\s*=\s*"{re.escape(item)}">.*?</\1>', text, re.S)
+    if not m:
+        raise SystemExit(f"buffs.toml: Daybreak's resizable buff window has no {item}; review it.")
+    return text[: m.start()] + fn(m.group(0)) + text[m.end():]
+
+
+def _pair(body: str, tag: str, a: str, b: str, x: int, y: int) -> str:
+    new, n = re.subn(rf"(<{tag}>\s*<{a}>)\s*-?\d+\s*(</{a}>\s*<{b}>)\s*-?\d+\s*(</{b}>)", rf"\g<1>{x}\g<2>{y}\g<3>", body, count=1)
+    if not n:
+        raise SystemExit(f"buffs.toml: a resizable buff element has no <{tag}>")
+    return new
+
+
+def _tag(body: str, tag: str, value: int) -> str:
+    new, n = re.subn(rf"(<{tag}>)\s*-?\d+\s*(</{tag}>)", rf"\g<1>{value}\g<2>", body, count=1)
+    if not n:
+        raise SystemExit(f"buffs.toml: a resizable buff element has no <{tag}>")
+    return new
+
+
+def enlarge_resizable(text: str, d: Design, w: Window) -> str:
+    """Daybreak's resizable list: three column-first tile boxes (numbers, names, icons)
+    side by side, each column ``W`` wide. Every size grows to our icon, row and fonts.
+    """
+    p, s, h, col = w.prefix, d.icon, d.pitch, d.resizable_column
+    button = s + 4                     # Daybreak: a 23px icon in a 27px button
+    name_at = s + 2                    # names start just past the icon (Daybreak: 25)
+    right = "<AnchorToLeft>false</AnchorToLeft>" in re.search(
+        rf'<TileLayoutBox item\s*=\s*"{p}_Buttons">.*?</TileLayoutBox>', text, re.S).group(0)
+    name_y = (h - d.name_height) // 2
+    num_x, num_y = max(s // 2 - 5, 0), (h - d.number_height) // 2
+
+    text = _el(text, f"{p}_Player_Buff_Template", lambda b: _tag(_pair(_pair(
+        b, "Size", "CX", "CY", button, h), "DecalSize", "CX", "CY", s, s), "Font", d.timer_font))
+    text = _el(text, f"{p}_Buttons", lambda b: _tag(b, "SecondarySpacing", col - button))
+    text = _el(text, f"{p}_Label", lambda b: _tag(_tag(
+        b, "RightAnchorOffset" if right else "LeftAnchorOffset", name_at), "SecondarySpacing", name_at))
+    for i in range(w.rows):
+        text = _el(text, f"{p}_Buff{i}_LabelScreen", lambda b: _pair(b, "Size", "CX", "CY", col - name_at, h))
+        text = _el(text, f"{p}_Buff{i}_Label", lambda b: _tag(_pair(_pair(
+            b, "Location", "X", "Y", 0 if right else 5, name_y), "Size", "CX", "CY", col - name_at - 5, d.name_height),
+            "Font", d.name_font))
+        text = _el(text, f"{p}_Buff{i}_NumberScreen", lambda b: _pair(b, "Size", "CX", "CY", col, h))
+        text = _el(text, f"{p}_Buff{i}_Number", lambda b: _tag(_pair(_pair(
+            b, "Location", "X", "Y", 0 if right else num_x, num_y), "Size", "CX", "CY", col - num_x, h - num_y),
+            "Font", d.number_font))
+    return _el(text, w.name, lambda b: _tag(b, "MinHSize", col + 10))
+
+
 def generate(skin: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     path = skin / SPEC
     if not path.exists():
@@ -294,6 +349,10 @@ def generate(skin: Path, tokens: Tokens, out_dir: Path) -> list[str]:
             name = w.file.format(n=v.file_suffix())
             (out_dir / name).write_bytes(render(spec, w, v).encode("ascii"))
             written.append(name)
+    for w in spec.windows:
+        for n in spec.design.resizable:
+            path = out_dir / w.file.format(n="" if n == 0 else n)
+            path.write_bytes(enlarge_resizable(path.read_bytes().decode("latin-1"), spec.design, w).encode("latin-1"))
     for ini in out_dir.glob("default*.ini"):
         text = ini.read_bytes().decode("latin-1")
         new = set_default_variant(text, spec.windows, spec.default_variant)
