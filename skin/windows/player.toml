@@ -45,9 +45,9 @@ bar_font = 5         # mana and endurance numbers and percent, as large as HP
 tag_dy = 4           # text offsets from the top of each bar, to centre it
 hp_dy = 2
 bar_dy = 2
-buff_icon = 42       # buffs strip: twice Daybreak's 21px icons, 3 rows
-buff_height = 133    # 3 rows of icon + 2px, + 1
-buff_font = 3        # the time left on each buff (Daybreak: 1)
+buff_icon = 30       # buffs strip: 12 to a row at the default width (386px strip / 32px buttons), 3 rows
+buff_height = 97     # 3 rows of icon + 2px, + 1
+buff_font = 2        # the time left on each buff (Daybreak: 1)
 
 [colors]
 name = "text.cool"   # white text throughout, for readability

@@ -22,10 +22,10 @@ target_height = 18   # pet's target bar (Daybreak: 13)
 checkbox = 16        # the pet's number, centred on its health bar
 close = 12           # dismiss button
 indicator = 14       # arrow before the target bar
-width = 200          # window width (Daybreak: 140): four buff icons to a row
+width = 200          # window width (Daybreak: 140)
 buff_gap = 3         # extra room between the status row and the buffs: at Daybreak's 2px the icons ran over our 4px frame
-buff_icon = 42       # buff icons: twice Daybreak's 21px, as the player and target windows
-buff_font = 3        # the time left on each buff (Daybreak: 1)
+buff_icon = 30       # buff icons, as the player and target windows (Daybreak: 21)
+buff_font = 2        # the time left on each buff (Daybreak: 1)
 buff_left = 0        # buff icons from the panel's left edge: 5px in from the window, clear of the frame
                      # (Daybreak: 4, 9px in; -4 ran the first icon under the frame)
 
