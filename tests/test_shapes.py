@@ -40,7 +40,10 @@ def test_every_shape_keeps_every_daybreak_screen_id():
             xml = shapes.render(SKIN, shape, TOKENS, n)
             etree.fromstring(xml.encode("ascii"))
             ours = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>", xml))
-            daybreak = re.sub(r"<!--.*?-->", "", (baseline / name).read_text(encoding="latin-1"), flags=re.S)
+            source = baseline / name
+            if not source.exists():
+                source = baseline / shape.file_for(0)  # a Variant of ours: Daybreak's main file has the controls
+            daybreak = re.sub(r"<!--.*?-->", "", source.read_text(encoding="latin-1"), flags=re.S)
             theirs = set(re.findall(r"<ScreenID>([^<]+)</ScreenID>", daybreak))
             assert theirs <= ours, f"{name} lost {sorted(theirs - ours)}"
 
