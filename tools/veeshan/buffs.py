@@ -31,6 +31,7 @@ class Design:
     number_height: int
     name_color: RGB
     number_color: RGB
+    timer_font: int = 2
     timer_align: str = "center"   # left, center or right, along the bottom of the icon
 
     TIMER_ALIGNS = ("left", "center", "right")
@@ -204,7 +205,7 @@ def render(spec: Spec, window: Window, variant: Variant) -> str:
         f'\t<Button item="{p}_Player_Buff_Template">',
         "\t\t<ScreenID>Player_Buff_Template</ScreenID>",
         "\t\t<RelativePosition>true</RelativePosition>",
-        "\t\t<Font>2</Font>",
+        f"\t\t<Font>{d.timer_font}</Font>",
         # Exactly icon-sized: a wider button shows its background beside the icon.
         f"\t\t<Size>{NL}\t\t\t<CX>{d.icon}</CX>{NL}\t\t\t<CY>{d.icon}</CY>{NL}\t\t</Size>",
         # The button's text is the time left, drawn on the icon. (SIDL order: before Template.)

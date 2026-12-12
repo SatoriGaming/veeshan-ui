@@ -9,17 +9,18 @@
 # Sizes are client pixels, the same at every Resolution Profile.
 
 [design]
-icon = 28            # buff icon, square (Daybreak: 23)
-icon_gap = 4         # between icon and name
+icon = 36            # buff icon, square (Daybreak: 23)
+icon_gap = 6         # between icon and name
 row_gap = 1          # between rows
-width = 210          # window width (Daybreak: 200)
-name_font = 3
-name_height = 15
-number_font = 1
-number_width = 13
-number_height = 11
+width = 260          # window width (Daybreak: 200): room for the larger names
+name_font = 4
+name_height = 17
+number_font = 2
+number_width = 16
+number_height = 12
 name_color = "text.body"
 number_color = "text.muted"
+timer_font = 3       # time left on the icon (Daybreak: 2)
 timer_align = "center"   # time left on the icon: left, center or right
 
 # New characters start with the icon on the left. Existing characters keep the

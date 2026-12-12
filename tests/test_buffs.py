@@ -56,7 +56,7 @@ def test_left_and_right_mirror_the_icon(spec):
     assert "<MenuName>LEFT - Static List, Spell Names, Partial Numbering</MenuName>" in left
     for xml in (left, right):
         button = re.search(r"<Button .*?</Button>", xml, re.S).group(0)
-        assert "<CX>28</CX>" in button and "<TextAlignCenter>true</TextAlignCenter>" in button
+        assert f"<CX>{spec.design.icon}</CX>" in button and "<TextAlignCenter>true</TextAlignCenter>" in button
     assert "<AlignRight>true</AlignRight>" in right and "<AlignRight>true</AlignRight>" not in left
 
 
