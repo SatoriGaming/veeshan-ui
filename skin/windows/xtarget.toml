@@ -8,10 +8,12 @@
 #   │ ...                                  │  23 slots; the window scrolls
 #   └──────────────────────────────────────┘
 #
-# Slots sit in a grid, left to right then down: three across by default, as wide
-# as the player and target windows side by side. The client finds each slot's
-# controls only directly in the window, so the grid is fixed: it can't rewrap as
-# the window is resized (a narrower window hides the right-hand columns).
+# Slots sit left to right then down: three across by default, as wide as the
+# player and target windows side by side.
+#   layout = "wrap": each slot in a box of its own, rewrapped to the window's
+#                    width as it is resized, like bag slots (in-game test)
+#   layout = "grid": a fixed grid of `columns`, every control directly in the
+#                    window (known to work; a narrower window hides columns)
 
 [shape]
 template = "xtarget.xml.j2"
@@ -19,6 +21,7 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 
 [design]
 window = "ExtendedTargetWnd"
+layout = "wrap"
 slot_width = 256     # one slot (Daybreak's whole window: 147)
 columns = 3          # slots across
 rows = 2             # slots down at the default height
