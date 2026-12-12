@@ -2,7 +2,7 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
-**Current release: [v1.1.1](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-08).
+**Current release: [v1.2.0](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-08).
 
 ![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
 
@@ -47,6 +47,7 @@ After v1.0.0, each Game Release gets a matching Veeshan release:
 
 | Release | Game Release | Notes |
 |---|---|---|
+| **v1.2.0** | 2026-12-08, Rulers of Kunark | Larger player, target and pet windows with bigger buffs (12 to a row), stacked XP and AA, target bars aligned with the player's; Extended Targets wraps into columns as you resize it; larger Spell and Song Effects; inventory slot and deity box fixes |
 | **v1.1.1** | 2026-12-08, Rulers of Kunark | Wider quest tracker (Task Overlay) so steps fit on one line, player and target HP bars in the pet's deeper red |
 | **v1.1.0** | 2026-12-08, Rulers of Kunark | Redesigned Auction House, dragon-scale 3D target ring (smaller, speed by con), resizable Options window, cleaner empty hotbar slots |
 | **v1.0.2** | 2026-12-08, Rulers of Kunark | White player and target text, % on XP and AA, highlighted active pet commands, clearer casting and endurance bars |
