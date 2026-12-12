@@ -9,7 +9,9 @@
 # Sizes are client pixels, the same at every Resolution Profile.
 
 [design]
-icon = 36            # buff icon, square (Daybreak: 23)
+icon = 32            # buff icon, square (Daybreak: 23). Every row shows, unscrolled: at 36px
+                     # the Spell Effects window was 1136px tall and came up empty in game;
+                     # 32px keeps it at 1016 (tests: at most 1024)
 icon_gap = 6         # between icon and name
 row_gap = 1          # between rows
 width = 260          # window width (Daybreak: 200): room for the larger names

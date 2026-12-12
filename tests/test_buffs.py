@@ -74,3 +74,12 @@ def test_default_variant_only_touches_the_default_section():
     w = buffs.Window("BuffWindow", "", "", "", "", "", 1, 0, (0, 0))
     out = buffs.set_default_variant(ini, (w,), 12)
     assert out == "[default]\r\nBuffWindow=12\r\nShortDurationBuffWindow=0\r\n[BuffWindow]\r\nBuffWindow=0\r\n"
+
+
+def test_windows_stay_under_1024px_tall(spec):
+    """At 1136px the Spell Effects window came up empty in game (Daybreak's tallest window is 925px)."""
+    for window in spec.windows:
+        for v in spec.variants:
+            xml = _render(spec, window.name, v.number)
+            screen = re.search(rf'<Screen item="{window.name}">.*?</Screen>', xml, re.S).group(0)
+            assert int(re.search(r"<Size>\s*<CX>\d+</CX>\s*<CY>(\d+)</CY>", screen).group(1)) <= 1024, (window.name, v.number)
