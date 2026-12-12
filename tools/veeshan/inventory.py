@@ -97,6 +97,7 @@ def rearrange(text: str, d: dict) -> str:
     cv_w = right_x - gap - cv_x
     text = at(text, "IW_CharacterView", cv_x, bottom_y, cv_w, slot)
     text = at(text, "ClassAnim", (cv_w - 21) // 2, 0, 21, slot)
+    text = setting(text, "IW_CharacterView", "DrawTemplate", d["slot_frame"])
 
     # The page fits its contents, so it needs no scrollbar.
     text = setting(text, "IW_InvPage", "Style_VScroll", "false")

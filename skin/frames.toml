@@ -25,13 +25,19 @@ radius = 0
 layers = ["border.mid"]
 radius = 0
 
+[style.slot]                   # a box among item slots: the slots' bronze rim (controls.toml look.well)
+layers = ["border.muted"]
+radius = 0
+
 [copies]                       # new templates of ours, each starting as a Baseline one
 WDT_VeeshanField = "WDT_InnerSolid"
 WDT_VeeshanCombo = "WDT_InnerSolid"
+WDT_VeeshanSlot = "WDT_Inner"
 
 [templates]
 WDT_VeeshanField = "field"     # the Auction House's boxes
 WDT_VeeshanCombo = "combo"     # and its dropdowns
+WDT_VeeshanSlot = "slot"       # the inventory's class picture, beside the equipment slots
 # The WDT_*Transparent* templates are left alone on purpose: the player, target
 # and buff windows use them to look frameless.
 WDT_Rounded = "window"         # 160 windows
