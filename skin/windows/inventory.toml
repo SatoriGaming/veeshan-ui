@@ -20,11 +20,10 @@ files = ["EQUI_InventoryWindow.xml", "EQUI_InventoryWindow1.xml", "EQUI_Inventor
 [design]
 pad = 4              # page edge to the slots
 right_pad = 13       # right page edge to the slots: the page frame takes ~9px there
-slot = 44            # Daybreak: 40; item icons ran a little past a 40px slot
-slot_art = "A_VeeshanBig"   # the slots' 44px backgrounds (skin/controls.toml [[grow]])
-pitch = 45           # slot to slot
-gap = 4              # slots to the stats (bigger slots, same window)
-bottom_pad = 8      # under the bottom row of slots, above the coin row's line
+slot = 40
+pitch = 42           # slot to slot
+gap = 8              # slots to the stats
+bottom_pad = 10      # under the bottom row of slots, above the coin row's line
 bag_spacing = 3      # Daybreak's gap between the two bag columns
 pet_pad = 8          # Pet page: Daybreak's margin
 pet_right_pad = 14   # Pet page: right margin (the page's frame takes ~6px), matching the left

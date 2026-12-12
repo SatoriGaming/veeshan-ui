@@ -85,10 +85,6 @@ def rearrange(text: str, d: dict) -> str:
     # The equipment screen covers the page, see-through, with the slots around its edge.
     text = at(text, "IW_Equipment", 0, 0, page_w, page_h)
     text = setting(text, "IW_Equipment", "DrawTemplate", None)
-    # The client draws a slot's background at its picture's size: use our bigger pictures.
-    for n in [*d["left"], *d["right"], *d["bottom"]]:
-        text = _edit(text, f"InvSlot{n}", lambda b: re.sub(
-            r"<Background>A_(Inv\w+)</Background>", rf"<Background>{d['slot_art']}\1</Background>", b, count=1))
     for i, n in enumerate(d["left"]):
         text = at(text, f"InvSlot{n}", pad, pad + i * pitch)
     for i, n in enumerate(d["right"]):

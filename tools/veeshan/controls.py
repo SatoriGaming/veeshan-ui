@@ -215,11 +215,12 @@ def draw_well(original: Image.Image, look: dict) -> Image.Image:
     return out
 
 
-def grow_well(well: Image.Image, w: int, h: int, look: dict) -> Image.Image:
-    """A drawn item slot (``draw_well``) at a bigger size: its label where it was, its rim at the new edge."""
+def grow_well(well: Image.Image, by: int, look: dict) -> Image.Image:
+    """A drawn item slot (``draw_well``) ``by`` px bigger all round: its label where it was, its rim at the new edge."""
     fill, line = _rgba(look["fill"]), _rgba(look["line"])
+    w, h = well.width + 2 * by, well.height + 2 * by
     out = Image.new("RGBA", (w, h), fill)
-    out.paste(well.convert("RGBA"), (0, 0))
+    out.paste(well.convert("RGBA"), (by, by))
     out.putdata([fill if px == line else px for px in out.getdata()])
     ImageDraw.Draw(out).rectangle((0, 0, w - 1, h - 1), outline=line)
     return out
@@ -467,31 +468,37 @@ TEMPLATES = "EQUI_Templates.xml"
 TEMPLATE_STATES = ("Normal", "Flyby", "Pressed", "PressedFlyby", "Disabled")
 
 
-def _blank_anim(name: str, w: int, h: int, nl: str) -> str:
-    """An animation on our atlas at 0,0; ``repoint`` moves it to its packed spot."""
-    return (
-        f'\t<Ui2DAnimation item="{name}">{nl}\t\t<Cycle>true</Cycle>{nl}\t\t<Frames>{nl}'
-        f"\t\t\t<Texture>{ATLAS}</Texture>{nl}\t\t\t<Location>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}"
-        f"\t\t\t</Location>{nl}\t\t\t<Size>{nl}\t\t\t\t<CX>{w}</CX>{nl}\t\t\t\t<CY>{h}</CY>{nl}\t\t\t</Size>{nl}"
-        f"\t\t\t<Hotspot>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}\t\t\t</Hotspot>{nl}"
-        f"\t\t\t<Duration>1000</Duration>{nl}\t\t</Frames>{nl}\t</Ui2DAnimation>{nl}"
-    )
+def regrow(animations_xml: str, name: str, size: tuple[int, int], by: int) -> str:
+    """Give one animation a new size, its hotspot ``by`` px in so it is drawn ``by`` px out from where it was."""
+    w, h = size
+
+    def one(m: re.Match[str]) -> str:
+        if m.group("name") != name:
+            return m.group(0)
+        body = re.sub(r"(<Size>\s*<CX>)\d+(</CX>\s*<CY>)\d+", rf"\g<1>{w}\g<2>{h}", m.group("body"), count=1)
+        body, n = re.subn(r"(<Hotspot>\s*<X>)-?\d+(</X>\s*<Y>)-?\d+", rf"\g<1>{by}\g<2>{by}", body, count=1)
+        if not n:
+            body = re.sub(r"(</Size>)", rf"\1<Hotspot><X>{by}</X><Y>{by}</Y></Hotspot>", body, count=1)
+        return m.group(0).replace(m.group("body"), body)
+
+    return _ANIM.sub(one, animations_xml)
 
 
-def grow(images: dict[str, Image.Image], specs: list[dict], looks: dict) -> dict[str, Image.Image]:
-    """Bigger copies of drawn item slots: ``{match, size = [w, h], prefix, look}``.
+def grow(images: dict[str, Image.Image], specs: list[dict], looks: dict) -> dict[str, tuple[Image.Image, int]]:
+    """Drawn item slots made bigger in place: ``{match, by, look}``.
 
-    The client draws an item slot's background at the animation's own size, whatever
-    the slot's size, so a bigger slot needs a bigger picture under a name of its own.
+    Each matched picture grows ``by`` px on every side and its hotspot moves in by
+    as much, so it is drawn round the slot's item icon instead of under it: the
+    client draws the icon the slot's size, over the picture.
     """
     out = {}
     for g in specs:
-        pattern, (w, h), look = re.compile(g["match"]), g["size"], _state_look(looks, g["look"], "normal")
+        pattern, by, look = re.compile(g["match"]), g["by"], _state_look(looks, g["look"], "normal")
         found = {n: im for n, im in images.items() if pattern.search(n)}
         if not found:
             raise SystemExit(f"controls.toml: grow {g['match']} matches no drawn piece")
         for name, im in found.items():
-            out[g["prefix"] + name.removeprefix("A_")] = grow_well(im, w, h, look)
+            out[name] = (grow_well(im, by, look), by)
     return out
 
 
@@ -552,11 +559,10 @@ def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     if grown:
         a = out_dir / ANIMATIONS
         text = a.read_bytes().decode("latin-1")
-        nl = "\r\n" if "\r\n" in text else "\n"
-        decl = "".join(_blank_anim(name, *im.size, nl) for name, im in grown.items())
-        i = text.rfind("</XML>")
-        a.write_bytes((text[:i] + decl + text[i:]).encode("latin-1"))
-        images |= grown
+        for name, (im, by) in grown.items():
+            text = regrow(text, name, im.size, by)
+            images[name] = im
+        a.write_bytes(text.encode("latin-1"))
     atlas, pieces = pack(images, ATLAS_WIDTH, ATLAS)
     atlas.save(out_dir / ATLAS, format="TGA")
     spots = {p.name: (p.x, p.y) for p in pieces}
