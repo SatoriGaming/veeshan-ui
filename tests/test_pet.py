@@ -48,7 +48,9 @@ def test_panel_window_and_buffs_grow_together():
         if _el(before, "PIW_PetBuffArea"):
             top, bottom = (_v(after, "PIW_PetBuffArea", t) for t in ("TopAnchorOffset", "BottomAnchorOffset"))
             old = [_v(before, "PIW_PetBuffArea", t) for t in ("TopAnchorOffset", "BottomAnchorOffset")]
-            assert abs(top - bottom) == abs(old[0] - old[1]), name  # buff height unchanged
+            rows = abs(old[0] - old[1]) // 23
+            assert abs(top - bottom) == rows * (D["buff_icon"] + 2), name  # the same rows of bigger icons
+            assert f"<CX>{D['buff_icon']}</CX>" in _el(after, "PIW_PetBuff_Template"), name
             assert _v(after, "PIW_PetBuffArea", "LeftAnchorOffset") >= 0, name  # clear of the frame
             status = _v(after, "PIW_PetStatus", "TopAnchorOffset" if "1" not in name else "BottomAnchorOffset")
             gap = (bottom - status) if "1" not in name else (top - status)

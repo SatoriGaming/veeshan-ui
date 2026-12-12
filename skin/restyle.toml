@@ -61,8 +61,8 @@ types = [27]                     # target of target
 to = "gauge.hp"
 
 [[gauge.by_type]]
-types = [41]                     # pet window: your pet's target (Daybreak: a dark green)
-to = "gauge.hp"
+types = [41]                     # pet window: your pet's target (Daybreak: a dark green), orange as the target of target
+to = "gauge.pet_hp"
 
 [[gauge.by_type]]
 types = ["183-185"]              # aggro meter

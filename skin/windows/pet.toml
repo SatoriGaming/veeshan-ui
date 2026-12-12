@@ -16,14 +16,16 @@ files = ["EQUI_PetInfoWindow.xml", "EQUI_PetInfoWindow1.xml", "EQUI_PetInfoWindo
 
 [design]
 top = 2              # status row: above the health bar
-hp_height = 18       # pet's health bar (Daybreak: 14)
+hp_height = 20       # pet's health bar (Daybreak: 14)
 row_gap = 2          # between the health bar and its target's
-target_height = 16   # pet's target bar (Daybreak: 13), as the target of target row
+target_height = 18   # pet's target bar (Daybreak: 13)
 checkbox = 16        # the pet's number, centred on its health bar
 close = 12           # dismiss button
 indicator = 14       # arrow before the target bar
-width = 180          # window width (Daybreak: 140)
+width = 200          # window width (Daybreak: 140): four buff icons to a row
 buff_gap = 3         # extra room between the status row and the buffs: at Daybreak's 2px the icons ran over our 4px frame
+buff_icon = 42       # buff icons: twice Daybreak's 21px, as the player and target windows
+buff_font = 3        # the time left on each buff (Daybreak: 1)
 buff_left = 0        # buff icons from the panel's left edge: 5px in from the window, clear of the frame
                      # (Daybreak: 4, 9px in; -4 ran the first icon under the frame)
 

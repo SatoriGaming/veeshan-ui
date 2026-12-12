@@ -13,9 +13,10 @@
 {%- set hp_t = d.header + g -%}{%- set hp_b = hp_t + d.hp_height -%}
 {%- set mp_t = hp_b + g -%}{%- set mp_b = mp_t + d.bar_height -%}
 {%- set en_t = mp_b + g -%}{%- set en_b = en_t + d.bar_height -%}
-{%- set xp_t = en_b + g + 1 -%}{%- set xp_b = xp_t + d.thin_height -%}
-{%- set xl_t = xp_b -%}{%- set xl_b = xl_t + 10 -%}
-{%- set st_t = xl_b + 1 -%}{%- set st_b = st_t + 12 -%}
+{%- set xp_t = en_b + g + 1 -%}{%- set xp_b = xp_t + d.xp_row -%}
+{%- set aa_t = xp_b + 1 -%}{%- set aa_b = aa_t + d.xp_row -%}
+{%- set bar_in = (d.xp_row - d.xp_bar) // 2 -%}
+{%- set st_t = aa_b + 1 -%}{%- set st_b = st_t + 12 -%}
 {%- set sub_h = st_b + 2 * d.frame -%}
 {%- set half = d.split -%}
 {%- set tag_r = d.tag_width + 5 -%}
@@ -191,15 +192,16 @@
 {{ m.label("Player_FatigueLabel", "FatigueLabel", 21, d.bar_font, c.value, "100", pct, en_t + d.bar_dy, 4, en_b, lt=false, align="right") }}
 {{ m.empty("Label", "Player_FatiguePercLabel", "FatiguePercLabel") }}
 
-	<!-- Experience and AA side by side, with their percentages underneath. -->
-{{ m.gauge("PW_ExpGauge", "ExpGauge", 4, c.xp, 1, xp_t, half, xp_b, lines=true, rl=true) }}
-{{ m.gauge("PW_AltAdvGauge", "AltAdvGauge", 5, c.aa, half + 4, xp_t, 1, xp_b, lines=true) }}
-{{ m.label("PW_VXPTag", "PW_VXPTag", None, 1, c.meta, "XP", 3, xl_t, 30, xl_b, rl=true) }}
-{{ m.label("PW_ExpLabel", "ExpLabel", 26, 1, c.meta, "100", 20, xl_t, half - 10, xl_b, rl=true, align="right") }}
-{{ m.label("PW_VXPPct", "PW_VXPPct", None, 1, c.meta, "%", half - 10, xl_t, half, xl_b, rl=true, align="right") }}
-{{ m.label("PW_VAATag", "PW_VAATag", None, 1, c.meta, "AA", half + 6, xl_t, half + 36, xl_b, rl=true) }}
-{{ m.label("PW_AltAdvLabel", "AltAdvLabel", 27, 1, c.meta, "", half + 24, xl_t, 13, xl_b, align="right") }}
-{{ m.label("PW_VAAPct", "PW_VAAPct", None, 1, c.meta, "%", 13, xl_t, 3, xl_b, lt=false, align="right") }}
+	<!-- Experience, then AA, each on its own row: tag, bar, percent. -->
+{%- set val_l = d.xp_value -%}
+{{ m.gauge("PW_ExpGauge", "ExpGauge", 4, c.xp, d.xp_tag, xp_t + bar_in, val_l, xp_t + bar_in + d.xp_bar, lines=true) }}
+{{ m.label("PW_VXPTag", "PW_VXPTag", None, d.xp_font, c.meta, "XP", 3, xp_t, d.xp_tag, xp_b, rl=true) }}
+{{ m.label("PW_ExpLabel", "ExpLabel", 26, d.xp_font, c.meta, "100", val_l - 4, xp_t, 14, xp_b, lt=false, align="right") }}
+{{ m.label("PW_VXPPct", "PW_VXPPct", None, d.xp_font, c.meta, "%", 14, xp_t, 3, xp_b, lt=false, align="right") }}
+{{ m.gauge("PW_AltAdvGauge", "AltAdvGauge", 5, c.aa, d.xp_tag, aa_t + bar_in, val_l, aa_t + bar_in + d.xp_bar, lines=true) }}
+{{ m.label("PW_VAATag", "PW_VAATag", None, d.xp_font, c.meta, "AA", 3, aa_t, d.xp_tag, aa_b, rl=true) }}
+{{ m.label("PW_AltAdvLabel", "AltAdvLabel", 27, d.xp_font, c.meta, "", val_l - 4, aa_t, 14, aa_b, lt=false, align="right") }}
+{{ m.label("PW_VAAPct", "PW_VAAPct", None, d.xp_font, c.meta, "%", 14, aa_t, 3, aa_b, lt=false, align="right") }}
 
 	<!-- Stance on the left; invocation or arte on the right. -->
 {{ m.label("PW_StanceInfo", "PW_StanceInfo", 1026, 2, c.meta, "", 3, st_t, half, st_b, rl=true) }}
@@ -218,7 +220,7 @@
 		<Style_HScroll>false</Style_HScroll>
 		<Style_Transparent>false</Style_Transparent>
 		<Style_Checkbox>false</Style_Checkbox>
-		<Font>1</Font>
+		<Font>{{ d.buff_font }}</Font>
 		<FontShadow>true</FontShadow>
 {%- if v.buffs == "none" %}
 		{#- No buffs: the client still makes a button per buff and draws its timer

@@ -7,6 +7,10 @@
 #   │    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬ │  endurance
 #   │ ...                                  │  23 slots; the window scrolls
 #   └──────────────────────────────────────┘
+#
+# Slots flow left to right and wrap, like bag slots: drag the window wider for
+# more columns (the default is three, as wide as the player and target windows
+# side by side), or narrow for one.
 
 [shape]
 template = "xtarget.xml.j2"
@@ -14,9 +18,11 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 
 [design]
 window = "ExtendedTargetWnd"
-width = 200          # Daybreak: 147
-min_width = 140
-rows = 6             # slots shown at the default height
+slot_width = 256     # one slot (Daybreak's whole window: 147)
+columns = 3          # slots across at the default width
+rows = 2             # slots down at the default height
+spacing = 2          # between slots
+scrollbar = 16
 frame = 4
 title = 16
 stride = 38          # one slot, top to top (Daybreak: 34)

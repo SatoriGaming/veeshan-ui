@@ -14,17 +14,17 @@ file = "EQUI_TargetWindow{n}.xml"
 
 [design]
 # Must stay the same height as the player window (tests check this).
-width = 336
-min_width = 260      # resizable Variants (width only; height is fixed)
-max_width = 440
+width = 400          # as the player window
+min_width = 300      # resizable Variants (width only; height is fixed)
+max_width = 520
 win_top = 1          # Daybreak's transparent window border
 win_bottom = 5
 frame = 4
 header = 16
 gauge_gap = 2
-hp_height = 22
-bar_height = 18      # mana and endurance, one row each
-tot_height = 16      # target's target row
+hp_height = 28
+bar_height = 20      # mana and endurance, one row each
+tot_height = 22      # target's target row
 percent_width = 36
 name_font = 4        # the target's name in the HP bar
 hp_font = 5          # HP percent
@@ -33,12 +33,13 @@ bar_font = 4
 tot_font = 3
 tot_level_width = 16 # target's target level, right-aligned
 tot_class_width = 76 # its class, right-aligned against the dash: SHM/MNK/NEC measured 69px (64 clipped it)
-name_dy = 3          # text offsets from the top of each bar, to centre it
-hp_dy = 2
-bar_dy = 1
-tot_dy = 1
-buff_icon = 21
-buff_height = 70
+name_dy = 6          # text offsets from the top of each bar, to centre it
+hp_dy = 5
+bar_dy = 2
+tot_dy = 4
+buff_icon = 42       # as the player window
+buff_height = 133
+buff_font = 3
 
 [colors]
 name = "text.cool"   # white: easiest to read (the client never tints these by con)
@@ -48,7 +49,7 @@ hp = "gauge.hp"
 mana = "gauge.mana"
 endurance = "gauge.endurance"
 casting = "gauge.casting"
-tot_hp = "gauge.pet_hp"   # warmer than HP so the two red bars read apart
+tot_hp = "gauge.pet_hp"   # orange, so it reads apart from the red HP bar (the pet's target matches it)
 lines = "#0050dc"
 
 [variants]

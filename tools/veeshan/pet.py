@@ -11,10 +11,11 @@ import re
 import tomllib
 from pathlib import Path
 
-from .inventory import _block, setting, size
+from .inventory import _block, _edit, setting, size
 from .tokens import Tokens
 
 OLD_STATUS = 32  # Daybreak's status row: its target bar ends 32px down
+OLD_SLOT = 23  # Daybreak's buff button: a 21px icon and a 1px edge
 
 
 def _int(text: str, item: str, tag: str) -> int:
@@ -53,18 +54,29 @@ def rearrange(text: str, d: dict) -> str:
     text = _box(text, "PIW_PetCellTarget", tg_t, tg_h)
 
     grow = status_height(d) - OLD_STATUS
-    panel_grow = grow + (d["buff_gap"] if re.search(r'item="PIW_PetBuffArea"', text) else 0)
     has_buffs = re.search(r'item="PIW_PetBuffArea"', text) is not None
+    buff_grow = 0
+    if has_buffs:
+        # Bigger icons: the same rows, each taller by as much as an icon grew.
+        area = _block(text, "PIW_PetBuffArea").group(0)
+        top, bottom = (int(re.search(rf"<{t}>(-?\d+)<", area).group(1)) for t in ("TopAnchorOffset", "BottomAnchorOffset"))
+        rows = round(abs(top - bottom) / OLD_SLOT)
+        buff_grow = rows * (d["buff_icon"] + 2 - OLD_SLOT)
+        text = size(text, "PIW_PetBuff_Template", d["buff_icon"] + 2, d["buff_icon"] + 2)
+        text = _edit(text, "PIW_PetBuff_Template", lambda b: re.sub(
+            r"(<DecalSize>\s*<CX>)\d+(</CX>\s*<CY>)\d+", rf"\g<1>{d['buff_icon']}\g<2>{d['buff_icon']}", b, count=1))
+        text = setting(text, "PIW_PetBuff_Template", "Font", str(d["buff_font"]))
+    panel_grow = grow + (d["buff_gap"] + buff_grow if has_buffs else 0)
     if not _flag(text, "PIW_PetStatus", "TopAnchorToTop"):
         # Buffs on top: the status row is measured up from the panel's bottom, the buffs above it.
         text = _add(text, "PIW_PetStatus", "TopAnchorOffset", grow)
-        text = _add(text, "PIW_PetBuffArea", "TopAnchorOffset", grow + d["buff_gap"])
+        text = _add(text, "PIW_PetBuffArea", "TopAnchorOffset", grow + d["buff_gap"] + buff_grow)
         text = _add(text, "PIW_PetBuffArea", "BottomAnchorOffset", grow + d["buff_gap"])
     elif has_buffs:
         # Buffs on bottom: the status row is measured down from the top, the buffs below it.
         text = _add(text, "PIW_PetStatus", "BottomAnchorOffset", grow)
         text = _add(text, "PIW_PetBuffArea", "TopAnchorOffset", grow + d["buff_gap"])
-        text = _add(text, "PIW_PetBuffArea", "BottomAnchorOffset", grow + d["buff_gap"])
+        text = _add(text, "PIW_PetBuffArea", "BottomAnchorOffset", grow + d["buff_gap"] + buff_grow)
     # No buffs: the status row fills the panel, which grows below.
     if has_buffs:
         text = setting(text, "PIW_PetBuffArea", "LeftAnchorOffset", str(d["buff_left"]))
