@@ -215,6 +215,16 @@ def draw_well(original: Image.Image, look: dict) -> Image.Image:
     return out
 
 
+def grow_well(well: Image.Image, w: int, h: int, look: dict) -> Image.Image:
+    """A drawn item slot (``draw_well``) at a bigger size: its label where it was, its rim at the new edge."""
+    fill, line = _rgba(look["fill"]), _rgba(look["line"])
+    out = Image.new("RGBA", (w, h), fill)
+    out.paste(well.convert("RGBA"), (0, 0))
+    out.putdata([fill if px == line else px for px in out.getdata()])
+    ImageDraw.Draw(out).rectangle((0, 0, w - 1, h - 1), outline=line)
+    return out
+
+
 def draw_thumb(w: int, h: int, part: str, look: dict) -> Image.Image:
     """One slice of a scrollbar thumb: a bar 2px in from each long side, rounded at its ends."""
     horizontal = part in ("left", "right") or (part == "middle" and w < h)
@@ -457,6 +467,34 @@ TEMPLATES = "EQUI_Templates.xml"
 TEMPLATE_STATES = ("Normal", "Flyby", "Pressed", "PressedFlyby", "Disabled")
 
 
+def _blank_anim(name: str, w: int, h: int, nl: str) -> str:
+    """An animation on our atlas at 0,0; ``repoint`` moves it to its packed spot."""
+    return (
+        f'\t<Ui2DAnimation item="{name}">{nl}\t\t<Cycle>true</Cycle>{nl}\t\t<Frames>{nl}'
+        f"\t\t\t<Texture>{ATLAS}</Texture>{nl}\t\t\t<Location>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}"
+        f"\t\t\t</Location>{nl}\t\t\t<Size>{nl}\t\t\t\t<CX>{w}</CX>{nl}\t\t\t\t<CY>{h}</CY>{nl}\t\t\t</Size>{nl}"
+        f"\t\t\t<Hotspot>{nl}\t\t\t\t<X>0</X>{nl}\t\t\t\t<Y>0</Y>{nl}\t\t\t</Hotspot>{nl}"
+        f"\t\t\t<Duration>1000</Duration>{nl}\t\t</Frames>{nl}\t</Ui2DAnimation>{nl}"
+    )
+
+
+def grow(images: dict[str, Image.Image], specs: list[dict], looks: dict) -> dict[str, Image.Image]:
+    """Bigger copies of drawn item slots: ``{match, size = [w, h], prefix, look}``.
+
+    The client draws an item slot's background at the animation's own size, whatever
+    the slot's size, so a bigger slot needs a bigger picture under a name of its own.
+    """
+    out = {}
+    for g in specs:
+        pattern, (w, h), look = re.compile(g["match"]), g["size"], _state_look(looks, g["look"], "normal")
+        found = {n: im for n, im in images.items() if pattern.search(n)}
+        if not found:
+            raise SystemExit(f"controls.toml: grow {g['match']} matches no drawn piece")
+        for name, im in found.items():
+            out[g["prefix"] + name.removeprefix("A_")] = grow_well(im, w, h, look)
+    return out
+
+
 def declare_templates(animations_xml: str, templates_xml: str, specs: list[dict]) -> tuple[str, str]:
     """Button styles of our own: ``BDT_Veeshan<name>``.
 
@@ -510,6 +548,15 @@ def apply_controls(spec_path: Path, tokens: Tokens, out_dir: Path) -> list[str]:
     images = plan(out_dir, load_rules(spec, looks), looks, files)
     if not images:
         return []
+    grown = grow(images, spec.get("grow", []), looks)
+    if grown:
+        a = out_dir / ANIMATIONS
+        text = a.read_bytes().decode("latin-1")
+        nl = "\r\n" if "\r\n" in text else "\n"
+        decl = "".join(_blank_anim(name, *im.size, nl) for name, im in grown.items())
+        i = text.rfind("</XML>")
+        a.write_bytes((text[:i] + decl + text[i:]).encode("latin-1"))
+        images |= grown
     atlas, pieces = pack(images, ATLAS_WIDTH, ATLAS)
     atlas.save(out_dir / ATLAS, format="TGA")
     spots = {p.name: (p.x, p.y) for p in pieces}

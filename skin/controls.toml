@@ -86,6 +86,15 @@ pressed_flyby = {                          line = "text.heading",     inner = "b
 [look.well]
 normal = { fill = "surface.sunken", line = "border.muted", text = "text.muted" }
 
+# The inventory window's equipment slots, bigger than Daybreak's 40px: a copy of
+# each, A_VeeshanBig<name>. The client draws a slot's background at the picture's
+# own size, so a bigger slot needs a bigger picture (skin/windows/inventory.toml).
+[[grow]]
+match = '^A_Inv(AboutBody|Ammo|Arms|Charm|Chest|Ear|Face|Feet|Hands|Head|Legs|Neck|PowerSource|Primary|Range|Ring|Secondary|Shoulders|Waist|Wrist)$'
+size = [44, 44]
+prefix = "A_VeeshanBig"
+look = "well"
+
 [look.line]
 normal = { color = "border.muted" }
 
