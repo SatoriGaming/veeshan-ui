@@ -18,19 +18,19 @@ file = "EQUI_ExtendedTargetWnd{n}.xml"
 
 [design]
 window = "ExtendedTargetWnd"
-slot_width = 256     # one slot (Daybreak's whole window: 147)
+slot_width = 224     # one slot (Daybreak's whole window: 147): three fit under the player and target windows with room to spare
 columns = 3          # slots across at the default width
-rows = 2             # slots down at the default height
+rows = 3             # slots down at the default height
 spacing = 2          # between slots
 scrollbar = 16
 frame = 4
 title = 16
-stride = 38          # one slot, top to top (Daybreak: 34)
-left = 26            # bars start after the role icon and aggro column
-name_height = 15
+stride = 34          # one slot, top to top (Daybreak: 34)
+left = 24            # bars start after the role icon and aggro column
+name_height = 14
 name_font = 3
-hp_height = 14
-hp_font = 3
+hp_height = 12
+hp_font = 2
 hp_dy = 0
 mana_height = 3
 end_height = 2
