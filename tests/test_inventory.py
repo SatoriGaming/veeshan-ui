@@ -8,7 +8,7 @@ from veeshan.inventory import rearrange
 
 REPO = Path(__file__).resolve().parents[1]
 SPEC = tomllib.loads((REPO / "skin/windows/inventory.toml").read_text(encoding="utf-8"))
-BASE = (REPO / "baseline/EQUI_InventoryWindow.xml").read_bytes().decode("latin-1")
+BASE = (REPO / "reference/default_modern/EQUI_InventoryWindow.xml").read_bytes().decode("latin-1")
 
 
 def _rect(xml, item):

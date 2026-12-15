@@ -8,6 +8,7 @@ from pathlib import Path
 
 SKIN_NAME = "veeshan_ui"
 BASELINE_SKIN_NAME = "default_modern"
+OS_JUNK = (".DS_Store", "Thumbs.db")
 DEFAULT_EQL_PATH = r"C:\Users\Public\Daybreak Game Company\Installed Games\EverQuest Legends"
 
 
@@ -26,7 +27,7 @@ class Repo:
 
     @property
     def baseline(self) -> Path:
-        return self.root / "baseline"
+        return self.root / "reference" / BASELINE_SKIN_NAME
 
     @property
     def baseline_meta(self) -> Path:

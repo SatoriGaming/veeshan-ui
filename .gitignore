@@ -1,7 +1,9 @@
-# Local-only reference material (SpinUI Reloaded, client logs): not ours to publish
+# Local-only reference material (SpinUI Reloaded, client logs, settings): not ours to publish
 /example/
 /source/
-/reference/
+/reference/*
+# ...except the Baseline, which every build needs.
+!/reference/default_modern/
 
 # Build output
 /dist/

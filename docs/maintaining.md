@@ -19,15 +19,16 @@ eql_path = 'D:\Games\EverQuest Legends'
 
 ## When Daybreak ships a Game Release
 
-1. Get the new `default_modern` folder from the updated client (`<EQL folder>\uifiles\default_modern`).
-2. Import it, using the date of the patch notes:
+1. Delete `reference/default_modern/` and put the updated client's copy (`<EQL folder>\uifiles\default_modern`) in its place. Copying over the top instead would keep files Daybreak has removed. Don't commit it yourself: the next step does.
+2. Record it, using the date of the patch notes:
    ```sh
-   uv run veeshan import-baseline "<path to default_modern>" --release 2026-12-15
+   uv run veeshan import-baseline --release 2026-12-15
    ```
-   This replaces `baseline/`, writes `docs/upgrades/2026-12-15.md`, adds any new Controls to `skin/required-controls.toml`, and commits and tags `baseline-2026-12-15`.
+   This compares the folder with the last committed one, writes `docs/upgrades/2026-12-15.md`, adds any new Controls to `skin/required-controls.toml`, and commits and tags `baseline-2026-12-15`.
 3. Work through the upgrade report:
    - **Owned Files Daybreak changed**: see what changed with
-     `git diff baseline-<previous> baseline-<new> -- baseline/<file>`
+     `git diff baseline-<previous> baseline-<new> -- reference/default_modern/<file>`
+     (before 2026-12-15 the folder was `baseline/`)
      and carry the relevant parts into `skin/files/<file>`.
    - **New Controls (now Required)**: any Owned File missing one fails `veeshan build` until you add it.
 4. Copy `<EQL folder>\uifiles\default\SIDL.xml` over `reference/SIDL.xml` too, and check `git diff` for new tags.
@@ -45,7 +46,7 @@ Errors in a **Baseline** Window mean the Baseline import is out of date or incom
 
 ## Owning a file
 
-To redesign a Window, copy its file from `baseline/` into `skin/files/` and edit it there. From then on, Veeshan owns the whole file (see [ADR-0002](adr/0002-full-skin-assembled-from-baseline.md)).
+To redesign a Window, copy its file from `reference/default_modern/` into `skin/files/` and edit it there. From then on, Veeshan owns the whole file (see [ADR-0002](adr/0002-full-skin-assembled-from-baseline.md)).
 
 - Keep every Required Control.
 - If you deliberately drop other Baseline Controls (`veeshan build -v` lists them), record them in `skin/dropped-controls.toml`:

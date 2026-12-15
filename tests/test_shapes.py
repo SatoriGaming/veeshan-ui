@@ -33,7 +33,7 @@ def test_target_variants_cover_daybreaks_numbers():
 
 
 def test_every_shape_keeps_every_daybreak_screen_id():
-    baseline = REPO / "baseline"
+    baseline = REPO / "reference/default_modern"
     for shape in shapes.shapes(SKIN):
         for n in shape.variants:
             name = shape.file_for(n)

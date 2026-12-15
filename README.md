@@ -56,11 +56,11 @@ After v1.0.0, each Game Release gets a matching Veeshan release:
 
 ## Developing
 
-Veeshan UI is built, not hand-copied. The repo keeps Daybreak's stock skin unchanged in `baseline/` and only the files Veeshan changes in `skin/`. A build combines the two into a complete skin, so windows we haven't touched always match the current game.
+Veeshan UI is built, not hand-copied. The repo keeps Daybreak's stock skin unchanged in `reference/default_modern/` and only the files Veeshan changes in `skin/`. A build combines the two into a complete skin, so windows we haven't touched always match the current game.
 
 ```
-baseline/            Daybreak's default_modern, exactly as shipped (one git tag per Game Release)
-baseline.toml        which Game Release baseline/ came from
+reference/default_modern/     Daybreak's skin, exactly as shipped (one git tag per Game Release)
+baseline.toml        which Game Release reference/default_modern/ came from
 skin/files/          Owned Files: Veeshan's versions of skin files, replacing the Baseline's
 skin/required-controls.toml   Controls the client is known to look up by name
 skin/dropped-controls.toml    Controls a Redesigned Window deliberately leaves out

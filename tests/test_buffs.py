@@ -89,7 +89,7 @@ def test_resizable_variants_grow_to_our_icon_and_keep_every_row(spec):
     d = spec.design
     for w in spec.windows:
         for n in d.resizable:
-            base = (REPO / "baseline" / w.file.format(n=n)).read_bytes().decode("latin-1")
+            base = (REPO / "reference/default_modern" / w.file.format(n=n)).read_bytes().decode("latin-1")
             out = buffs.enlarge_resizable(base, d, w)
             etree.fromstring(out.encode("latin-1"))
             button = re.search(rf'item\s*=\s*"{w.prefix}_Player_Buff_Template">.*?</Button>', out, re.S).group(0)

@@ -1,3 +1,4 @@
+import shutil
 import subprocess
 import zipfile
 
@@ -45,6 +46,23 @@ def test_second_import_reports_owned_changes_and_new_controls(repo, tmp_path):
     assert report.new_controls == {"W": {"Auction"}}
     assert load_control_map(repo.required_controls) == {"W": {"Auction"}}
     assert (repo.upgrades / "2026-12-15.md").exists()
+
+
+def test_import_of_files_dropped_straight_into_the_baseline_folder(repo, tmp_path):
+    r1 = _release(tmp_path, "r1", {"EQUI_W.xml": window_xml("W", ["A"])}, {"old.tga": b"x"})
+    import_baseline(repo, r1, "2026-12-01")
+
+    shutil.rmtree(repo.baseline)
+    _release(repo.baseline.parent, repo.baseline.name, {"EQUI_W.xml": window_xml("W", ["A", "Auction"])})
+    (repo.baseline / ".DS_Store").write_bytes(b"junk")
+    report = import_baseline(repo, None, "2026-12-15")
+
+    assert report.changed_files == ["EQUI_W.xml"]
+    assert report.removed_files == ["old.tga"]
+    assert report.added_files == []
+    assert report.new_controls == {"W": {"Auction"}}
+    assert (repo.baseline / "EQUI_W.xml").exists()
+    assert not (build(repo) / ".DS_Store").exists()
 
 
 def test_import_rejects_bad_release_and_non_skin(repo, tmp_path):

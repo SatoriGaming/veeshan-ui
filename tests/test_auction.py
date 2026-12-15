@@ -11,7 +11,7 @@ from veeshan.tokens import Tokens
 ROOT = Path(__file__).resolve().parents[1]
 D = tomllib.loads((ROOT / "skin/windows/auction.toml").read_text(encoding="utf-8"))
 TOKENS = Tokens.load(ROOT / "skin/tokens.toml")
-BASE = (ROOT / "baseline" / D["file"]).read_bytes().decode("latin-1").replace("\r\n", "\n").replace("\n", "\r\n")
+BASE = (ROOT / "reference/default_modern" / D["file"]).read_bytes().decode("latin-1").replace("\r\n", "\n").replace("\n", "\r\n")
 BOXES = {**D["boxes"], **{k: v[0] for k, v in {**D["labels"], **D["headings"]}.items()}}
 
 

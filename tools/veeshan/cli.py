@@ -70,7 +70,7 @@ def cmd_package(repo: Repo, args: argparse.Namespace) -> int:
 
 
 def cmd_import(repo: Repo, args: argparse.Namespace) -> int:
-    report = import_baseline(repo, Path(args.source), args.release, commit=not args.no_commit)
+    report = import_baseline(repo, Path(args.source) if args.source else None, args.release, commit=not args.no_commit)
     print(report.markdown())
     print(f"Report saved to docs/upgrades/{args.release}.md")
     return 0
@@ -132,7 +132,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_package)
 
     p = sub.add_parser("import-baseline", help="import a Game Release's default_modern")
-    p.add_argument("source", help="path to the new default_modern folder")
+    p.add_argument("source", nargs="?",
+                   help="a default_modern folder to copy in (default: what's already in reference/default_modern)")
     p.add_argument("--release", required=True, help="Game Release date, YYYY-MM-DD")
     p.add_argument("--no-commit", action="store_true", help="don't commit or tag")
     p.set_defaults(func=cmd_import)

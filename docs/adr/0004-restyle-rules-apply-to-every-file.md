@@ -4,6 +4,6 @@ The global restyle needs ~1,350 text colors and ~300 gauge colors changed across
 
 ## Consequences
 
-- A built file can differ from the Baseline even when we don't own it. To see Daybreak's original, look in `baseline/`, not `dist/`.
+- A built file can differ from the Baseline even when we don't own it. To see Daybreak's original, look in `reference/default_modern/`, not `dist/`.
 - A new Baseline color that Daybreak adds stays Daybreak's until a rule maps it. The upgrade review should skim new colors.
 - Owned Files are restyled too, so a file copied from the Baseline keeps the Veeshan colors before it's redesigned.

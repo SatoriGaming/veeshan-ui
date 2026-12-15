@@ -1,7 +1,7 @@
 * text=auto eol=lf
 
 # The Baseline is kept byte-for-byte as Daybreak ships it (CRLF and all).
-baseline/** -text
+reference/default_modern/** -text
 
 *.tga binary
 *.dds binary

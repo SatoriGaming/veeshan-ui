@@ -15,7 +15,7 @@ from .ring import apply_ring
 from .controls import apply_controls
 from .frames import apply_frames
 from .layout import apply_layout
-from .config import BASELINE_SKIN_NAME, SKIN_NAME, Repo
+from .config import BASELINE_SKIN_NAME, OS_JUNK, SKIN_NAME, Repo
 from .restyle import Rules, restyle_dir
 from .textures import generate
 from .tokens import Tokens
@@ -40,11 +40,11 @@ def redesigned_files(repo: Repo) -> list[str]:
 
 def build(repo: Repo, out: Path | None = None) -> Path:
     if not (repo.baseline / "EQUI.xml").exists():
-        raise SystemExit("baseline/ has no EQUI.xml. Run `veeshan import-baseline` first.")
+        raise SystemExit("reference/default_modern has no EQUI.xml. Copy the game's default_modern folder there.")
     out = out or repo.build_dir
     if out.exists():
         shutil.rmtree(out)
-    shutil.copytree(repo.baseline, out)
+    shutil.copytree(repo.baseline, out, ignore=shutil.ignore_patterns(*OS_JUNK))
 
     tokens_path = repo.skin / "tokens.toml"
     if tokens_path.exists():

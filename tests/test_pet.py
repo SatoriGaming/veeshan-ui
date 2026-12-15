@@ -10,7 +10,7 @@ D = SPEC["design"]
 
 
 def _variant(name):
-    before = (ROOT / "baseline" / name).read_bytes().decode("latin-1")
+    before = (ROOT / "reference/default_modern" / name).read_bytes().decode("latin-1")
     return before, rearrange(before, D)
 
 
