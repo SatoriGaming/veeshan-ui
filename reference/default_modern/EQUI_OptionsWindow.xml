@@ -1157,6 +1157,29 @@ TEMPLATES FOR ELEMENTS
 			<TextOffsetX>20</TextOffsetX>
 		</Button>
 
+		<!-- SHOW TASK OVERLAY ON DUNGEON CRAWL PROGRESS CHECKBOX (also on the overlay's right-click menu) -->
+		<Button item="OGP_TaskOverlayShowOnCrawl">
+			<ScreenID>OGP_TaskOverlayShowOnCrawl</ScreenID>
+			<Size>
+				<CX>175</CX>
+				<CY>20</CY>
+			</Size>
+			<Style_Checkbox>true</Style_Checkbox>
+			<Text>Auto Show Crawl Progress</Text>
+			<TooltipReference>When checked, the task overlay opens by itself whenever Dungeon Crawl progress updates, even after you closed it. Off by default.</TooltipReference>
+			<Template>BDT_CheckboxWithText</Template>
+			<DecalSize>
+				<CX>16</CX>
+				<CY>16</CY>
+			</DecalSize>
+			<DecalOffset>
+				<X>0</X>
+				<Y>2</Y>
+			</DecalOffset>				
+			<TextAlignCenter>false</TextAlignCenter>
+			<TextOffsetX>20</TextOffsetX>
+		</Button>
+
 	<!-- GAMEPLAY - AUTOMATIONS (LEFT LAYOUT) VERTICAL LAYOUT BOX -->	
 	<VerticalLayoutBox item="OAP_LeftLayout">
 		<DrawTemplate>WDT_Inner</DrawTemplate>
@@ -1193,6 +1216,7 @@ TEMPLATES FOR ELEMENTS
 		<Pieces>OGP_AutoAddToTaskOverlay</Pieces>
 		<Pieces>OGP_ShowOnlyOpenSteps</Pieces>
 		<Pieces>OGP_AddMostRecentToTop</Pieces>	
+		<Pieces>OGP_TaskOverlayShowOnCrawl</Pieces>
 	</VerticalLayoutBox>
 
 	<!-- GAMEPLAY - AUTOMATIONS (RIGHT LAYOUT) - CHECKBOXES, SLIDERS, COMBOBOXES -->

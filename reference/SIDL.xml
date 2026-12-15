@@ -191,6 +191,17 @@
 			<element name="EndCapRight" type="Ui2DAnimation:item" />
 			<element name="EndCapLeft" type="Ui2DAnimation:item" />
 		</ElementType>
+		<ElementType name="RangeSliderDrawTemplate">
+			<superType type="Class" />
+			<element name="Thumb" type="ButtonDrawTemplate" />
+			<element name="LowThumb" type="ButtonDrawTemplate:item" />
+			<element name="HighThumb" type="ButtonDrawTemplate:item" />
+			<element name="Background" type="Ui2DAnimation:item" />
+			<element name="EndCapRight" type="Ui2DAnimation:item" />
+			<element name="EndCapLeft" type="Ui2DAnimation:item" />
+			<element name="Span" type="Ui2DAnimation:item" />
+			<element name="SpanDisabled" type="Ui2DAnimation:item" />
+		</ElementType>
 		
 		<ElementType name="ScreenPiece">
 			<superType type="Class" />
@@ -504,6 +515,59 @@
 			<element name="DrawValue" type="boolean">
 				<default>false</default>
 			</element>
+			<element name="DisplayMin" type="float">
+				<default>0</default>
+			</element>
+			<element name="DisplayMax" type="float">
+				<default>0</default>
+			</element>
+			<element name="DisplayDecimals" type="int">
+				<default>0</default>
+			</element>
+			<element name="DisplaySuffix" type="string" />
+		</ElementType>
+		<ElementType name="RangeSlider">
+			<superType type="Control" />
+			<element name="RangeSliderArt" type="RangeSliderDrawTemplate:item" />
+			<element name="SliderArt" type="SliderDrawTemplate:item" />
+			<element name="Min" type="float">
+				<default>0</default>
+			</element>
+			<element name="Max" type="float">
+				<default>1</default>
+			</element>
+			<element name="Step" type="float">
+				<default>0.01</default>
+			</element>
+			<element name="LowValue" type="float">
+				<default>0</default>
+			</element>
+			<element name="HighValue" type="float">
+				<default>1</default>
+			</element>
+			<element name="MinGap" type="float">
+				<default>0</default>
+			</element>
+			<element name="Decimals" type="int">
+				<default>0</default>
+			</element>
+			<element name="ValueSuffix" type="string" />
+			<element name="ValueFormat" type="string" />
+			<element name="DrawValue" type="boolean">
+				<default>true</default>
+			</element>
+			<element name="ValuePosition" type="string" />
+			<element name="ThumbMode" type="string" />
+			<element name="AllowSpanDrag" type="boolean">
+				<default>false</default>
+			</element>
+			<element name="WheelStep" type="int">
+				<default>1</default>
+			</element>
+			<element name="UseCustomSpanTint" type="boolean">
+				<default>false</default>
+			</element>
+			<element name="SpanTint" type="RGB" />
 		</ElementType>
 		<ElementType name="Label">
 			<superType type="Control" />

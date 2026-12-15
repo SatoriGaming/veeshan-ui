@@ -382,6 +382,10 @@
 			<Heading>Subcategory</Heading>
 			<Width>120</Width>
 		</Columns>
+		<Columns>
+			<Heading>Source</Heading>
+			<Width>110</Width>
+		</Columns>
 	</Listbox>
 
 	<STMLbox item="ASP_DescriptionStmlBox">

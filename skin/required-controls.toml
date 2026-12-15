@@ -55,6 +55,7 @@ controls = [
     "ODP_ShowPetBuffCountersCheckbox",
     "ODP_ShowPetBuffLimitUseCheckbox",
     "ODP_ShowPetBuffTimerCheckbox",
+    "OGP_TaskOverlayShowOnCrawl",
 ]
 
 [PetInfoWindow]
