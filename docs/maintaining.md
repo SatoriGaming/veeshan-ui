@@ -9,6 +9,7 @@ Terms in **bold** are defined in [GLOSSARY.md](../GLOSSARY.md).
 | Build and check | `uv run veeshan build` (add `-v` to list warnings) |
 | Put the build in the game | `uv run veeshan deploy`, then `/loadskin veeshan_ui` in game |
 | Read the client's error log | `uv run veeshan check-log "<EQL folder>\UIErrors.txt"` |
+| Make a map pack readable on the dark map | `uv run veeshan dark-maps Brewall` writes `maps\Brewall_Dark`; rerun it after updating the pack |
 | Run the tooling's tests | `uv run pytest` |
 
 `deploy` copies `dist/veeshan_ui` to `C:\Users\Public\Daybreak Game Company\Installed Games\EverQuest Legends\uifiles\veeshan_ui`, replacing whatever was there, so no stale files from older builds linger. It's only a copy: copying the folder by hand does the same thing. If the game is installed somewhere else, create `veeshan.local.toml` in the repo root:

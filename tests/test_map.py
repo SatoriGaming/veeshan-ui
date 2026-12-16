@@ -32,9 +32,9 @@ def test_switch_sits_under_the_map_and_keeps_a_clickable_corner(name, start):
     assert [p for p in pieces if p != SPEC["button"]["item"]] == old
     assert pieces.index(SPEC["button"]["item"]) < pieces.index("MVW_MapRenderArea")
 
-    # The whole icon is clear of everything drawn over the switch.
-    left, top = layout["box"][0] + layout["icon_at"][0], layout["box"][1] + layout["icon_at"][1]
-    right, bottom = left + SPEC["button"]["icon"], top + SPEC["button"]["icon"]
+    # The whole button is clear of everything drawn over the switch.
+    left, top = layout["box"][0] + layout["cell_at"][0], layout["box"][1] + layout["cell_at"][1]
+    right, bottom = left + layout["cell"][0], top + layout["cell"][1]
     assert bottom <= _num(text, "MVW_MapRenderArea", "TopAnchorOffset")
     if name == "default":
         assert right <= _num(text, "MVW_MapTopBar", "LeftAnchorOffset")
@@ -49,5 +49,10 @@ def test_switch_sits_under_the_map_and_keeps_a_clickable_corner(name, start):
 
 def test_icons_fit_the_texture():
     sheet = draw_sheet(SPEC, Tokens.load(ROOT / "skin/tokens.toml"))
-    assert SPEC["button"]["icon"] * 4 <= sheet.width
-    assert sheet.getbbox() is not None
+    rows = set()
+    for name in ("default", "compact", "minimal"):
+        w, h = SPEC[name]["cell"]
+        assert w * 4 <= sheet.width and SPEC[name]["sheet_y"] + h <= sheet.height
+        rows.add((SPEC[name]["sheet_y"], h))
+    (y0, h0), (y1, _) = sorted(rows)
+    assert y0 + h0 <= y1

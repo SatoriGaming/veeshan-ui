@@ -8,11 +8,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from .controls import draw_button
 from .inventory import _block, _edit, setting
 from .tokens import RGB, Tokens
 
 TEXTURE = "veeshan_map_switch.tga"
-SHEET = 64
+SHEET = (128, 64)
 BACKGROUNDS = {"light": "A_MapPieceLightSolid", "dark": "A_MapPieceDarkSolid"}
 LABELS = ("MRA_ZoneLabel", "MRA_LocXLabel", "MRA_LocXCoords", "MRA_LocYLabel",
           "MRA_LocYCoords", "MRA_LocZLabel", "MRA_LocZCoords")
@@ -47,23 +48,41 @@ def draw_icon(size: int, moon: bool, color: RGB) -> Image.Image:
     return out
 
 
+def _layouts(spec: dict) -> list[dict]:
+    return [v for k, v in spec.items() if k != "button"]
+
+
+def draw_cell(b: dict, layout: dict, name: str, tokens: Tokens) -> Image.Image:
+    """One framed button with its moon or sun, on the bar's color."""
+    hover = name.endswith("_hover")
+    margin = layout.get("margin")
+    cell = Image.new("RGBA", tuple(layout["cell"]), (*tokens.color(margin), 255) if margin else (0, 0, 0, 0))
+    x, y, w, h = layout["face"]
+    look = {k: tokens.color(v) for k, v in b["hover" if hover else "normal"].items()}
+    cell.paste(draw_button(w, h, look), (x, y))
+    n = layout["icon_size"]
+    icon = draw_icon(n, name.startswith("light"), tokens.color(b["icon_hover" if hover else "icon"]))
+    cell.alpha_composite(icon, (x + (w - n) // 2, y + (h - n) // 2))
+    return cell
+
+
 def draw_sheet(spec: dict, tokens: Tokens) -> Image.Image:
-    b = spec["button"]
-    sheet = Image.new("RGBA", (SHEET, SHEET), (0, 0, 0, 0))
-    colors = (b["light_icon"], b["light_hover"], b["dark_icon"], b["dark_hover"])
-    for i, (name, color) in enumerate(zip(ICONS, colors)):
-        sheet.paste(draw_icon(b["icon"], name.startswith("light"), tokens.color(color)), (i * b["icon"], 0))
+    sheet = Image.new("RGBA", SHEET, (0, 0, 0, 0))
+    for layout in _layouts(spec):
+        for i, name in enumerate(ICONS):
+            sheet.paste(draw_cell(spec["button"], layout, name, tokens), (i * layout["cell"][0], layout["sheet_y"]))
     return sheet
 
 
-def _art(size: int) -> list[str]:
+def _art(layout: dict) -> list[str]:
+    w, h = layout["cell"]
     out = [f'<TextureInfo item="{TEXTURE}">',
-           f"\t<Size><CX>{SHEET}</CX><CY>{SHEET}</CY></Size>", "</TextureInfo>"]
+           f"\t<Size><CX>{SHEET[0]}</CX><CY>{SHEET[1]}</CY></Size>", "</TextureInfo>"]
     for i, name in enumerate(ICONS):
         out += [f'<Ui2DAnimation item="A_VeeshanMap_{name}">', "\t<Cycle>false</Cycle>", "\t<Frames>",
                 f"\t\t<Texture>{TEXTURE}</Texture>",
-                f"\t\t<Location><X>{i * size}</X><Y>0</Y></Location>",
-                f"\t\t<Size><CX>{size}</CX><CY>{size}</CY></Size>",
+                f"\t\t<Location><X>{i * w}</X><Y>{layout['sheet_y']}</Y></Location>",
+                f"\t\t<Size><CX>{w}</CX><CY>{h}</CY></Size>",
                 "\t\t<Hotspot><X>0</X><Y>0</Y></Hotspot>", "\t</Frames>", "</Ui2DAnimation>"]
     return out
 
@@ -71,7 +90,7 @@ def _art(size: int) -> list[str]:
 def _button(b: dict, layout: dict, start: str) -> list[str]:
     other = "dark" if start == "light" else "light"
     left, top, right, bottom = layout["box"]
-    x, y = layout["icon_at"]
+    x, y = layout["cell_at"]
     template = []
     for state, bg, hover in (("Normal", start, ""), ("Pressed", other, ""), ("Flyby", start, "_hover"),
                              ("PressedFlyby", other, "_hover"), ("Disabled", start, "")):
@@ -98,7 +117,7 @@ def _button(b: dict, layout: dict, start: str) -> list[str]:
         *[f"\t\t{t[1]}" for t in template],
         "\t</ButtonDrawTemplate>",
         f"\t<DecalOffset><X>{x}</X><Y>{y}</Y></DecalOffset>",
-        f"\t<DecalSize><CX>{b['icon']}</CX><CY>{b['icon']}</CY></DecalSize>",
+        f"\t<DecalSize><CX>{layout['cell'][0]}</CX><CY>{layout['cell'][1]}</CY></DecalSize>",
         "</Button>",
     ]
 
@@ -135,7 +154,7 @@ def rearrange(text: str, spec: dict, layout: dict, start: str, text_color: RGB) 
     if new == text:
         raise SystemExit("map.toml: MapViewWnd no longer starts with MVW_Subwindows; review the window.")
     at = new.index('<Screen item="MapViewWnd">')
-    added = "".join(f"{line}\r\n\t" for line in _art(b["icon"]) + _button(b, layout, start))
+    added = "".join(f"{line}\r\n\t" for line in _art(layout) + _button(b, layout, start))
     return new[:at] + added + new[at:]
 
 
@@ -143,7 +162,7 @@ def apply_map(spec_path: Path, out_dir: Path, tokens: Tokens) -> list[str]:
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     color = tokens.color(spec["button"]["text"])
     done = []
-    for layout in (v for k, v in spec.items() if k != "button"):
+    for layout in _layouts(spec):
         for start in ("light", "dark"):
             path = out_dir / layout[start]
             text = path.read_bytes().decode("latin-1")

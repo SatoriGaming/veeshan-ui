@@ -37,8 +37,8 @@ pet_hp    = "#c96a4a"  # new: distinct from player HP so pet bars are readable a
 aggro     = "#f08c32"
 
 [map]
-light = "#9c8b6b"   # parchment, as bright as Daybreak's grey so every map line still shows
-dark  = "#33281c"   # warm dark brown, lighter than Daybreak's near-black so dark lines don't vanish
+light = "#beae8c"   # pale parchment: black lines stand out, yellow labels still show
+dark  = "#3c4048"   # charcoal slate: a brown hid black lines and dulled red, orange and yellow ones
 
 [state]
 good    = "#5fc46a"

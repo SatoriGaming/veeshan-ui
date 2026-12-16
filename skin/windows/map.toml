@@ -5,18 +5,17 @@
 # six layouts with a background also get a one-click light/dark switch: a
 # checkbox the size of the map, drawn under it, whose two pictures are the two
 # backgrounds (the idea is Simple_Map's). Only the part the map area doesn't
-# cover can be clicked, so each layout leaves a small gap with a moon or sun in it.
+# cover can be clicked, so each layout leaves a small gap holding a framed moon or sun.
 # The client doesn't save the switch: a reload goes back to the layout's own color.
 
 [button]
 item = "VUI_MapBackground"
 tooltip = "Switch the map between its light and dark background."
-icon = 16
 text = "text.cool"             # zone and coordinates, shadowed: must read on both backgrounds
-light_icon = "surface.raised"  # the moon, on the light background: click for dark
-dark_icon = "text.heading"     # the sun, on the dark background: click for light
-light_hover = "surface.sunken"
-dark_hover = "text.cool"
+icon = "text.heading"          # moon (on light: click for dark) and sun (on dark: click for light)
+icon_hover = "text.cool"
+normal = { fill = "surface.raised", line = "border.muted", sheen = "surface.hover" }   # as look.button in controls.toml
+hover = { fill = "surface.hover", line = "border.edge", sheen = "border.mid" }
 
 # Default: the top bar slides right by `gap`, leaving the switch in the corner.
 [default]
@@ -24,19 +23,32 @@ light = "EQUI_MapViewWnd.xml"
 dark = "EQUI_MapViewWnd1.xml"
 box = [0, 0, 72, 0]            # left, top, right, bottom offsets of the switch
 gap = 24
-icon_at = [4, 5]
+cell = [24, 26]                # the picture fills the whole gap, so no map color shows around the button
+face = [1, 2, 22, 22]          # the button inside it: level with the search buttons
+margin = "surface.base"        # around the button: the bar's own color
+icon_size = 14
+cell_at = [0, 0]
+sheet_y = 0
 
 # Compact and Minimal have no bar, so the map area starts `strip` px lower.
 [compact]
 light = "EQUI_MapViewWnd3.xml"
 dark = "EQUI_MapViewWnd4.xml"
 box = [77, 2, 2, 7]
-strip = 20
-icon_at = [5, 1]
+strip = 21
+cell = [18, 18]
+face = [0, 0, 18, 18]
+icon_size = 12
+cell_at = [3, 1]
+sheet_y = 32
 
 [minimal]
 light = "EQUI_MapViewWnd6.xml"
 dark = "EQUI_MapViewWnd7.xml"
 box = [2, 2, 2, 7]
-strip = 20
-icon_at = [18, 1]              # clear of the drag handle in the corner
+strip = 21
+cell = [18, 18]
+face = [0, 0, 18, 18]
+icon_size = 12
+cell_at = [16, 1]              # clear of the drag handle in the corner
+sheet_y = 32

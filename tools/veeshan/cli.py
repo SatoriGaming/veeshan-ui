@@ -12,8 +12,10 @@ from .baseline import REQUIRED_HEADER, import_baseline
 from .build import build, owned_files, redesigned_files
 from .check import ERROR, check, load_control_map, write_control_map
 from .config import Repo
+from .darkmaps import make_dark_copy
 from .deploy import deploy, package
 from .skinxml import parse_file
+from .tokens import Tokens
 
 
 def _run_check(repo: Repo, verbose: bool) -> int:
@@ -58,6 +60,14 @@ def cmd_deploy(repo: Repo, args: argparse.Namespace) -> int:
         return 1
     target = deploy(repo, Path(args.eql_path) if args.eql_path else None)
     print(f"deployed to {target}\nIn game: /loadskin veeshan_ui")
+    return 0
+
+
+def cmd_dark_maps(repo: Repo, args: argparse.Namespace) -> int:
+    eql = Path(args.eql_path) if args.eql_path else repo.eql_path()
+    background = Tokens.load(repo.skin / "tokens.toml").color("map.dark")
+    target, count = make_dark_copy(eql / "maps" / args.pack, background)
+    print(f"{count} map file(s) written to {target}\nIn game: pick {target.name} in the map window's dropdown")
     return 0
 
 
@@ -126,6 +136,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("deploy", help="build, check, and copy into the game's uifiles")
     p.add_argument("--eql-path", help="EverQuest Legends install folder (overrides config)")
     p.set_defaults(func=cmd_deploy)
+
+    p = sub.add_parser("dark-maps", help="copy a map pack with its dark lines lightened, for the dark map")
+    p.add_argument("pack", nargs="?", default="Brewall", help="folder in the game's maps folder (default: Brewall)")
+    p.add_argument("--eql-path", help="EverQuest Legends install folder (overrides config)")
+    p.set_defaults(func=cmd_dark_maps)
 
     p = sub.add_parser("package", help="build, check, and zip for a GitHub Release")
     p.add_argument("--version", help="e.g. v0.1.0 (defaults to pyproject version)")
