@@ -15,6 +15,7 @@ from .ring import apply_ring
 from .controls import apply_controls
 from .frames import apply_frames
 from .layout import apply_layout
+from .map import apply_map
 from .config import BASELINE_SKIN_NAME, OS_JUNK, SKIN_NAME, Repo
 from .restyle import Rules, restyle_dir
 from .textures import generate
@@ -69,6 +70,8 @@ def build(repo: Repo, out: Path | None = None) -> Path:
         apply_pet(repo.skin / "windows" / "pet.toml", out, tokens if tokens_path.exists() else None)
     if tokens_path.exists() and (repo.skin / "windows" / "auction.toml").exists():
         apply_auction(repo.skin / "windows" / "auction.toml", out, tokens)
+    if tokens_path.exists() and (repo.skin / "windows" / "map.toml").exists():
+        apply_map(repo.skin / "windows" / "map.toml", out, tokens)
     if (repo.skin / "bags.toml").exists():
         apply_bags(repo.skin / "bags.toml", out)
 

@@ -1,0 +1,42 @@
+# Map window: Daybreak's nine layouts (right-click the map to choose), kept in
+# their own files and edited in place by tools/veeshan/map.py.
+#
+# The light and dark backgrounds are recolored in skin/textures.toml. Here, the
+# six layouts with a background also get a one-click light/dark switch: a
+# checkbox the size of the map, drawn under it, whose two pictures are the two
+# backgrounds (the idea is Simple_Map's). Only the part the map area doesn't
+# cover can be clicked, so each layout leaves a small gap with a moon or sun in it.
+# The client doesn't save the switch: a reload goes back to the layout's own color.
+
+[button]
+item = "VUI_MapBackground"
+tooltip = "Switch the map between its light and dark background."
+icon = 16
+text = "text.cool"             # zone and coordinates, shadowed: must read on both backgrounds
+light_icon = "surface.raised"  # the moon, on the light background: click for dark
+dark_icon = "text.heading"     # the sun, on the dark background: click for light
+light_hover = "surface.sunken"
+dark_hover = "text.cool"
+
+# Default: the top bar slides right by `gap`, leaving the switch in the corner.
+[default]
+light = "EQUI_MapViewWnd.xml"
+dark = "EQUI_MapViewWnd1.xml"
+box = [0, 0, 72, 0]            # left, top, right, bottom offsets of the switch
+gap = 24
+icon_at = [4, 5]
+
+# Compact and Minimal have no bar, so the map area starts `strip` px lower.
+[compact]
+light = "EQUI_MapViewWnd3.xml"
+dark = "EQUI_MapViewWnd4.xml"
+box = [77, 2, 2, 7]
+strip = 20
+icon_at = [5, 1]
+
+[minimal]
+light = "EQUI_MapViewWnd6.xml"
+dark = "EQUI_MapViewWnd7.xml"
+box = [2, 2, 2, 7]
+strip = 20
+icon_at = [18, 1]              # clear of the drag handle in the corner

@@ -10,3 +10,9 @@ noise = 2   # faint grain, +/- per channel, in place of Spin's rock texture
 "wnd_dark_rock.tga" = "surface.base"
 "wnd_fg_dark_rock.tga" = "surface.sunken"
 "wnd_bg_light_rock_inner.tga" = "surface.sunken" # inner panels (WDT_Inner), half opacity
+
+# Map backgrounds: the light and dark layouts on the map's right-click menu.
+"window_fg_cart_light_solid.tga" = "map.light"
+"window_fg_cart_light_trans.tga" = "map.light"
+"window_fg_cart_dark_solid.tga" = "map.dark"
+"window_fg_cart_dark_trans.tga" = "map.dark"

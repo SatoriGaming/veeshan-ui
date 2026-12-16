@@ -36,6 +36,10 @@ breath    = "#41a0e4"
 pet_hp    = "#c96a4a"  # new: distinct from player HP so pet bars are readable at a glance
 aggro     = "#f08c32"
 
+[map]
+light = "#9c8b6b"   # parchment, as bright as Daybreak's grey so every map line still shows
+dark  = "#33281c"   # warm dark brown, lighter than Daybreak's near-black so dark lines don't vanish
+
 [state]
 good    = "#5fc46a"
 warning = "#f08c32"
