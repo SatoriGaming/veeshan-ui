@@ -64,6 +64,11 @@ controls = [
     "PetPanels",
 ]
 
+[RewardSelectionWnd]
+controls = [
+    "RewardSelectionNoRewardsLabel",
+]
+
 [SpellDisplayWindow]
 controls = [
     "SDW_Socket_Slot_1_Description",

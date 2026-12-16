@@ -1166,7 +1166,7 @@ TEMPLATES FOR ELEMENTS
 			</Size>
 			<Style_Checkbox>true</Style_Checkbox>
 			<Text>Auto Show Crawl Progress</Text>
-			<TooltipReference>When checked, the task overlay opens by itself whenever Dungeon Crawl progress updates, even after you closed it. Off by default.</TooltipReference>
+			<TooltipReference>When checked, the task overlay opens by itself whenever Dungeon Crawl progress updates, even after you closed it. On by default.</TooltipReference>
 			<Template>BDT_CheckboxWithText</Template>
 			<DecalSize>
 				<CX>16</CX>

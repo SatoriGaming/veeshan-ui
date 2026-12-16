@@ -282,6 +282,29 @@
 		<PageBorderTemplate>FT_DefPageBorder</PageBorderTemplate>
 		<Pages>Page:RewardPageTemplate</Pages>
 	</TabBox>
+	<Label item = "RewardSelectionNoRewardsLabel">
+		<ScreenID>RewardSelectionNoRewardsLabel</ScreenID>
+		<Font>4</Font>
+		<RelativePosition>true</RelativePosition>
+		<AutoStretch>true</AutoStretch>
+		<LeftAnchorOffset>10</LeftAnchorOffset>
+		<TopAnchorOffset>10</TopAnchorOffset>
+		<RightAnchorOffset>10</RightAnchorOffset>
+		<BottomAnchorOffset>10</BottomAnchorOffset>
+		<TopAnchorToTop>true</TopAnchorToTop>
+		<BottomAnchorToTop>false</BottomAnchorToTop>
+		<LeftAnchorToLeft>true</LeftAnchorToLeft>
+		<RightAnchorToLeft>false</RightAnchorToLeft>
+		<Text>You have no rewards to claim.</Text>
+		<TextColor>
+			<R>255</R>
+			<G>255</G>
+			<B>255</B>
+		</TextColor>
+		<NoWrap>false</NoWrap>
+		<AlignCenter>true</AlignCenter>
+		<AlignVCenter>true</AlignVCenter>
+	</Label>
 	<Screen item = "RewardSelectionWnd">
 		<!--<ScreenID/>-->
 		<!--<Font/>-->
@@ -309,5 +332,6 @@
 		<Style_Border>true</Style_Border>
 		<Style_Sizable>true</Style_Sizable>
 		<Pieces>TabBox:RewardPageTabWindow</Pieces>
+		<Pieces>Label:RewardSelectionNoRewardsLabel</Pieces>
 	</Screen>
 </XML>
