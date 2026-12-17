@@ -105,6 +105,23 @@ def test_surface_texture_keeps_alpha_size_and_format(tmp_path):
     assert img.convert("RGBA").getpixel((3, 2)) == (15, 10, 6, 128)
 
 
+def test_flat_textures_skip_the_grain(tmp_path):
+    base = tmp_path / "base"
+    base.mkdir()
+    for name in ("grainy.tga", "flat.tga"):
+        Image.new("RGBA", (16, 16), (18, 18, 18, 255)).save(base / name)
+    spec = tmp_path / "textures.toml"
+    spec.write_text(
+        'noise = 2\n[surface]\n"grainy.tga" = "surface.base"\n'
+        '[flat]\n"flat.tga" = "surface.base"\n'
+    )
+    out = tmp_path / "out"
+    out.mkdir()
+    assert generate(spec, TOKENS, base, out) == ["grainy.tga", "flat.tga"]
+    assert len(Image.open(out / "grainy.tga").convert("RGB").getcolors()) > 1
+    assert Image.open(out / "flat.tga").convert("RGB").getcolors() == [(256, (15, 10, 6))]
+
+
 def test_checkbox_labels_get_text_and_checked_colors(tmp_path):
     p = tmp_path / "r.toml"
     p.write_text(

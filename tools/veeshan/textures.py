@@ -44,10 +44,12 @@ def generate(spec_path: Path, tokens: Tokens, baseline: Path, out_dir: Path) -> 
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     made: list[str] = []
     noise = int(spec.get("noise", 0))
-    for name, token in spec.get("surface", {}).items():
+    entries = [(name, token, noise) for name, token in spec.get("surface", {}).items()]
+    entries += [(name, token, 0) for name, token in spec.get("flat", {}).items()]
+    for name, token, grain in entries:
         base = baseline / name
         if not base.exists():
             raise SystemExit(f"textures.toml: {name} is not in the Baseline")
-        save_like(surface(base, tokens.color(token), noise, seed=name), base, out_dir / name)
+        save_like(surface(base, tokens.color(token), grain, seed=name), base, out_dir / name)
         made.append(name)
     return made
