@@ -22,9 +22,9 @@ hover = { fill = "surface.hover", line = "border.edge", sheen = "border.mid" }
 light = "EQUI_MapViewWnd.xml"
 dark = "EQUI_MapViewWnd1.xml"
 box = [0, 0, 72, 0]            # left, top, right, bottom offsets of the switch
-gap = 24
-cell = [24, 26]                # the picture fills the whole gap, so no map color shows around the button
-face = [1, 2, 22, 22]          # the button inside it: level with the search buttons
+gap = 29
+cell = [29, 26]                # the picture fills the whole gap, so no map color shows around the button
+face = [1, 2, 22, 22]          # the button inside it: level with the search buttons, 6px before the dropdown
 margin = "surface.base"        # around the button: the bar's own color
 icon_size = 14
 cell_at = [0, 0]
