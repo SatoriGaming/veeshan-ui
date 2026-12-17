@@ -2,7 +2,7 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
-**Current release: [v1.2.2](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-16).
+**Current release: [v1.3.0](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-16).
 
 ![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
 
@@ -16,6 +16,7 @@ A custom interface skin for **EverQuest Legends**: dark, compact and easy to rea
 - **Inventory.** The equipment page laid out around its edges with every stat group visible at once, so it never scrolls.
 - **Bank.** Your banker, money and buttons in a column, with the bag slots beside them.
 - **Pet window.** Taller health and target bars, with buffs clear of the frame.
+- **Map.** A parchment or slate background, switched with one click.
 - **Combat Overlay.** Daybreak's Aggro Meter redrawn as a thin strip for the middle of the screen: target health, its cast bar and your aggro.
 - **Ready for Rulers of Kunark.** The new Combat Text options (Text, Anchors and Motion tabs), floating text anchors, the pet buff timer and counter options, and Alt + right-click slider entry all load cleanly in the Veeshan look.
 - **Easy to read.** Consider colors follow your Options › Interface › Colors settings, and gauge numbers get a drop shadow.
@@ -47,6 +48,7 @@ After v1.0.0, each Game Release gets a matching Veeshan release:
 
 | Release | Game Release | Notes |
 |---|---|---|
+| **v1.3.0** | 2026-12-16, Rulers of Kunark | Map window: clearer light and dark backgrounds, and a one-click button to switch between them |
 | **v1.2.2** | 2026-12-16, Rulers of Kunark | Updated for the December 16 patch: the Rewards window says when there is nothing to claim |
 | **v1.2.1** | 2026-12-15, Rulers of Kunark | Updated for the December 15 patch: Source column in the Actions window's spell list, Auto Show Crawl Progress option, more room for damage values in item tooltips |
 | **v1.2.0** | 2026-12-08, Rulers of Kunark | Larger player, target and pet windows with bigger buffs (12 to a row), stacked XP and AA, target bars aligned with the player's; Extended Targets wraps into columns as you resize it; larger Spell and Song Effects; inventory slot and deity box fixes |
