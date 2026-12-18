@@ -40,3 +40,17 @@ def test_scales_tile_with_lit_faces_and_dark_gaps():
 def test_a_distance_scales_in_its_own_section_only():
     ini = "[Easy]\r\nFadeEnd=20\r\n[Deadly]\r\nFadeEnd=20\r\n"
     assert scale_value(ini, "Deadly", "FadeEnd", 0.75) == "[Easy]\r\nFadeEnd=20\r\n[Deadly]\r\nFadeEnd=15\r\n"
+
+
+def test_herringbone_tiles_and_leaves_point_left():
+    from veeshan.ring import SCALES_SIZE, draw_herringbone
+    im = draw_herringbone({"rows": 4, "around": 8, "slant": 0.7, "stroke": 3, "glow": 0}).convert("L")
+    n = SCALES_SIZE
+    assert im.size == (n, n)
+    # one leaf (two wedges) repeats round the ring, and one row repeats outward
+    assert im.crop((0, 0, n // 4, n // 4)).tobytes() == im.crop((n // 4, n // 4, n // 2, n // 2)).tobytes()
+    # below a leaf spine, the vein starts further left (nearer the target) than above the next spine
+    sy = n // 8
+    def lit(y):
+        return [x for x in range(n // 4) if im.getpixel((x, y)) > 128]
+    assert lit(10)[0] < lit(sy - 10)[0]

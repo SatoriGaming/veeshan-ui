@@ -80,7 +80,37 @@ def draw_scales(d: dict) -> Image.Image:
     return big.transpose(Image.Transpose.FLIP_LEFT_RIGHT).convert("RGB")  # drawn pointing right
 
 
-PATTERNS = {"arrows": draw_arrows, "scales": draw_scales}
+def draw_herringbone(d: dict) -> Image.Image:
+    """Spines around the ring with slanted veins between them, the slant flipping each
+    wedge so every other spine reads as a leaf pointing at the target (left)."""
+    rows, around = d["rows"], d["around"]
+    if around % 2:
+        raise SystemExit("ring.toml: herringbone around must be even so the texture tiles")
+    n = SCALES_SIZE
+    sx, sy = n / rows, n / around
+    big = Image.new("L", (n * SS, n * SS))
+    pen = ImageDraw.Draw(big)
+
+    def line(a: tuple[float, float], b: tuple[float, float]) -> None:
+        pen.line([(a[0] * SS, a[1] * SS), (b[0] * SS, b[1] * SS)], fill=255, width=round(d["stroke"] * SS))
+
+    reach = d["slant"] * sx
+    for oy in (-n, 0, n):  # a copy above and below, so lines crossing the edge wrap
+        for j in range(around):
+            y = oy + j * sy
+            line((-n, y), (2 * n, y))  # spine
+            for i in range(-rows, 2 * rows + 1):
+                x = i * sx
+                if j % 2 == 0:
+                    line((x, y), (x + reach, y + sy))  # from this spine, out and down
+                else:
+                    line((x + reach, y), (x, y + sy))  # down to the next spine
+    im = big.resize((n, n), Image.Resampling.BOX)
+    soft = im.filter(ImageFilter.GaussianBlur(d["glow"])).point(lambda v: v // 2)
+    return ImageChops.lighter(im, soft).convert("RGB")
+
+
+PATTERNS = {"arrows": draw_arrows, "scales": draw_scales, "herringbone": draw_herringbone}
 
 
 REACH = ("OpaqueStart", "OpaqueEnd", "FadeStart", "FadeEnd")  # the ring's four circles, inner to outer

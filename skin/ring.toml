@@ -4,10 +4,17 @@
 # 2026-12-08 the ring uses the player's consider colors.
 # Tweaks to the deployed file load in game with /indicator off, /indicator on.
 
-pattern = "scales"        # "scales" (dragon scales) or "arrows"; each has its settings below
+pattern = "herringbone"   # "herringbone" (leaf veins), "scales" (dragon scales) or "arrows"; each has its settings below
 texture = "VeeshanRing"   # drawn below; left to right is outward, top to bottom wraps around
 texture_scale = 0.5       # how much of the texture's width shows at once (Daybreak's rune rings: 0.5)
 size = 0.75               # share of Daybreak's reach out from the target; the game adds the mob's own size
+
+[herringbone]             # as on a patterned soap bottle; wraps once around the ring like the scales
+rows = 12                 # leaves one behind another (half show at once)
+around = 24               # spines all the way round (even, so it tiles)
+slant = 0.7               # how far a vein runs outward, in rows, crossing from spine to spine
+stroke = 3.5              # line width, pixels in the 512px texture
+glow = 2                  # blur radius of the soft edge
 
 [scales]                  # the texture wraps once around the ring, and half its rows show
 rows = 16                 # rows of scales, one behind another (even, so it tiles)
