@@ -2,7 +2,7 @@
 
 A custom interface skin for **EverQuest Legends**: dark, compact and easy to read, and kept current with every Game Release.
 
-**Current release: [v1.3.0](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-16).
+**Current release: [v1.4.0](../../releases/latest), up to date with Rulers of Kunark** (Game Release 2026-12-16).
 
 ![Veeshan UI in game at 3440x1440](docs/images/overview.jpg)
 
@@ -17,6 +17,7 @@ A custom interface skin for **EverQuest Legends**: dark, compact and easy to rea
 - **Bank.** Your banker, money and buttons in a column, with the bag slots beside them.
 - **Pet window.** Taller health and target bars, with buffs clear of the frame.
 - **Map.** A parchment or slate background, switched with one click.
+- **Target ring.** The 3D ring under your target redrawn as a herringbone of leaves pointing in at it, flowing faster the tougher the con.
 - **Cursors.** Gold pointer, move and resize cursors with a dark edge; red to attack, grey when out of reach.
 - **Combat Overlay.** Daybreak's Aggro Meter redrawn as a thin strip for the middle of the screen: target health, its cast bar and your aggro.
 - **Ready for Rulers of Kunark.** The new Combat Text options (Text, Anchors and Motion tabs), floating text anchors, the pet buff timer and counter options, and Alt + right-click slider entry all load cleanly in the Veeshan look.
@@ -49,6 +50,7 @@ After v1.0.0, each Game Release gets a matching Veeshan release:
 
 | Release | Game Release | Notes |
 |---|---|---|
+| **v1.4.0** | 2026-12-16, Rulers of Kunark | Gold Veeshan cursors (red to attack, grey out of reach), and a herringbone leaf pattern for the 3D target ring |
 | **v1.3.0** | 2026-12-16, Rulers of Kunark | Map window: clearer light and dark backgrounds, and a one-click button to switch between them |
 | **v1.2.2** | 2026-12-16, Rulers of Kunark | Updated for the December 16 patch: the Rewards window says when there is nothing to claim |
 | **v1.2.1** | 2026-12-15, Rulers of Kunark | Updated for the December 15 patch: Source column in the Actions window's spell list, Auto Show Crawl Progress option, more room for damage values in item tooltips |
