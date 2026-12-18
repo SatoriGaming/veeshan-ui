@@ -17,6 +17,7 @@ A custom interface skin for **EverQuest Legends**: dark, compact and easy to rea
 - **Bank.** Your banker, money and buttons in a column, with the bag slots beside them.
 - **Pet window.** Taller health and target bars, with buffs clear of the frame.
 - **Map.** A parchment or slate background, switched with one click.
+- **Cursors.** Gold pointer, move and resize cursors with a dark edge; red to attack, grey when out of reach.
 - **Combat Overlay.** Daybreak's Aggro Meter redrawn as a thin strip for the middle of the screen: target health, its cast bar and your aggro.
 - **Ready for Rulers of Kunark.** The new Combat Text options (Text, Anchors and Motion tabs), floating text anchors, the pet buff timer and counter options, and Alt + right-click slider entry all load cleanly in the Veeshan look.
 - **Easy to read.** Consider colors follow your Options › Interface › Colors settings, and gauge numbers get a drop shadow.

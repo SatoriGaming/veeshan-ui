@@ -13,6 +13,7 @@ from .inventory import apply_inventory
 from .pet import apply_pet
 from .ring import apply_ring
 from .controls import apply_controls
+from .cursors import apply_cursors
 from .frames import apply_frames
 from .layout import apply_layout
 from .map import apply_map
@@ -58,6 +59,8 @@ def build(repo: Repo, out: Path | None = None) -> Path:
             apply_frames(repo.skin / "frames.toml", tokens, out)
         if (repo.skin / "controls.toml").exists():
             apply_controls(repo.skin / "controls.toml", tokens, out)
+        if (repo.skin / "cursors.toml").exists():
+            apply_cursors(repo.skin / "cursors.toml", tokens, out)
         # Redesigned Windows generated from Shapes (ADR-0001).
         buffs.generate(repo.skin, tokens, out)
         shapes.generate(repo.skin, tokens, out)

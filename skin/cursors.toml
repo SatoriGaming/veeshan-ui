@@ -1,0 +1,20 @@
+# Mouse cursors: the nine .cur files the client reads from the skin folder,
+# drawn by tools/veeshan/cursors.py in the Veeshan palette.
+# Each is 32x32 like Daybreak's; the hotspot (the pixel that clicks) is set in the drawing code.
+
+outline = "surface.sunken"   # dark edge so the cursor reads on light maps and bright skies
+shadow = 110                 # drop shadow opacity, 0-255
+
+[normal]                     # pointer, move, resize arrows, text beam
+top = "text.heading"         # gold
+bottom = "border.edge"       # fading to bronze
+
+[attack]                     # over a mob you can hit
+top = "#ff4f42"
+bottom = "state.danger"
+blade = "text.body"
+
+[too_far]                    # over a mob out of reach
+top = "text.muted"
+bottom = "text.disabled"
+blade = "text.muted"
